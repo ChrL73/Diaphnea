@@ -1,1 +1,0 @@
-xsd XmlMapData.xsd /classes

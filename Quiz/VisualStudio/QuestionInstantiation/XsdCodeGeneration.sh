@@ -1,1 +1,0 @@
-xsd XmlQuizData.xsd /classes

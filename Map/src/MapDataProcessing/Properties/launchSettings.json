@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "MapDataProcessing": {
+      "commandName": "Project",
+      "commandLineArgs": "../../../../../data/MapData_France.xml"
+    }
+  }
+}

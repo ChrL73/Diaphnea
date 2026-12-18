@@ -1884,9 +1884,9 @@ public partial class XmlResolution {
     
     private double sampleLength1Field;
     
-    private string sampleRatioField;
+    private int sampleRatioField;
     
-    private string smoothingWidthField;
+    private int smoothingWidthField;
     
     /// <remarks/>
     [System.Xml.Serialization.XmlAttributeAttribute()]
@@ -1911,8 +1911,8 @@ public partial class XmlResolution {
     }
     
     /// <remarks/>
-    [System.Xml.Serialization.XmlAttributeAttribute(DataType="integer")]
-    public string sampleRatio {
+    [System.Xml.Serialization.XmlAttributeAttribute()]
+    public int sampleRatio {
         get {
             return this.sampleRatioField;
         }
@@ -1922,8 +1922,8 @@ public partial class XmlResolution {
     }
     
     /// <remarks/>
-    [System.Xml.Serialization.XmlAttributeAttribute(DataType="integer")]
-    public string smoothingWidth {
+    [System.Xml.Serialization.XmlAttributeAttribute()]
+    public int smoothingWidth {
         get {
             return this.smoothingWidthField;
         }

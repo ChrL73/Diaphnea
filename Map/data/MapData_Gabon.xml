@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<mapData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="XmlMapData.xsd">
+<!--
+  SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+  SPDX-License-Identifier: AGPL-3.0-only
+-->
+<mapData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../src/MapDataProcessing/XmlMapData.xsd">
 
   <parameters mapId="_Gabon" logFileName="log.txt" fileLogLevel="MESSAGE" consoleLogLevel="MESSAGE" databaseName="diaphnea"
               kmlDir="../../../../VisualStudio/EditableKml_Input/Gabon" maxConnectionDistanceInKm="2.0" superposingThreshold="0.4" linePointLinkThreshold="1.5"
@@ -67,8 +71,8 @@
                    fillLightRatio="0.07" fillZIndex="15"
                    textAlpha="255" textRed="96" textGreen="0" textBlue="0" textSize="20">
         <name>
-          <name language="fr" text="Provinces (styles 2)"/>
-          <name language="en" text="Provinces (styles 2)"/>
+          <name language="fr" text="Provinces (style 2)"/>
+          <name language="en" text="Provinces (style 2)"/>
         </name>
       </polygonLook>
       <polygonLook id="pl_Departement1" contourZIndex="7"
@@ -222,7 +226,7 @@
                  pointAlpha="255" pointRed="255" pointGreen="0" pointBlue="0" pointSize="9"
                  textAlpha="255" textRed="172" textGreen="0" textBlue="0" textSize="18">
         <name>
-          <name language="fr" text="Chef-lieux de province (style 1)"/>
+          <name language="fr" text="Chefs-lieux de province (style 1)"/>
           <name language="en" text="Province capitals (style 1)"/>
         </name>
       </pointLook>
@@ -230,7 +234,7 @@
                  pointAlpha="255" pointRed="255" pointGreen="0" pointBlue="0" pointSize="9"
                  textAlpha="255" textRed="172" textGreen="0" textBlue="0" textSize="18">
         <name>
-          <name language="fr" text="Chef-lieux de province (style 2)"/>
+          <name language="fr" text="Chefs-lieux de province (style 2)"/>
           <name language="en" text="Province capitals (style 2)"/>
         </name>
       </pointLook>
@@ -238,7 +242,7 @@
                  pointAlpha="255" pointRed="255" pointGreen="0" pointBlue="0" pointSize="9"
                  textAlpha="255" textRed="172" textGreen="0" textBlue="0" textSize="18">
         <name>
-          <name language="fr" text="Chef-lieux de province (style 3)"/>
+          <name language="fr" text="Chefs-lieux de province (style 3)"/>
           <name language="en" text="Province capitals (style 3)"/>
         </name>
       </pointLook>
@@ -246,24 +250,24 @@
                  pointAlpha="255" pointRed="128" pointGreen="200" pointBlue="0" pointSize="8"
                  textAlpha="255" textRed="48" textGreen="128" textBlue="0" textSize="17">
         <name>
-          <name language="fr" text="Chef-lieux de département (style 1)"/>
-          <name language="en" text="Départment capitals (style 1)"/>
+          <name language="fr" text="Chefs-lieux de département (style 1)"/>
+          <name language="en" text="Department capitals (style 1)"/>
         </name>
       </pointLook>
       <pointLook id="tl_ChefLieuDepartement2" pointZIndex="2"
                  pointAlpha="255" pointRed="128" pointGreen="200" pointBlue="0" pointSize="8"
                  textAlpha="255" textRed="0" textGreen="89" textBlue="22" textSize="17">
         <name>
-          <name language="fr" text="Chef-lieux de département (styles 2)"/>
-          <name language="en" text="Départment capitals (styles 2)"/>
+          <name language="fr" text="Chefs-lieux de département (style 2)"/>
+          <name language="en" text="Department capitals (style 2)"/>
         </name>
       </pointLook>
       <pointLook id="tl_ChefLieuDepartement3" pointZIndex="2"
                  pointAlpha="255" pointRed="128" pointGreen="200" pointBlue="0" pointSize="8"
                  textAlpha="255" textRed="0" textGreen="89" textBlue="22" textSize="17">
         <name>
-          <name language="fr" text="Chef-lieux de département (styles 3)"/>
-          <name language="en" text="Départment capitals (styles 3)"/>
+          <name language="fr" text="Chefs-lieux de département (style 3)"/>
+          <name language="en" text="Department capitals (style 3)"/>
         </name>
       </pointLook>
       <!--<pointLook id="tl_Ville" pointZIndex="3"

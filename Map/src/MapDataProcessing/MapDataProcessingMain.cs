@@ -25,7 +25,7 @@ namespace MapDataProcessing
                 foreach (string path in args)
                 {
                     MapDataProcessor mapDataProcessor = new MapDataProcessor(path);
-                    result = mapDataProcessor.run();
+                    result = mapDataProcessor.Run();
 
                     if (result != 0)
                     {

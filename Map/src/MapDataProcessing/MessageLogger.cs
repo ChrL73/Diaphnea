@@ -2,15 +2,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MapDataProcessing
 {
-    class MessageLogger
+    internal static class MessageLogger
     {
         static MessageLogger()
         {
@@ -18,20 +14,21 @@ namespace MapDataProcessing
             ConsoleLogLevel = XmlLogLevelEnum.MESSAGE;
             FileLogLevel = XmlLogLevelEnum.MESSAGE;
 
-            if (File.Exists(LogFileName)) File.Delete(LogFileName);
+            // TODO (#1): Initialize the log file after loading the XML configuration.
+            File.Delete(LogFileName);
         }
 
         internal static string LogFileName { get; set; }
         internal static XmlLogLevelEnum ConsoleLogLevel { get; set; }
         internal static XmlLogLevelEnum FileLogLevel { get; set; }
 
-        internal static void addMessage(XmlLogLevelEnum logLevel, string message)
+        internal static void AddMessage(XmlLogLevelEnum logLevel, string message)
         {
-            addFileMessage(logLevel, message);
-            addConsoleMessage(logLevel, message);
+            AddFileMessage(logLevel, message);
+            AddConsoleMessage(logLevel, message);
         }
 
-        private static void addFileMessage(XmlLogLevelEnum logLevel, string message)
+        private static void AddFileMessage(XmlLogLevelEnum logLevel, string message)
         {
             if (logLevel == XmlLogLevelEnum.NO_LOG || logLevel > FileLogLevel) return;
 
@@ -45,7 +42,7 @@ namespace MapDataProcessing
             }
         }
 
-        private static void addConsoleMessage(XmlLogLevelEnum logLevel, string message)
+        private static void AddConsoleMessage(XmlLogLevelEnum logLevel, string message)
         {
             if (logLevel == XmlLogLevelEnum.NO_LOG || logLevel > ConsoleLogLevel) return;
 

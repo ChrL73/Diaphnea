@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!--
+  SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+  SPDX-License-Identifier: AGPL-3.0-only
+-->
 <xsd:schema xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
   <xsd:element name="mapData" type="XmlMapData" />
   <xsd:complexType name="XmlMapData">
@@ -21,9 +25,9 @@
     <xsd:attribute name="consoleLogLevel" type="XmlLogLevelEnum" use="required" />
     <xsd:attribute name="databaseName" type="xsd:string" use="required" />
     <xsd:attribute name="kmlDir" type="xsd:string" use="required" />
-    <xsd:attribute name="maxConnectionDistanceInKm" type="xsd:double" use="required"/>
-    <xsd:attribute name="superposingThreshold" type="xsd:double" use="required"/>
-    <xsd:attribute name="linePointLinkThreshold" type="xsd:double" use="required"/>
+    <xsd:attribute name="maxConnectionDistanceInKm" type="XmlPositiveDouble" use="required"/>
+    <xsd:attribute name="superposingThreshold" type="XmlNonNegativeDouble" use="required"/>
+    <xsd:attribute name="linePointLinkThreshold" type="XmlNonNegativeDouble" use="required"/>
     <xsd:attribute name="projection" type="XmlProjectionEnum" use="required"/>
     <xsd:attribute name="exclusionTag" type="XmlExclusionTag" use="optional"/>
     <xsd:attribute name="zoomMinDistance" type="XmlPositiveDouble" use="required" />
@@ -87,9 +91,9 @@
   <xsd:complexType name="XmlResolution">
     <xsd:sequence/>
     <xsd:attribute name="outputDir" type="xsd:string" use="required" />
-    <xsd:attribute name="sampleLength1" type="xsd:double" use="required" />
-    <xsd:attribute name="sampleRatio" type="xsd:integer" use="required" />
-    <xsd:attribute name="smoothingWidth" type="xsd:integer" use="required" />
+    <xsd:attribute name="sampleLength1" type="XmlPositiveDouble" use="required" />
+    <xsd:attribute name="sampleRatio" type="XmlPositiveInt" use="required" />
+    <xsd:attribute name="smoothingWidth" type="XmlNonNegativeInt" use="required" />
   </xsd:complexType>
   <xsd:complexType name="XmlLookList">
     <xsd:sequence>
@@ -211,6 +215,7 @@
   <xsd:simpleType name="XmlPositiveDouble">
     <xsd:restriction base="xsd:double">
       <xsd:minExclusive value="0" />
+      <xsd:maxExclusive value="INF"/>
     </xsd:restriction>
   </xsd:simpleType>
   <xsd:complexType name="XmlCategoryList">
@@ -276,7 +281,7 @@
   </xsd:complexType>
   <xsd:complexType name="XmlPolygonLookRef">
     <xsd:sequence/>
-    <xsd:attribute name="id" type="XmlPolygonLookIdRef"/>
+    <xsd:attribute name="id" type="XmlPolygonLookIdRef" use="required"/>
   </xsd:complexType>
   <xsd:complexType name="XmlCoveredElementList">
     <xsd:sequence>
@@ -305,7 +310,7 @@
   </xsd:complexType>
   <xsd:complexType name="XmlLineLookRef">
     <xsd:sequence/>
-    <xsd:attribute name="id" type="XmlLineLookIdRef"/>
+    <xsd:attribute name="id" type="XmlLineLookIdRef" use="required"/>
   </xsd:complexType>
   <xsd:complexType name="XmlPointElement">
     <xsd:sequence>
@@ -324,7 +329,7 @@
   </xsd:complexType>
   <xsd:complexType name="XmlPointLookRef">
     <xsd:sequence/>
-    <xsd:attribute name="id" type="XmlPointLookIdRef"/>
+    <xsd:attribute name="id" type="XmlPointLookIdRef" use="required"/>
   </xsd:complexType>
   <xsd:complexType name="XmlAttachmentList">
     <xsd:sequence>
@@ -384,12 +389,28 @@
   <xsd:complexType name="XmlName">
     <xsd:sequence/>
     <xsd:attribute name="language" type="XmlLanguageIdRef" use="required"/>
-    <xsd:attribute name="text" type="xsd:string" />
+    <xsd:attribute name="text" type="xsd:string" use="required"/>
   </xsd:complexType>
   <xsd:simpleType name="XmlZIndex">
     <xsd:restriction base="xsd:int">
       <xsd:minInclusive value="0" />
       <xsd:maxInclusive value="31" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="XmlPositiveInt">
+    <xsd:restriction base="xsd:int">
+      <xsd:minExclusive value="0"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="XmlNonNegativeInt">
+    <xsd:restriction base="xsd:int">
+      <xsd:minInclusive value="0"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="XmlNonNegativeDouble">
+    <xsd:restriction base="xsd:double">
+      <xsd:minInclusive value="0"/>
+      <xsd:maxExclusive value="INF"/>
     </xsd:restriction>
   </xsd:simpleType>
 </xsd:schema>

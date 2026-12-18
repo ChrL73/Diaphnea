@@ -17,8 +17,8 @@ namespace MapDataProcessing
     class MapDataProcessor
     {
         private readonly String _configFile;
-        /*private MapData _mapData;
-        private readonly Dictionary<String, MapElement> _elementDictionary = new Dictionary<string, MapElement>();
+        private MapData? _mapData;
+        /*private readonly Dictionary<String, MapElement> _elementDictionary = new Dictionary<string, MapElement>();
         private readonly Dictionary<String, List<LineMapElement>> _attachedLineElementDictionary = new Dictionary<string, List<LineMapElement>>();
         private readonly Dictionary<String, List<LineMapElement>> _attachedPolygonElementDictionary = new Dictionary<string, List<LineMapElement>>();
         private readonly Dictionary<String, int> _fileNameDictionary = new Dictionary<string, int>();
@@ -29,7 +29,7 @@ namespace MapDataProcessing
             _configFile = configFile;
         }
 
-        internal int run()
+        internal int Run()
         {
             int result = 0;
 
@@ -41,11 +41,11 @@ namespace MapDataProcessing
             ItemId.reset();
             Look.reset();
             Category.reset();*/
-            
+
             if (result == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, String.Format("Loading configurationfile {0} ...", _configFile));
-                result = loadData();
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, String.Format("Loading configurationfile {0} ...", _configFile));
+                result = LoadData();
             }
 
             /*if (result == 0)
@@ -121,7 +121,7 @@ namespace MapDataProcessing
             return result;
         }
 
-        private int loadData()
+        private int LoadData()
         {
             XmlReader reader;
             XmlReaderSettings settings = new XmlReaderSettings();
@@ -129,6 +129,13 @@ namespace MapDataProcessing
             settings.ValidationFlags |= XmlSchemaValidationFlags.ProcessInlineSchema;
             settings.ValidationFlags |= XmlSchemaValidationFlags.ProcessSchemaLocation;
             settings.ValidationFlags |= XmlSchemaValidationFlags.ProcessIdentityConstraints;
+
+            // Enable external schema resolution.
+            settings.XmlResolver = new XmlUrlResolver();
+
+            // Treat all validation warnings as errors.
+            settings.ValidationFlags |= XmlSchemaValidationFlags.ReportValidationWarnings;
+            settings.ValidationEventHandler += (_, e) => throw e.Exception;
 
             try
             {
@@ -143,7 +150,9 @@ namespace MapDataProcessing
 
             try
             {
-                while (reader.Read());
+                while (reader.Read())
+                {
+                }
             }
             catch (Exception e)
             {
@@ -165,11 +174,11 @@ namespace MapDataProcessing
             }
 
             XmlSerializer serializer = new XmlSerializer(typeof(XmlMapData));
-            XmlMapData mapData = null;
+            XmlMapData? mapData = null;
 
             try
             {
-                mapData = (XmlMapData)serializer.Deserialize(reader);
+                mapData = (XmlMapData?)serializer.Deserialize(reader) ?? throw new InvalidOperationException("Deserialization returned null.");
             }
             catch (Exception e)
             {
@@ -181,7 +190,7 @@ namespace MapDataProcessing
 
             reader.Close();
 
-            //_mapData = new MapData(_configFile, mapData);
+            _mapData = new MapData(_configFile, mapData);
 
             MessageLogger.LogFileName = mapData.parameters.logFileName;
             MessageLogger.FileLogLevel = mapData.parameters.fileLogLevel;

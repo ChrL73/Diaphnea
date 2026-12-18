@@ -16,7 +16,7 @@ namespace MapDataProcessing
         private readonly List<PolygonPolygonPart> _polygonPartList = new List<PolygonPolygonPart>();*/
         private readonly MultipointItem _contourMapItem;
 
-        internal PolygonMapElement(String id, MapData mapData, XmlName[] name, XmlName[] shortName, double importance, List<string> lookIds,
+        internal PolygonMapElement(String id, MapData mapData, XmlName[] name, XmlName[]? shortName, double importance, List<string> lookIds,
                                    string categoryId, List<string> coveredElementList) :
             base(id, mapData, name, shortName, importance, lookIds, categoryId)
         {

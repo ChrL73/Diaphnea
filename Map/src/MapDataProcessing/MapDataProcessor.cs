@@ -216,10 +216,16 @@ namespace MapDataProcessing
                 String id = xmlPolygonElement.id.Substring(2);
 
                 List<string> coveredElementList = new List<string>();
-                foreach (XmlCoveredElement coveredElement in xmlPolygonElement.coveredElementList) coveredElementList.Add(coveredElement.id.Substring(2));
+                foreach (XmlCoveredElement coveredElement in xmlPolygonElement.coveredElementList)
+                {
+                    coveredElementList.Add(coveredElement.id.Substring(2));
+                }
 
                 List<string> lookIds = new List<string>();
-                foreach (XmlPolygonLookRef lookRef in xmlPolygonElement.looks) lookIds.Add(lookRef.id);
+                foreach (XmlPolygonLookRef lookRef in xmlPolygonElement.looks)
+                {
+                    lookIds.Add(lookRef.id);
+                }
 
                 double importance = _mapData.GetCategory(xmlPolygonElement.category).Importance + xmlPolygonElement.importance;
 
@@ -229,18 +235,21 @@ namespace MapDataProcessing
                 _elementLinker.AddElement(id, polygonMapElement);
             }
 
-            /*foreach (XmlLineElement xmlLineElement in _mapData.XmlMapData.elementList.lineElementList)
+            foreach (XmlLineElement xmlLineElement in _mapData.XmlMapData.elementList.lineElementList)
             {
                 String id = xmlLineElement.id.Substring(2);
 
                 List<string> lookIds = new List<string>();
-                foreach (XmlLineLookRef lookRef in xmlLineElement.looks) lookIds.Add(lookRef.id);
+                foreach (XmlLineLookRef lookRef in xmlLineElement.looks)
+                {
+                    lookIds.Add(lookRef.id);
+                }
 
-                double importance = _mapData.getCategory(xmlLineElement.category).Importance + xmlLineElement.importance;
+                double importance = _mapData.GetCategory(xmlLineElement.category).Importance + xmlLineElement.importance;
 
                 LineMapElement lineMapElement = new LineMapElement(id, _mapData, xmlLineElement.name, xmlLineElement.shortName, importance, lookIds, xmlLineElement.category);
                 _elementDictionary.Add(id, lineMapElement);
-                _elementLinker.addElement(id, lineMapElement);
+                _elementLinker.AddElement(id, lineMapElement);
             }
 
             foreach (XmlPointElement xmlPointElement in _mapData.XmlMapData.elementList.pointElementList)
@@ -248,14 +257,17 @@ namespace MapDataProcessing
                 String id = xmlPointElement.id.Substring(2);
 
                 List<string> lookIds = new List<string>();
-                foreach (XmlPointLookRef lookRef in xmlPointElement.looks) lookIds.Add(lookRef.id);
+                foreach (XmlPointLookRef lookRef in xmlPointElement.looks)
+                {
+                    lookIds.Add(lookRef.id);
+                }
 
-                double importance = _mapData.getCategory(xmlPointElement.category).Importance + xmlPointElement.importance;
+                double importance = _mapData.GetCategory(xmlPointElement.category).Importance + xmlPointElement.importance;
 
                 PointMapElement pointMapElement = new PointMapElement(id, _mapData, xmlPointElement.name, xmlPointElement.shortName, importance, lookIds, xmlPointElement.category);
                 _elementDictionary.Add(id, pointMapElement);
-                _elementLinker.addElement(id, pointMapElement);
-            }*/
+                _elementLinker.AddElement(id, pointMapElement);
+            }
 
             return 0;
         }

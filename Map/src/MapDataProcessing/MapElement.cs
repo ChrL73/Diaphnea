@@ -24,7 +24,7 @@ namespace MapDataProcessing
 
         internal Dictionary<string, List<List<string>>> NameDictionary { get { return _nameDictionary; } }
 
-        internal MapElement(String id, MapData mapData, XmlName[] name, XmlName[] shortName, double importance, List<string> lookIds, string categoryId)
+        internal MapElement(String id, MapData mapData, XmlName[] name, XmlName[]? shortName, double importance, List<string> lookIds, string categoryId)
         {
             _id = id;
             _mapData = mapData;

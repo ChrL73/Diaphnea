@@ -7,7 +7,7 @@ namespace MapDataProcessing
     {
         //private readonly ItemId _itemId = new ItemId();
         //private readonly Dictionary<XmlResolution, List<GeoPoint>> _lineDictionary = new Dictionary<XmlResolution, List<GeoPoint>>();
-        private readonly bool _useBezierSucessors;
+        private readonly bool _useBezierSuccessors;
         //private readonly string _type;
 
         //private static int _generationCounter = 0;
@@ -15,7 +15,7 @@ namespace MapDataProcessing
 
         internal MultipointItem(bool useBezierSucessors)
         {
-            _useBezierSucessors = useBezierSucessors;
+            _useBezierSuccessors = useBezierSucessors;
 
             Cap1Round = true;
             Cap2Round = true;

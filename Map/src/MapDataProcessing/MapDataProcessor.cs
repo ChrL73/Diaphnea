@@ -18,11 +18,11 @@ namespace MapDataProcessing
     {
         private readonly String _configFile;
         private MapData? _mapData;
-        /*private readonly Dictionary<String, MapElement> _elementDictionary = new Dictionary<string, MapElement>();
-        private readonly Dictionary<String, List<LineMapElement>> _attachedLineElementDictionary = new Dictionary<string, List<LineMapElement>>();
+        private readonly Dictionary<String, MapElement> _elementDictionary = new Dictionary<string, MapElement>();
+        /*private readonly Dictionary<String, List<LineMapElement>> _attachedLineElementDictionary = new Dictionary<string, List<LineMapElement>>();
         private readonly Dictionary<String, List<LineMapElement>> _attachedPolygonElementDictionary = new Dictionary<string, List<LineMapElement>>();
-        private readonly Dictionary<String, int> _fileNameDictionary = new Dictionary<string, int>();
-        private readonly ElementLinker _elementLinker = new ElementLinker();*/
+        private readonly Dictionary<String, int> _fileNameDictionary = new Dictionary<string, int>();*/
+        private readonly ElementLinker _elementLinker = new ElementLinker();
 
         internal MapDataProcessor(String configFile)
         {
@@ -33,14 +33,14 @@ namespace MapDataProcessing
         {
             int result = 0;
 
-            /*PolygonLinePart.clearAll();
-            PolygonPolygonPart.clearAll();
-            LineLinePart.clearAll();
-            GeoPoint.reset();
-            ElementName.reset();
-            ItemId.reset();
-            Look.reset();
-            Category.reset();*/
+            //PolygonLinePart.clearAll();
+            //PolygonPolygonPart.clearAll();
+            //LineLinePart.clearAll();
+            //GeoPoint.reset();
+            ElementName.Reset();
+            //ItemId.reset();
+            Look.Reset();
+            Category.Reset();
 
             if (result == 0)
             {
@@ -48,13 +48,13 @@ namespace MapDataProcessing
                 result = LoadData();
             }
 
-            /*if (result == 0)
+            if (result == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Creating elements...");
-                result = createElements();
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "Creating elements...");
+                result = CreateElements();
             }
 
-            if (result == 0)
+            /*if (result == 0)
             {
                 MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Linking line elements...");
                 result = attachElements();
@@ -148,18 +148,21 @@ namespace MapDataProcessing
                 return -1;
             }
 
-            try
+            using (reader)
             {
-                while (reader.Read())
+                try
                 {
+                    while (reader.Read())
+                    {
+                    }
                 }
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine("Error in file {0}", _configFile);
-                Console.WriteLine(e.Message);
-                if (e.InnerException != null) Console.WriteLine(e.InnerException.Message);
-                return -1;
+                catch (Exception e)
+                {
+                    Console.WriteLine("Error in file {0}", _configFile);
+                    Console.WriteLine(e.Message);
+                    if (e.InnerException != null) Console.WriteLine(e.InnerException.Message);
+                    return -1;
+                }
             }
 
             try
@@ -176,19 +179,20 @@ namespace MapDataProcessing
             XmlSerializer serializer = new XmlSerializer(typeof(XmlMapData));
             XmlMapData? mapData = null;
 
-            try
+            using (reader)
             {
-                mapData = (XmlMapData?)serializer.Deserialize(reader) ?? throw new InvalidOperationException("Deserialization returned null.");
+                try
+                {
+                    mapData = (XmlMapData?)serializer.Deserialize(reader) ?? throw new InvalidOperationException("Deserialization returned null.");
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine("Fail to deserialize content of file {0}", _configFile);
+                    Console.WriteLine(e.Message);
+                    if (e.InnerException != null) Console.WriteLine(e.InnerException.Message);
+                    return -1;
+                }
             }
-            catch (Exception e)
-            {
-                Console.WriteLine("Fail to deserialize content of file {0}", _configFile);
-                Console.WriteLine(e.Message);
-                if (e.InnerException != null) Console.WriteLine(e.InnerException.Message);
-                return -1;
-            }
-
-            reader.Close();
 
             _mapData = new MapData(_configFile, mapData);
 
@@ -199,8 +203,14 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*private int createElements()
+        private int CreateElements()
         {
+            if (_mapData == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null in CreateElements()");
+                return -1;
+            }
+
             foreach (XmlPolygonElement xmlPolygonElement in _mapData.XmlMapData.elementList.polygonElementList)
             {
                 String id = xmlPolygonElement.id.Substring(2);
@@ -211,15 +221,15 @@ namespace MapDataProcessing
                 List<string> lookIds = new List<string>();
                 foreach (XmlPolygonLookRef lookRef in xmlPolygonElement.looks) lookIds.Add(lookRef.id);
 
-                double importance = _mapData.getCategory(xmlPolygonElement.category).Importance + xmlPolygonElement.importance;
+                double importance = _mapData.GetCategory(xmlPolygonElement.category).Importance + xmlPolygonElement.importance;
 
                 PolygonMapElement polygonMapElement = new PolygonMapElement(id, _mapData, xmlPolygonElement.name, xmlPolygonElement.shortName,
                                                                             importance, lookIds, xmlPolygonElement.category, coveredElementList);
                 _elementDictionary.Add(id, polygonMapElement);
-                _elementLinker.addElement(id, polygonMapElement);
+                _elementLinker.AddElement(id, polygonMapElement);
             }
 
-            foreach (XmlLineElement xmlLineElement in _mapData.XmlMapData.elementList.lineElementList)
+            /*foreach (XmlLineElement xmlLineElement in _mapData.XmlMapData.elementList.lineElementList)
             {
                 String id = xmlLineElement.id.Substring(2);
 
@@ -245,12 +255,12 @@ namespace MapDataProcessing
                 PointMapElement pointMapElement = new PointMapElement(id, _mapData, xmlPointElement.name, xmlPointElement.shortName, importance, lookIds, xmlPointElement.category);
                 _elementDictionary.Add(id, pointMapElement);
                 _elementLinker.addElement(id, pointMapElement);
-            }
+            }*/
 
             return 0;
         }
 
-        private int attachElements()
+        /*private int attachElements()
         {
             foreach (XmlLineElement xmlLineElement in _mapData.XmlMapData.elementList.lineElementList)
             {

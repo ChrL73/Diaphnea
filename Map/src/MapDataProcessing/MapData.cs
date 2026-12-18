@@ -59,12 +59,12 @@ namespace MapDataProcessing
             }
         }
 
-        /*internal XmlMapData XmlMapData
+        internal XmlMapData XmlMapData
         {
             get { return _xmlMapData; }
         }
 
-        internal string DataFileName
+        /*internal string DataFileName
         {
             get { return _dataFileName; }
         }
@@ -76,16 +76,16 @@ namespace MapDataProcessing
             return null;
         }
 
-        internal List<Look> LookList { get { return _lookList; } }
+        internal List<Look> LookList { get { return _lookList; } }*/
 
-        internal Category getCategory(string id)
+        internal Category GetCategory(string id)
         {
-            Category category;
-            if (_categoryDictionary.TryGetValue(id, out category)) return category;
-            return null;
+            // The caller must provide an existing category ID.
+            // XML schema validation ensures this for category references.
+            return _categoryDictionary[id];
         }
 
-        internal List<Category> CategoryList { get { return _categoryList; } }
+        /*internal List<Category> CategoryList { get { return _categoryList; } }
 
         internal  Dictionary<XmlResolution, LineSuperposer> LineSuperposerDictionary { get { return _lineSuperposerDictionary; } }*/
     }

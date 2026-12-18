@@ -1,6 +1,7 @@
 root = true
 
 # C# formatting
+
 [*.cs]
 
 indent_style = space
@@ -11,8 +12,14 @@ insert_final_newline = true
 csharp_new_line_before_open_brace = all
 
 # Naming and formatting diagnostics
+
 dotnet_diagnostic.IDE1006.severity = warning
 dotnet_diagnostic.IDE0055.severity = warning
+
+# Accessibility modifiers
+
+dotnet_style_require_accessibility_modifiers = always
+dotnet_diagnostic.IDE0040.severity = warning
 
 # Naming styles
 
@@ -77,6 +84,8 @@ dotnet_naming_rule.private_constants_rule.severity = warning
 [{XmlMapData.cs,XmlQuizData.cs}]
 generated_code = true
 dotnet_diagnostic.IDE1006.severity = none
+dotnet_diagnostic.IDE0055.severity = none
+dotnet_diagnostic.IDE0040.severity = none
 
 # XML and XSD formatting
 

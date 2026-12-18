@@ -14,7 +14,7 @@ using System.IO;
 
 namespace MapDataProcessing
 {
-    class MapDataProcessor
+    internal class MapDataProcessor
     {
         private readonly String _configFile;
         private MapData? _mapData;

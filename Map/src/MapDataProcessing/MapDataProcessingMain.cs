@@ -1,17 +1,11 @@
 ﻿// SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace MapDataProcessing
 {
-    class MapDataProcessingMain
+    internal class MapDataProcessingMain
     {
-        static void Main(string[] args)
+        private static void Main(string[] args)
         {
             int result = 0;
 
@@ -38,7 +32,7 @@ namespace MapDataProcessing
                 }
             }
 
-            System.Environment.Exit(result);
+            Environment.Exit(result);
         }
     }
 }

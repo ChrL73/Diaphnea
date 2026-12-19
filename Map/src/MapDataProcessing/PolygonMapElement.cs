@@ -7,11 +7,11 @@ namespace MapDataProcessing
     {
         private readonly List<string> _coveredElementList;
 
-        /*private readonly List<KmlFileData> _pointKmlFileList = new List<KmlFileData>();
+        private readonly List<KmlFileData> _pointKmlFileList = new List<KmlFileData>();
         private readonly List<KmlFileData> _lineKmlFileList = new List<KmlFileData>();
         private readonly List<KmlFileData> _polygonKmlFileList = new List<KmlFileData>();
 
-        private readonly Dictionary<KmlFileData, List<OrientedPolygonLinePart>> _linePartDictionary = new Dictionary<KmlFileData, List<OrientedPolygonLinePart>>();
+        /*private readonly Dictionary<KmlFileData, List<OrientedPolygonLinePart>> _linePartDictionary = new Dictionary<KmlFileData, List<OrientedPolygonLinePart>>();
         private readonly List<OrientedLineList> _compoundPolygonList = new List<OrientedLineList>();
         private readonly List<PolygonPolygonPart> _polygonPartList = new List<PolygonPolygonPart>();*/
         private readonly MultipointItem _contourMapItem;
@@ -38,14 +38,23 @@ namespace MapDataProcessing
 
         internal override int AddKmlFile(String path)
         {
-            throw new NotImplementedException();
+            KmlFileData data = KmlFileData.GetData(path);
+            if (data.Type == KmlFileTypeEnum.POINT)
+            {
+                _pointKmlFileList.Add(data);
+            }
 
-            /*KmlFileData data = KmlFileData.getData(path);
-            if (data.Type == KmlFileTypeEnum.POINT) _pointKmlFileList.Add(data);
-            if (data.Type == KmlFileTypeEnum.LINE) _lineKmlFileList.Add(data);
-            if (data.Type == KmlFileTypeEnum.POLYGON) _polygonKmlFileList.Add(data);
+            if (data.Type == KmlFileTypeEnum.LINE)
+            {
+                _lineKmlFileList.Add(data);
+            }
 
-            return 0;*/
+            if (data.Type == KmlFileTypeEnum.POLYGON)
+            {
+                _polygonKmlFileList.Add(data);
+            }
+
+            return 0;
         }
 
         internal override int FormParts1()

@@ -343,9 +343,9 @@ namespace MapDataProcessing
             {
                 attr = File.GetAttributes(path);
             }
-            catch (FileNotFoundException)
+            catch (Exception e)
             {
-                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Kml path {0} not found", path));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Cannot access KML path {path}: {e.Message}");
                 return -1;
             }
 
@@ -373,14 +373,14 @@ namespace MapDataProcessing
         {
             if (_mapData == null)
             {
-                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null in AttachElements()");
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null in AddKmlFile()");
                 return -1;
             }
 
             string name = Path.GetFileNameWithoutExtension(path);
             if (_fileNameDictionary.ContainsKey(name))
             {
-                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Several KMl files have the same name '{0}'", name));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Several KML files have the same name '{0}'", name));
                 return -1;
             }
 
@@ -403,7 +403,7 @@ namespace MapDataProcessing
                             return -1;
                         }
 
-                        /*if (element is PolygonMapElement)
+                        if (element is PolygonMapElement)
                         {
                             KmlFileData data = KmlFileData.GetData(path);
                             if (data.Type == KmlFileTypeEnum.LINE)
@@ -412,26 +412,29 @@ namespace MapDataProcessing
                                 for (j = i + 1; j < n; ++j)
                                 {
                                     string id2 = idList[j];
-                                    MapElement element2;
+                                    MapElement? element2;
                                     if (_elementDictionary.TryGetValue(id2, out element2))
                                     {
-                                        PolygonMapElement polygon2 = element2 as PolygonMapElement;
+                                        PolygonMapElement? polygon2 = element2 as PolygonMapElement;
                                         if (polygon2 != null && element.Category.Id == polygon2.Category.Id)
                                         {
-                                            _elementLinker.addNeighbor((PolygonMapElement)element, polygon2);
+                                            _elementLinker.AddNeighbor((PolygonMapElement)element, polygon2);
                                         }
                                     }
                                 }
                             }
-                        }*/
+                        }
                     }
 
-                    /*List<LineMapElement> lineElementList;
+                    List<LineMapElement>? lineElementList;
                     if (_attachedLineElementDictionary.TryGetValue(id, out lineElementList))
                     {
                         foreach (LineMapElement lineElement in lineElementList)
                         {
-                            if (lineElement.attachLineLineKmlFile(path) != 0) return -1;
+                            if (lineElement.AttachLineLineKmlFile(path) != 0)
+                            {
+                                return -1;
+                            }
                         }
                     }
 
@@ -439,9 +442,12 @@ namespace MapDataProcessing
                     {
                         foreach (LineMapElement lineElement in lineElementList)
                         {
-                            if (lineElement.attachPolygonLineKmlFile(path) != 0) return -1;
+                            if (lineElement.AttachPolygonLineKmlFile(path) != 0)
+                            {
+                                return -1;
+                            }
                         }
-                    }*/
+                    }
                 }
             }
 

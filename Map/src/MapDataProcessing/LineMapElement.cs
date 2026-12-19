@@ -6,11 +6,11 @@ namespace MapDataProcessing
     internal class LineMapElement : MapElement
     {
         private readonly List<KmlFileData> _kmlFileList = new List<KmlFileData>();
-        /*private readonly List<KmlFileData> _attachedLineLineKmlFileList = new List<KmlFileData>();
+        private readonly List<KmlFileData> _attachedLineLineKmlFileList = new List<KmlFileData>();
         private readonly List<KmlFileData> _attachedPolygonLineKmlFileList = new List<KmlFileData>();
         private readonly List<KmlFileData> _attachedPolygonPolygonKmlFileList = new List<KmlFileData>();
 
-        private readonly List<LineLinePart> _partList = new List<LineLinePart>();
+        /*private readonly List<LineLinePart> _partList = new List<LineLinePart>();
 
         internal List<LineLinePart> PartList { get { return _partList; } }*/
 
@@ -63,9 +63,9 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*internal int attachLineLineKmlFile(String path)
+        internal int AttachLineLineKmlFile(String path)
         {
-            KmlFileData data = KmlFileData.getData(path);
+            KmlFileData data = KmlFileData.GetData(path);
 
             if (data.Type == KmlFileTypeEnum.LINE)
             {
@@ -73,16 +73,16 @@ namespace MapDataProcessing
             }
             else
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Can not attach KML file '{0}' as line data to line element '{1}'", path, Id));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Can not attach KML file '{0}' as line data to line element '{1}'", path, Id));
                 return -1;
             }
 
             return 0;
         }
 
-        internal int attachPolygonLineKmlFile(String path)
+        internal int AttachPolygonLineKmlFile(String path)
         {
-            KmlFileData data = KmlFileData.getData(path);
+            KmlFileData data = KmlFileData.GetData(path);
 
             if (data.Type == KmlFileTypeEnum.LINE)
             {
@@ -94,7 +94,7 @@ namespace MapDataProcessing
             }
 
             return 0;
-        }*/
+        }
 
         internal override int FormParts1()
         {

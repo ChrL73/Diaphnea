@@ -5,8 +5,8 @@ namespace MapDataProcessing
 {
     internal class PointMapElement : MapElement
     {
-        /*private KmlFileData _kmlFile = null;
-        private readonly ItemId _itemId = new ItemId();*/
+        private KmlFileData? _kmlFile = null;
+        //private readonly ItemId _itemId = new ItemId();
 
         internal PointMapElement(String id, MapData mapData, XmlName[] name, XmlName[]? shortName, double importance, List<string> lookIds, string categoryId) :
             base(id, mapData, name, shortName, importance, lookIds, categoryId)
@@ -18,25 +18,23 @@ namespace MapDataProcessing
 
         internal override int AddKmlFile(String path)
         {
-            throw new NotImplementedException();
-
-            /*KmlFileData data = KmlFileData.getData(path);
+            KmlFileData data = KmlFileData.GetData(path);
 
             if (data.Type == KmlFileTypeEnum.LINE)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Can not add line file '{0}' to point element '{1}'", path, Id));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Can not add line file '{0}' to point element '{1}'", path, Id));
                 return -1;
             }
             else if (data.Type == KmlFileTypeEnum.POLYGON)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Can not add polygon file '{0}' to point element '{1}'", path, Id));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Can not add polygon file '{0}' to point element '{1}'", path, Id));
                 return -1;
             }
             else if (data.Type == KmlFileTypeEnum.POINT)
             {
                 if (_kmlFile != null)
                 {
-                    MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Can not add several files ('{0}' and '{1}') to point element '{2}'", _kmlFile.Path, path, Id));
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Can not add several files ('{0}' and '{1}') to point element '{2}'", _kmlFile.Path, path, Id));
                     return -1;
                 }
                 else
@@ -45,7 +43,7 @@ namespace MapDataProcessing
                 }
             }
 
-            return 0;*/
+            return 0;
         }
 
         /*internal GeoPoint Point

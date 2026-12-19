@@ -18,9 +18,9 @@ namespace MapDataProcessing
 
         private readonly Dictionary<string, MapElement> _elementDictionary = new Dictionary<string, MapElement>();
         /*private readonly List<LinkerSegment> _segmentList = new List<LinkerSegment>();
-        private readonly List<LinkerSegment>[] _segmentArray = new List<LinkerSegment>[_n];
+        private readonly List<LinkerSegment>[] _segmentArray = new List<LinkerSegment>[_n];*/
         private readonly Dictionary<LineMapElement, Dictionary<LineMapElement, int>> _attachmentDictionary = new Dictionary<LineMapElement, Dictionary<LineMapElement, int>>();
-        private readonly Dictionary<PolygonMapElement, Dictionary<PolygonMapElement, int>> _neighborPolygonDictionary = new Dictionary<PolygonMapElement, Dictionary<PolygonMapElement, int>>();*/
+        //private readonly Dictionary<PolygonMapElement, Dictionary<PolygonMapElement, int>> _neighborPolygonDictionary = new Dictionary<PolygonMapElement, Dictionary<PolygonMapElement, int>>();
 
         internal void AddElement(string id, MapElement element)
         {
@@ -92,15 +92,15 @@ namespace MapDataProcessing
 
                 for (i = i1; i <= i2; ++i) _segmentArray[i].Add(segment);
             }
-        }
+        }*/
 
-        internal void addAttachment(LineMapElement line1, LineMapElement line2)
+        internal void AddAttachment(LineMapElement line1, LineMapElement line2)
         {
             if (!_attachmentDictionary.ContainsKey(line1)) _attachmentDictionary.Add(line1, new Dictionary<LineMapElement, int>());
             if (!_attachmentDictionary[line1].ContainsKey(line2)) _attachmentDictionary[line1].Add(line2, 0);
         }
 
-        internal void addNeighbor(PolygonMapElement polygon1, PolygonMapElement polygon2)
+        /*internal void addNeighbor(PolygonMapElement polygon1, PolygonMapElement polygon2)
         {
             if (!_neighborPolygonDictionary.ContainsKey(polygon1)) _neighborPolygonDictionary.Add(polygon1, new Dictionary<PolygonMapElement, int>());
             if (!_neighborPolygonDictionary[polygon1].ContainsKey(polygon2)) _neighborPolygonDictionary[polygon1].Add(polygon2, 0);

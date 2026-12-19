@@ -13,14 +13,14 @@ namespace MapDataProcessing
         //private static int _generationCounter = 0;
         private static int _instanceCounter = 0;
 
-        internal MultipointItem(bool useBezierSucessors)
+        internal MultipointItem(bool useBezierSuccessors)
         {
-            _useBezierSuccessors = useBezierSucessors;
+            _useBezierSuccessors = useBezierSuccessors;
 
             Cap1Round = true;
             Cap2Round = true;
 
-            //if (useBezierSucessors) _type = "polygon";
+            //if (useBezierSuccessors) _type = "polygon";
             //else _type = "line";
 
             ++_instanceCounter;
@@ -77,7 +77,7 @@ namespace MapDataProcessing
                         {
                             previous1Point = list[(n + i - 2) % (n - 1)];
 
-                            if (_useBezierSucessors)
+                            if (_useBezierSuccessors)
                             {
                                 // (This concerns polygon elements and not line elements) 
                                 // 'previous1Point' is the previous point in the contour. 'BezierPredecessor' is the previous point in the current polygon of the contour.

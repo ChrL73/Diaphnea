@@ -21,7 +21,7 @@ namespace MapDataProcessing
         private readonly Dictionary<String, MapElement> _elementDictionary = new Dictionary<string, MapElement>();
         private readonly Dictionary<String, List<LineMapElement>> _attachedLineElementDictionary = new Dictionary<string, List<LineMapElement>>();
         private readonly Dictionary<String, List<LineMapElement>> _attachedPolygonElementDictionary = new Dictionary<string, List<LineMapElement>>();
-        //private readonly Dictionary<String, int> _fileNameDictionary = new Dictionary<string, int>();
+        private readonly Dictionary<String, int> _fileNameDictionary = new Dictionary<string, int>();
         private readonly ElementLinker _elementLinker = new ElementLinker();
 
         internal MapDataProcessor(String configFile)
@@ -48,6 +48,12 @@ namespace MapDataProcessing
                 result = LoadData();
             }
 
+            if (_mapData == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null after LoadData()");
+                return -1;
+            }
+
             if (result == 0)
             {
                 MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "Creating elements...");
@@ -60,13 +66,13 @@ namespace MapDataProcessing
                 result = AttachElements();
             }
 
-            /*if (result == 0)
+            if (result == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Adding KML files...");
-                result = addKmlFiles(_mapData.XmlMapData.parameters.kmlDir);
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "Adding KML files...");
+                result = AddKmlFiles(_mapData.XmlMapData.parameters.kmlDir);
             }
 
-            if (result == 0)
+            /*if (result == 0)
             {
                 MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Forming elements parts...");
                 result = formParts();
@@ -274,12 +280,18 @@ namespace MapDataProcessing
 
         private int AttachElements()
         {
+            if (_mapData == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null in AttachElements()");
+                return -1;
+            }
+
             foreach (XmlLineElement xmlLineElement in _mapData.XmlMapData.elementList.lineElementList)
             {
                 String id = xmlLineElement.id.Substring(2);
                 LineMapElement lineMapElement = (LineMapElement)_elementDictionary[id];
 
-                foreach(XmlAttachedElement xmlAttachedElement in xmlLineElement.attachmentList)
+                foreach (XmlAttachedElement xmlAttachedElement in xmlLineElement.attachmentList)
                 {
                     string attachedElementId = xmlAttachedElement.id.Substring(2);
                     MapElement attachedElement = _elementDictionary[attachedElementId];
@@ -324,7 +336,7 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*private int addKmlFiles(String path)
+        private int AddKmlFiles(String path)
         {
             FileAttributes attr;
             try
@@ -343,26 +355,32 @@ namespace MapDataProcessing
                 List<String> entries = new List<String>(Directory.EnumerateFileSystemEntries(path));
                 foreach (String entry in entries)
                 {
-                    if (addKmlFiles(entry) != 0) return -1;
+                    if (AddKmlFiles(entry) != 0) return -1;
                 }
             }
             else
             {
                 if (String.Equals(Path.GetExtension(path), ".kml", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (addKmlFile(path) != 0) return -1;
+                    if (AddKmlFile(path) != 0) return -1;
                 }
             }
 
             return 0;
         }
 
-        private int addKmlFile(string path)
+        private int AddKmlFile(string path)
         {
+            if (_mapData == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null in AttachElements()");
+                return -1;
+            }
+
             string name = Path.GetFileNameWithoutExtension(path);
             if (_fileNameDictionary.ContainsKey(name))
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Several KMl files have the same name '{0}'", name));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Several KMl files have the same name '{0}'", name));
                 return -1;
             }
 
@@ -377,14 +395,17 @@ namespace MapDataProcessing
                 {
                     string id = idList[i];
 
-                    MapElement element;
+                    MapElement? element;
                     if (_elementDictionary.TryGetValue(id, out element))
                     {
-                        if (element.addKmlFile(path) != 0) return -1;
-
-                        if (element is PolygonMapElement)
+                        if (element.AddKmlFile(path) != 0)
                         {
-                            KmlFileData data = KmlFileData.getData(path);
+                            return -1;
+                        }
+
+                        /*if (element is PolygonMapElement)
+                        {
+                            KmlFileData data = KmlFileData.GetData(path);
                             if (data.Type == KmlFileTypeEnum.LINE)
                             {
                                 int j;
@@ -402,10 +423,10 @@ namespace MapDataProcessing
                                     }
                                 }
                             }
-                        }
+                        }*/
                     }
 
-                    List<LineMapElement> lineElementList;
+                    /*List<LineMapElement> lineElementList;
                     if (_attachedLineElementDictionary.TryGetValue(id, out lineElementList))
                     {
                         foreach (LineMapElement lineElement in lineElementList)
@@ -420,14 +441,14 @@ namespace MapDataProcessing
                         {
                             if (lineElement.attachPolygonLineKmlFile(path) != 0) return -1;
                         }
-                    }
+                    }*/
                 }
             }
 
             return 0;
         }
 
-        private int formParts()
+        /*private int formParts()
         {
             foreach (MapElement element in _elementDictionary.Values)
             {

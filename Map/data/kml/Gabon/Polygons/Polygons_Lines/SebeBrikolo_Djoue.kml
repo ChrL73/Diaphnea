@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<kml>
+   <Placemark>
+      <Style id="s">
+         <LineStyle>
+            <color>ffff0000</color>
+            <width>2</width>
+         </LineStyle>
+      </Style>
+      <styleUrl>#s</styleUrl>
+      <LineString>
+         <tessellate>1</tessellate>
+         <coordinates>
+            14.07238,-.827312
+            14.063567,-.842129
+            14.050585,-.859847
+            14.027849,-.881636
+            14.021224,-.892376
+            14.010138,-.910329
+            14.004802,-.92049
+            13.996905,-.928374
+            13.991228,-.932506
+         </coordinates>
+      </LineString>
+   </Placemark>
+</kml>

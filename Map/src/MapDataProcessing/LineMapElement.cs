@@ -5,8 +5,8 @@ namespace MapDataProcessing
 {
     internal class LineMapElement : MapElement
     {
-        /*private readonly List<KmlFileData> _kmlFileList = new List<KmlFileData>();
-        private readonly List<KmlFileData> _attachedLineLineKmlFileList = new List<KmlFileData>();
+        private readonly List<KmlFileData> _kmlFileList = new List<KmlFileData>();
+        /*private readonly List<KmlFileData> _attachedLineLineKmlFileList = new List<KmlFileData>();
         private readonly List<KmlFileData> _attachedPolygonLineKmlFileList = new List<KmlFileData>();
         private readonly List<KmlFileData> _attachedPolygonPolygonKmlFileList = new List<KmlFileData>();
 
@@ -43,18 +43,16 @@ namespace MapDataProcessing
 
         internal override int AddKmlFile(String path)
         {
-            throw new NotImplementedException();
-
-            /*KmlFileData data = KmlFileData.getData(path);
+            KmlFileData data = KmlFileData.GetData(path);
 
             if (data.Type == KmlFileTypeEnum.POINT)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Can not add point file '{0}' to line element '{1}'", path, Id));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Can not add point file '{0}' to line element '{1}'", path, Id));
                 return -1;
             }
             else if (data.Type == KmlFileTypeEnum.POLYGON)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Can not add polygon file '{0}' to line element '{1}'", path, Id));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Can not add polygon file '{0}' to line element '{1}'", path, Id));
                 return -1;
             }
             else if (data.Type == KmlFileTypeEnum.LINE)
@@ -62,7 +60,7 @@ namespace MapDataProcessing
                 _kmlFileList.Add(data);
             }
 
-            return 0;*/
+            return 0;
         }
 
         /*internal int attachLineLineKmlFile(String path)

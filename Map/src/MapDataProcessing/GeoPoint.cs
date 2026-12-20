@@ -30,9 +30,7 @@ namespace MapDataProcessing
 
         internal GeoPoint(double x, double y, double z)
         {
-            throw new NotImplementedException();
-
-            /*_x = x;
+            _x = x;
             _y = y;
             _z = z;
 
@@ -46,7 +44,7 @@ namespace MapDataProcessing
             _longitude = b * Math.Asin(y / Math.Cos(_latitude));
             _latitude *= b;
 
-            if (!_mapCenterSet) updateMinAndMax();*/
+            //if (!_mapCenterSet) updateMinAndMax(); // TODO: uncomment
         }
 
         internal GeoPoint(GeoPoint point)
@@ -61,12 +59,12 @@ namespace MapDataProcessing
         }
 
         /*internal double Longitude { get { return _longitude; } }
-        internal double Latitude { get { return _latitude; } }
+        internal double Latitude { get { return _latitude; } }*/
         internal double X { get { return _x; } }
         internal double Y { get { return _y; } }
         internal double Z { get { return _z; } }
 
-        internal GeoPoint BezierSuccessor { get; set; }
+        /*internal GeoPoint BezierSuccessor { get; set; }
         internal GeoPoint BezierPredecessor { get; set; }*/
 
         static internal double Distance(GeoPoint p1, GeoPoint p2)

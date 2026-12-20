@@ -10,9 +10,9 @@ namespace MapDataProcessing
         private readonly List<KmlFileData> _attachedPolygonLineKmlFileList = new List<KmlFileData>();
         private readonly List<KmlFileData> _attachedPolygonPolygonKmlFileList = new List<KmlFileData>();
 
-        /*private readonly List<LineLinePart> _partList = new List<LineLinePart>();
+        private readonly List<LineLinePart> _partList = new List<LineLinePart>();
 
-        internal List<LineLinePart> PartList { get { return _partList; } }*/
+        internal List<LineLinePart> PartList { get { return _partList; } }
 
         internal LineMapElement(String id, MapData mapData, XmlName[] name, XmlName[]? shortName, double importance, List<string> lookIds, string categoryId) :
             base(id, mapData, name, shortName, importance, lookIds, categoryId)
@@ -98,27 +98,26 @@ namespace MapDataProcessing
 
         internal override int FormParts1()
         {
-            throw new NotImplementedException();
-
-            /*if (_kmlFileList.Count == 0)
+            if (_kmlFileList.Count == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("No KML file associated to element '{0}'", Id));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("No KML file associated to element '{0}'", Id));
                 return -1;
             }
 
-            return 0;*/
+            return 0;
         }
 
         internal override int FormParts2()
         {
-            throw new NotImplementedException();
-
-            /*double dMaxInKm = MapData.XmlMapData.parameters.maxConnectionDistanceInKm;
+            double dMaxInKm = MapData.XmlMapData.parameters.maxConnectionDistanceInKm;
 
             foreach (KmlFileData linePath in _kmlFileList)
             {
-                LineLinePart part = LineLinePart.getPart(linePath, Id);
-                if (part == null) return -1;
+                LineLinePart? part = LineLinePart.GetPart(linePath, Id);
+                if (part == null)
+                {
+                    return -1;
+                }
 
                 List<IAttachment> attachCandidates = new List<IAttachment>();
 
@@ -126,8 +125,12 @@ namespace MapDataProcessing
                 {
                     if (path != linePath)
                     {
-                        LineLinePart part2 = LineLinePart.getPart(path, Id);
-                        if (part2 == null) return -1;
+                        LineLinePart? part2 = LineLinePart.GetPart(path, Id);
+                        if (part2 == null)
+                        {
+                            return -1;
+                        }
+
                         attachCandidates.Add(part2);
                     }
                 }
@@ -136,41 +139,49 @@ namespace MapDataProcessing
                 {
                     if (path != linePath)
                     {
-                        LineLinePart part2 = LineLinePart.getPart(path, Id);
-                        if (part2 == null) return -1;
+                        LineLinePart? part2 = LineLinePart.GetPart(path, Id);
+                        if (part2 == null)
+                        {
+                            return -1;
+                        }
+
                         attachCandidates.Add(part2);
                     }
                 }
 
                 foreach (KmlFileData path in _attachedPolygonLineKmlFileList)
                 {
-                    PolygonLinePart part2 = PolygonLinePart.getPart(path);
-                    if (part2 == null) return -1;
+                    PolygonLinePart? part2 = PolygonLinePart.GetPart(path);
+                    if (part2 == null)
+                    {
+                        return -1;
+                    }
+
                     attachCandidates.Add(part2);
                 }
 
                 foreach (KmlFileData path in _attachedPolygonPolygonKmlFileList)
                 {
-                    PolygonPolygonPart part2 = PolygonPolygonPart.getPart(path, Id);
+                    PolygonPolygonPart part2 = PolygonPolygonPart.GetPart(path, Id);
                     if (part2 == null) return -1;
                     attachCandidates.Add(part2);
                 }
 
                 double d1 = dMaxInKm;
                 double d2 = dMaxInKm;
-                IAttachment attachment1 = null;
-                IAttachment attachment2 = null;
+                IAttachment? attachment1 = null;
+                IAttachment? attachment2 = null;
 
                 foreach (IAttachment attachment in attachCandidates)
                 {
-                    double d = DistanceCalculator.getDistance(attachment.AttachmentLine, part.Point1);
+                    double d = DistanceCalculator.GetDistance(attachment.AttachmentLine, part.Point1);
                     if (d < d1)
                     {
                         d1 = d;
                         attachment1 = attachment;
                     }
 
-                    d = DistanceCalculator.getDistance(attachment.AttachmentLine, part.Point2);
+                    d = DistanceCalculator.GetDistance(attachment.AttachmentLine, part.Point2);
                     if (d < d2)
                     {
                         d2 = d;
@@ -183,7 +194,7 @@ namespace MapDataProcessing
                 _partList.Add(part);
             }
 
-            return 0;*/
+            return 0;
         }
 
         internal override int GenerateCode(CodeGenerator codeGenerator)

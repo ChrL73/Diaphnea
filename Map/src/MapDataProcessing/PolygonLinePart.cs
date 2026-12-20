@@ -51,14 +51,17 @@ namespace MapDataProcessing
             return part;
         }
 
-        /*internal static PolygonLinePart GetPart(KmlFileData lineData)
+        internal static PolygonLinePart? GetPart(KmlFileData lineData)
         {
-            PolygonLinePart part;
-            if (_partDictionary.TryGetValue(lineData, out part)) return part;
+            PolygonLinePart? part;
+            if (_partDictionary.TryGetValue(lineData, out part))
+            {
+                return part;
+            }
 
-            MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Polygon line part '{0}' does not exists", lineData.Path, part._pointData2.Path, lineData.Path));
+            MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Polygon line part '{lineData.Path}' does not exist");
             return null;
-        }*/
+        }
 
         private readonly KmlFileData _lineData;
         private readonly KmlFileData _pointData1;

@@ -56,22 +56,18 @@ namespace MapDataProcessing
 
         internal override int FormParts1()
         {
-            throw new NotImplementedException();
-
-            /*if (_kmlFile == null)
+            if (_kmlFile == null)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("No KML file associated to element '{0}'", Id));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("No KML file associated to element '{0}'", Id));
                 return -1;
             }
 
-            return 0;*/
+            return 0;
         }
 
         internal override int FormParts2()
         {
-            throw new NotImplementedException();
-
-            //return 0;
+            return 0;
         }
 
         internal override int GenerateCode(CodeGenerator codeGenerator)

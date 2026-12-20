@@ -142,7 +142,7 @@ namespace MapDataProcessing
 
             while (_linePartDictionary.Count != 0)
             {
-                OrientedPolygonLinePart startPart = _linePartDictionary.FirstOrDefault().Value[0];
+                OrientedPolygonLinePart startPart = _linePartDictionary.First().Value[0];
                 OrientedPolygonLinePart? nextPart = startPart;
 
                 OrientedLineList orientedLineList = new OrientedLineList();

@@ -33,10 +33,10 @@ namespace MapDataProcessing
         {
             int result = 0;
 
-            //PolygonLinePart.clearAll();
-            //PolygonPolygonPart.clearAll();
-            //LineLinePart.clearAll();
-            //GeoPoint.reset();
+            PolygonLinePart.ClearAll();
+            PolygonPolygonPart.ClearAll();
+            LineLinePart.ClearAll();
+            //GeoPoint.Reset();
             ElementName.Reset();
             //ItemId.reset();
             Look.Reset();
@@ -466,10 +466,10 @@ namespace MapDataProcessing
 
             foreach (MapElement element in _elementDictionary.Values)
             {
-                /*if (element.FormParts2() != 0)
+                if (element.FormParts2() != 0)
                 {
                     return -1;
-                }*/
+                }
             }
 
             return 0;

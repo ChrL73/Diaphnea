@@ -19,7 +19,7 @@ namespace MapDataProcessing
             return _partDictionary.ContainsKey(lineData);
         }
 
-        /*internal static LineLinePart? GetPart(KmlFileData lineData, string elementId)
+        internal static LineLinePart? GetPart(KmlFileData lineData, string elementId)
         {
             if (PolygonLinePart.Exists(lineData))
             {
@@ -27,7 +27,7 @@ namespace MapDataProcessing
                 return null;
             }
 
-            LineLinePart part;
+            LineLinePart? part;
             if (!_partDictionary.TryGetValue(lineData, out part))
             {
                 //part = new LineLinePart(lineData, elementId);
@@ -41,30 +41,30 @@ namespace MapDataProcessing
         private readonly KmlFileData _lineData;
         private readonly bool _superposable;
         private readonly MultipointItem _smoothedLineMapItem;
-        private bool _smoothed = false;
-        internal int MapItemCppOffset { get { return _smoothedLineMapItem.CppOffset; } }
+        /*private bool _smoothed = false;
+        internal int MapItemCppOffset { get { return _smoothedLineMapItem.CppOffset; } }*/
 
         //private LineLinePart(KmlFileData lineData, string element0Id)
         private LineLinePart(KmlFileData lineData)
         {
             _lineData = lineData;
             _superposable = (!Path.GetFileName(_lineData.Path).Contains("!"));
-            //_smoothedLineMapItem = new DatabaseMapItem(false, element0Id);
-            _smoothedLineMapItem = new DatabaseMapItem(false);
+            //_smoothedLineMapItem = new MultipointItem(false, element0Id);
+            _smoothedLineMapItem = new MultipointItem(false);
         }
 
-        internal List<GeoPoint> GetLine(XmlResolution resolution)
+        /*internal List<GeoPoint> GetLine(XmlResolution resolution)
         {
             return _smoothedLineMapItem.GetLine(resolution);
-        }
+        }*/
 
         internal GeoPoint Point1 { get { return _lineData.PointList[0]; } }
         internal GeoPoint Point2 { get { return _lineData.PointList[_lineData.PointList.Count - 1]; } }
 
-        internal IAttachment Attachment1 { get; set; }
-        internal IAttachment Attachment2 { get; set; }*/
+        internal IAttachment? Attachment1 { get; set; }
+        internal IAttachment? Attachment2 { get; set; }
 
-        public List<GeoPoint> AttachmentLine { get { throw new NotImplementedException() /*return _lineData.PointList*/; } }
+        public List<GeoPoint> AttachmentLine { get { return _lineData.PointList; } }
         public MultipointItem SmoothedAttachmentLine { get { throw new NotImplementedException() /*return _smoothedLineMapItem*/; } }
 
         /*internal static int SmoothAll(MapData mapData)

@@ -7,10 +7,10 @@ namespace MapDataProcessing
     {
         private static Dictionary<KmlFileData, PolygonPolygonPart> _partDictionary = new Dictionary<KmlFileData, PolygonPolygonPart>();
 
-        /*internal static void ClearAll()
+        internal static void ClearAll()
         {
             _partDictionary.Clear();
-        }*/
+        }
 
         internal static PolygonPolygonPart GetPart(KmlFileData polygonData, string elementId)
         {
@@ -72,7 +72,7 @@ namespace MapDataProcessing
             return 0;
         }*/
 
-        public List<GeoPoint> AttachmentLine { get { throw new NotImplementedException() /* return _polygonData.PointList*/; } }
+        public List<GeoPoint> AttachmentLine { get { return _polygonData.PointList; } }
         public MultipointItem SmoothedAttachmentLine { get { throw new NotImplementedException() /* return _smoothedPolygonMapItem*/; } }
     }
 }

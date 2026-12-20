@@ -9,4 +9,16 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="LineTemplate.kml" />
+    <None Remove="PointTemplate.kml" />
+    <None Remove="PolygonTemplate.kml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="LineTemplate.kml" />
+    <EmbeddedResource Include="PointTemplate.kml" />
+    <EmbeddedResource Include="PolygonTemplate.kml" />
+  </ItemGroup>
+
 </Project>

@@ -6,7 +6,7 @@ namespace MapDataProcessing
     internal class MultipointItem
     {
         //private readonly ItemId _itemId = new ItemId();
-        //private readonly Dictionary<XmlResolution, List<GeoPoint>> _lineDictionary = new Dictionary<XmlResolution, List<GeoPoint>>();
+        private readonly Dictionary<XmlResolution, List<GeoPoint>> _lineDictionary = new Dictionary<XmlResolution, List<GeoPoint>>();
         private readonly bool _useBezierSuccessors;
         //private readonly string _type;
 
@@ -26,12 +26,12 @@ namespace MapDataProcessing
             ++_instanceCounter;
         }
 
-        /*internal void addLine(XmlResolution resolution, List<GeoPoint> line)
+        internal void AddLine(XmlResolution resolution, List<GeoPoint> line)
         {
             _lineDictionary.Add(resolution, line);
         }
 
-        internal List<GeoPoint> getLine(XmlResolution resolution)
+        /*internal List<GeoPoint> getLine(XmlResolution resolution)
         {
             List<GeoPoint> line;
             if (!_lineDictionary.TryGetValue(resolution, out line)) return null;

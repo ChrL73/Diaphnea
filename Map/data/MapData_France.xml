@@ -20,11 +20,11 @@
   </parameters>
     
   <resolutionList>
-    <resolution outputDir="../../../InfoKml_Output/France/_250m" sampleLength1="0.05" sampleRatio="5" smoothingWidth="15" />
-    <resolution outputDir="../../../InfoKml_Output/France/_500m" sampleLength1="0.1" sampleRatio="5" smoothingWidth="14" />
-    <resolution outputDir="../../../InfoKml_Output/France/_1km" sampleLength1="0.1" sampleRatio="10" smoothingWidth="24" />
-    <resolution outputDir="../../../InfoKml_Output/France/_2km" sampleLength1="0.1" sampleRatio="20" smoothingWidth="40" />
-    <resolution outputDir="../../../InfoKml_Output/France/_4km" sampleLength1="0.1" sampleRatio="40" smoothingWidth="64" />
+    <resolution outputDir="../../../../../generated/InfoKml/France/_250m" sampleLength1="0.05" sampleRatio="5" smoothingWidth="15" />
+    <resolution outputDir="../../../../../generated/InfoKml/France/_500m" sampleLength1="0.1" sampleRatio="5" smoothingWidth="14" />
+    <resolution outputDir="../../../../../generated/InfoKml/France/_1km" sampleLength1="0.1" sampleRatio="10" smoothingWidth="24" />
+    <resolution outputDir="../../../../../generated/InfoKml/France/_2km" sampleLength1="0.1" sampleRatio="20" smoothingWidth="40" />
+    <resolution outputDir="../../../../../generated/InfoKml/France/_4km" sampleLength1="0.1" sampleRatio="40" smoothingWidth="64" />
   </resolutionList>
 
   <lookList>

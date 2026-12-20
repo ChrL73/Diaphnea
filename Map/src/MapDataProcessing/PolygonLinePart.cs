@@ -105,11 +105,11 @@ namespace MapDataProcessing
                         return -1;
                     }
 
-                    /*part._smoothedLineMapItem.AddLine(resolution, smoothedLine);
-                    if (KmlWriter.write(smoothedLine, KmlFileTypeEnum.LINE, "Polygons_Lines", Path.GetFileName(part.Line.Path), resolution) != 0)
+                    part._smoothedLineMapItem.AddLine(resolution, smoothedLine);
+                    if (KmlWriter.Write(smoothedLine, KmlFileTypeEnum.LINE, "Polygons_Lines", Path.GetFileName(part.Line.Path), resolution) != 0)
                     {
                         return -1;
-                    }*/
+                    }
                 }
             }
 

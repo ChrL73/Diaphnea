@@ -93,6 +93,12 @@ namespace MapDataProcessing
                 lengthList.Add(length);
             }
 
+            if (length == 0.0)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Can not sample line '{0}': the line has a length of zero", originalLinePath));
+                return null;
+            }
+
             List<GeoPoint> sampledLine = new List<GeoPoint>();
 
             double sampleRatio = resolution.sampleRatio;
@@ -104,7 +110,6 @@ namespace MapDataProcessing
             sampleLength1 = length / nbSamplesD;
             int nbSamples = (int)nbSamplesD;
 
-            i = 0;
             int j = 0;
             length = sampleLength1;
 
@@ -127,7 +132,6 @@ namespace MapDataProcessing
                     sampledLine.Add(sample);
 
                     length += sampleLength1;
-                    ++i;
                 }
 
                 ++j;
@@ -178,13 +182,6 @@ namespace MapDataProcessing
                 if (w > pointCount - 1 - i)
                 {
                     w = pointCount - 1 - i;
-                }
-
-                if (w > i)
-                {
-                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Fail to smooth line '{0}': Smoothing width ({1}) greater than point index ({2})",
-                                                                                  originalLinePath, w, i));
-                    return null;
                 }
 
                 double d = 0.0;
@@ -285,9 +282,9 @@ namespace MapDataProcessing
             }
 
             return smoothedPolygon;
-        }
+        }*/
 
-        private static double getArea(List<GeoPoint> pointList)
+        /*private static double GetArea(List<GeoPoint> pointList)
         {
             double x0 = 0.0, y0 = 0.0, z0 = 0.0;
 
@@ -302,12 +299,16 @@ namespace MapDataProcessing
             double a = 1.0 / (double)pointCount;
             GeoPoint p0 = new GeoPoint(a * x0, a * y0, a * z0);
 
-            double uX1 = -Math.Sin(p0.Longitude);
-            double uX2 = Math.Cos(p0.Longitude);
+            const double b = Math.PI / 180.0;
+            double longitude = p0.Longitude * b;
+            double latitude = p0.Latitude * b;
+
+            double uX1 = -Math.Sin(longitude);
+            double uX2 = Math.Cos(longitude);
             double uX3 = 0.0;
-            double uY1 = -Math.Cos(p0.Longitude) * Math.Sin(p0.Latitude);
-            double uY2 = -Math.Sin(p0.Longitude) * Math.Sin(p0.Latitude);
-            double uY3 = Math.Cos(p0.Latitude);
+            double uY1 = -Math.Cos(longitude) * Math.Sin(latitude);
+            double uY2 = -Math.Sin(longitude) * Math.Sin(latitude);
+            double uY3 = Math.Cos(latitude);
 
             double area2 = 0.0;
 

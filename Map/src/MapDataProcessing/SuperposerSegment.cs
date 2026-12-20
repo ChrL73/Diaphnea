@@ -29,9 +29,12 @@ namespace MapDataProcessing
             _uz = _a2.Z - _a1.Z;
             _r = Math.Sqrt(_ux * _ux + _uy * _uy + _uz * _uz);
 
-            _ux /= _r;
-            _uy /= _r;
-            _uz /= _r;
+            if (_r != 0.0)
+            {
+                _ux /= _r;
+                _uy /= _r;
+                _uz /= _r;
+            }
         }
 
         /*internal double GetDistance(GeoPoint b)

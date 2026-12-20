@@ -78,13 +78,13 @@ namespace MapDataProcessing
                 result = FormParts();
             }
 
-            /*if (result == 0)
+            if (result == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Smoothing line parts of polygon elements...");
-                result = PolygonLinePart.smoothAll(_mapData);
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "Smoothing line parts of polygon elements...");
+                result = PolygonLinePart.SmoothAll(_mapData);
             }
 
-            if (result == 0)
+            /*if (result == 0)
             {
                 MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Smoothing polygon parts of polygon elements...");
                 result = PolygonPolygonPart.smoothAll(_mapData);

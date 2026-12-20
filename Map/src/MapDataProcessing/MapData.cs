@@ -85,8 +85,8 @@ namespace MapDataProcessing
             return _categoryDictionary[id];
         }
 
-        /*internal List<Category> CategoryList { get { return _categoryList; } }
+        //internal List<Category> CategoryList { get { return _categoryList; } }
 
-        internal  Dictionary<XmlResolution, LineSuperposer> LineSuperposerDictionary { get { return _lineSuperposerDictionary; } }*/
+        internal Dictionary<XmlResolution, LineSuperposer> LineSuperposerDictionary { get { return _lineSuperposerDictionary; } }
     }
 }

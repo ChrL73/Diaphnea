@@ -216,7 +216,7 @@ namespace MapDataProcessing
             foreach (KmlFileData kmlFileData in _pointKmlFileList)
             {
                 GeoPoint p = kmlFileData.PointList[0];
-                double d = GeoPoint.Distance(p, point);
+                double d = DistanceCalculator.GetDistance(p, point);
                 if (d < dMin)
                 {
                     result = kmlFileData;

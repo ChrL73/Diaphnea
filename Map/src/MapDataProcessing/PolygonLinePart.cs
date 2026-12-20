@@ -88,7 +88,7 @@ namespace MapDataProcessing
             return _smoothedLineMapItem.GetPointList(resolution);
         }*/
 
-        /*internal static int SmoothAll(MapData mapData)
+        internal static int SmoothAll(MapData mapData)
         {
             foreach (PolygonLinePart part in _partDictionary.Values)
             {
@@ -99,17 +99,24 @@ namespace MapDataProcessing
 
                 foreach (XmlResolution resolution in mapData.XmlMapData.resolutionList)
                 {
-                    List<GeoPoint> smoothedLine = Smoother.smoothLine(line, resolution, part.Line.Path, mapData.LineSuperposerDictionary[resolution], true);
-                    if (smoothedLine == null) return -1;
-                    part._smoothedLineMapItem.addLine(resolution, smoothedLine);
-                    if (KmlWriter.write(smoothedLine, KmlFileTypeEnum.LINE, "Polygons_Lines", Path.GetFileName(part.Line.Path), resolution) != 0) return -1;
+                    List<GeoPoint>? smoothedLine = Smoother.SmoothLine(line, resolution, part.Line.Path, mapData.LineSuperposerDictionary[resolution], true);
+                    if (smoothedLine == null)
+                    {
+                        return -1;
+                    }
+
+                    /*part._smoothedLineMapItem.AddLine(resolution, smoothedLine);
+                    if (KmlWriter.write(smoothedLine, KmlFileTypeEnum.LINE, "Polygons_Lines", Path.GetFileName(part.Line.Path), resolution) != 0)
+                    {
+                        return -1;
+                    }*/
                 }
             }
 
             return 0;
         }
 
-        internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
+        /*internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
         {
             foreach (PolygonLinePart part in _partDictionary.Values)
             {

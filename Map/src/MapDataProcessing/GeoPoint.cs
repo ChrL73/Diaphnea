@@ -34,17 +34,12 @@ namespace MapDataProcessing
             _y = y;
             _z = z;
 
-            double r = Math.Sqrt(x * x + y * y + z * z);
-            x /= r;
-            y /= r;
-            z /= r;
+            const double b = 180.0 / Math.PI;
 
-            const double b = 180.0 / 3.1415926535897932384626433832795;
-            _latitude = Math.Asin(z);
-            _longitude = b * Math.Asin(y / Math.Cos(_latitude));
-            _latitude *= b;
+            _longitude = b * Math.Atan2(y, x);
+            _latitude = b * Math.Atan2(z, Math.Sqrt(x * x + y * y));
 
-            //if (!_mapCenterSet) updateMinAndMax(); // TODO: uncomment
+            //if (!_mapCenterSet) UpdateMinAndMax(); // TODO: uncomment
         }
 
         internal GeoPoint(GeoPoint point)
@@ -58,23 +53,14 @@ namespace MapDataProcessing
             _longitude = point._longitude;*/
         }
 
-        /*internal double Longitude { get { return _longitude; } }
-        internal double Latitude { get { return _latitude; } }*/
+        internal double Longitude { get { return _longitude; } }
+        internal double Latitude { get { return _latitude; } }
         internal double X { get { return _x; } }
         internal double Y { get { return _y; } }
         internal double Z { get { return _z; } }
 
         /*internal GeoPoint BezierSuccessor { get; set; }
         internal GeoPoint BezierPredecessor { get; set; }*/
-
-        static internal double Distance(GeoPoint p1, GeoPoint p2)
-        {
-            double dx = p1._x - p2._x;
-            double dy = p1._y - p2._y;
-            double dz = p1._z - p2._z;
-
-            return Math.Sqrt(dx * dx + dy * dy + dz * dz);
-        }
 
         internal List<double> GetInfo(GeoPoint previous2Point, GeoPoint previous1Point, GeoPoint nextPoint, XmlProjectionEnum projection)
         {

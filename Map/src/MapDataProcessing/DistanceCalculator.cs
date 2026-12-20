@@ -40,6 +40,12 @@ namespace MapDataProcessing
             double uy = a2.Y - a1.Y;
             double uz = a2.Z - a1.Z;
             double r = Math.Sqrt(ux * ux + uy * uy + uz * uz);
+
+            if (r == 0.0)
+            {
+                return GetDistance(a1, b);
+            }
+
             ux /= r;
             uy /= r;
             uz /= r;
@@ -107,6 +113,12 @@ namespace MapDataProcessing
             double uy = a2.Y - a1.Y;
             double uz = a2.Z - a1.Z;
             double r = Math.Sqrt(ux * ux + uy * uy + uz * uz);
+
+            if (r == 0.0)
+            {
+                return a1;
+            }
+
             ux /= r;
             uy /= r;
             uz /= r;

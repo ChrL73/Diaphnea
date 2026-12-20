@@ -11,9 +11,9 @@ namespace MapDataProcessing
         private readonly List<KmlFileData> _lineKmlFileList = new List<KmlFileData>();
         private readonly List<KmlFileData> _polygonKmlFileList = new List<KmlFileData>();
 
-        /*private readonly Dictionary<KmlFileData, List<OrientedPolygonLinePart>> _linePartDictionary = new Dictionary<KmlFileData, List<OrientedPolygonLinePart>>();
+        private readonly Dictionary<KmlFileData, List<OrientedPolygonLinePart>> _linePartDictionary = new Dictionary<KmlFileData, List<OrientedPolygonLinePart>>();
         private readonly List<OrientedLineList> _compoundPolygonList = new List<OrientedLineList>();
-        private readonly List<PolygonPolygonPart> _polygonPartList = new List<PolygonPolygonPart>();*/
+        private readonly List<PolygonPolygonPart> _polygonPartList = new List<PolygonPolygonPart>();
         private readonly MultipointItem _contourMapItem;
 
         internal PolygonMapElement(String id, MapData mapData, XmlName[] name, XmlName[]? shortName, double importance, List<string> lookIds,
@@ -59,24 +59,22 @@ namespace MapDataProcessing
 
         internal override int FormParts1()
         {
-            throw new NotImplementedException();
-
-            /*if (_pointKmlFileList.Count == 0 && _lineKmlFileList.Count == 0 && _polygonKmlFileList.Count == 0)
+            if (_pointKmlFileList.Count == 0 && _lineKmlFileList.Count == 0 && _polygonKmlFileList.Count == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("No Kml file associated to element '{0}'", Id));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("No Kml file associated to element '{0}'", Id));
                 return -1;
             }
 
             if (_pointKmlFileList.Count != _lineKmlFileList.Count)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Point count ({0}) should be equal to line count ({1}) for element '{2}'",
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Point count ({0}) should be equal to line count ({1}) for element '{2}'",
                                                                               _pointKmlFileList.Count, _lineKmlFileList.Count, Id));
                 return -1;
             }
 
             if (_pointKmlFileList.Count == 1)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Point count ({0}) can not be equal to 1 for element '{1}'",
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Point count ({0}) can not be equal to 1 for element '{1}'",
                                                                               _pointKmlFileList.Count, Id));
                 return -1;
             }
@@ -85,38 +83,49 @@ namespace MapDataProcessing
 
             foreach (KmlFileData line in _lineKmlFileList)
             {
-                KmlFileData point1 = getNearestPoint(line.PointList[0]);
+                KmlFileData? point1 = GetNearestPoint(line.PointList[0]);
                 if (point1 == null)
                 {
-                    MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Can't associate point1 to line '{0}' for element '{1}' with maxConnectionDistanceInKm={2}",
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Can't associate point1 to line '{0}' for element '{1}' with maxConnectionDistanceInKm={2}",
                                                                                   line.Path, Id, dMaxInKm));
                     return -1;
                 }
 
-                KmlFileData point2 = getNearestPoint(line.PointList[line.PointList.Count - 1]);
+                KmlFileData? point2 = GetNearestPoint(line.PointList[line.PointList.Count - 1]);
                 if (point2 == null)
                 {
-                    MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Can't associate point2 to line '{0}' for element '{1}' with maxConnectionDistanceInKm={2}",
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Can't associate point2 to line '{0}' for element '{1}' with maxConnectionDistanceInKm={2}",
                                                                                   line.Path, Id, dMaxInKm));
                     return -1;
                 }
 
-                PolygonLinePart part = PolygonLinePart.getPart(line, point1, point2, Id);
-                if (part == null) return -1;
+                PolygonLinePart? part = PolygonLinePart.GetPart(line, point1, point2, Id);
+                if (part == null)
+                {
+                    return -1;
+                }
 
                 OrientedPolygonLinePart directPart = new OrientedPolygonLinePart(part, OrientationEnum.DIRECT);
                 OrientedPolygonLinePart inversePart = new OrientedPolygonLinePart(part, OrientationEnum.INVERSE);
 
-                if (!_linePartDictionary.ContainsKey(point1)) _linePartDictionary.Add(point1, new List<OrientedPolygonLinePart>());
+                if (!_linePartDictionary.ContainsKey(point1))
+                {
+                    _linePartDictionary.Add(point1, new List<OrientedPolygonLinePart>());
+                }
+
                 _linePartDictionary[point1].Add(directPart);
 
-                if (!_linePartDictionary.ContainsKey(point2)) _linePartDictionary.Add(point2, new List<OrientedPolygonLinePart>());
+                if (!_linePartDictionary.ContainsKey(point2))
+                {
+                    _linePartDictionary.Add(point2, new List<OrientedPolygonLinePart>());
+                }
+
                 _linePartDictionary[point2].Add(inversePart);
             }
 
             if (_linePartDictionary.Count != _lineKmlFileList.Count)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Fail to form parts for element '{0}': {1} lines in element, {2} parts formed",
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Fail to form parts for element '{0}': {1} lines in element, {2} parts formed",
                                                                               Id, _lineKmlFileList.Count, _linePartDictionary.Count));
                 return -1;
             }
@@ -125,7 +134,7 @@ namespace MapDataProcessing
             {
                 if (pair.Value.Count != 2)
                 {
-                    MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Fail to form parts for element '{0}': {1} oriented lines instead of 2 for point '{2}'",
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Fail to form parts for element '{0}': {1} oriented lines instead of 2 for point '{2}'",
                                                                                   Id, pair.Value.Count, pair.Key.Path));
                     return -1;
                 }
@@ -134,7 +143,7 @@ namespace MapDataProcessing
             while (_linePartDictionary.Count != 0)
             {
                 OrientedPolygonLinePart startPart = _linePartDictionary.FirstOrDefault().Value[0];
-                OrientedPolygonLinePart nextPart = startPart;
+                OrientedPolygonLinePart? nextPart = startPart;
 
                 OrientedLineList orientedLineList = new OrientedLineList();
                 List<KmlFileData> keysToRemove = new List<KmlFileData>();
@@ -143,28 +152,34 @@ namespace MapDataProcessing
                 {
                     orientedLineList.LineList.Add(nextPart);
                     keysToRemove.Add(nextPart.Point1);
-                    nextPart = getNextPart(nextPart);
-                    if (nextPart == startPart || nextPart == null) break;
+                    nextPart = GetNextPart(nextPart);
+                    if (nextPart == startPart || nextPart == null)
+                    {
+                        break;
+                    }
                 }
 
                 if (nextPart == null)
                 {
-                    MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Fail to sort parts for element '{0}' (Next part not found)", Id));
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Fail to sort parts for element '{0}' (Next part not found)", Id));
                     return -1;
                 }
 
-                foreach (KmlFileData key in keysToRemove) _linePartDictionary.Remove(key);
+                foreach (KmlFileData key in keysToRemove)
+                {
+                    _linePartDictionary.Remove(key);
+                }
 
                 _compoundPolygonList.Add(orientedLineList);
             }
 
             foreach (KmlFileData polygon in _polygonKmlFileList)
             {
-                PolygonPolygonPart part = PolygonPolygonPart.getPart(polygon, Id);
+                PolygonPolygonPart part = PolygonPolygonPart.GetPart(polygon, Id);
                 _polygonPartList.Add(part);
             }
 
-            return 0;*/
+            return 0;
         }
 
         internal override int FormParts2()
@@ -172,26 +187,36 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*private OrientedPolygonLinePart getNextPart(OrientedPolygonLinePart part)
+        private OrientedPolygonLinePart? GetNextPart(OrientedPolygonLinePart part)
         {
-            List<OrientedPolygonLinePart> partList;
-            if (!_linePartDictionary.TryGetValue(part.Point2, out partList)) return null;
+            List<OrientedPolygonLinePart>? partList;
+            if (!_linePartDictionary.TryGetValue(part.Point2, out partList))
+            {
+                return null;
+            }
 
-            if (partList[0].Line == part.Line && partList[1].Line != part.Line) return partList[1];
-            if (partList[0].Line != part.Line && partList[1].Line == part.Line) return partList[0];
+            if (partList[0].Line == part.Line && partList[1].Line != part.Line)
+            {
+                return partList[1];
+            }
+
+            if (partList[0].Line != part.Line && partList[1].Line == part.Line)
+            {
+                return partList[0];
+            }
 
             return null;
-        }*/
+        }
 
-        /*private KmlFileData getNearestPoint(GeoPoint point)
+        private KmlFileData? GetNearestPoint(GeoPoint point)
         {
-            KmlFileData result = null;
+            KmlFileData? result = null;
             double dMin = MapData.XmlMapData.parameters.maxConnectionDistanceInKm;
 
             foreach (KmlFileData kmlFileData in _pointKmlFileList)
             {
                 GeoPoint p = kmlFileData.PointList[0];
-                double d = GeoPoint.distance(p, point);
+                double d = GeoPoint.Distance(p, point);
                 if (d < dMin)
                 {
                     result = kmlFileData;
@@ -200,7 +225,7 @@ namespace MapDataProcessing
             }
 
             return result;
-        }*/
+        }
 
         internal int FormContours()
         {

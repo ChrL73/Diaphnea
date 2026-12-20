@@ -71,13 +71,11 @@ namespace MapDataProcessing
 
         static internal double Distance(GeoPoint p1, GeoPoint p2)
         {
-            throw new NotImplementedException();
-
-            /*double dx = p1._x - p2._x;
+            double dx = p1._x - p2._x;
             double dy = p1._y - p2._y;
             double dz = p1._z - p2._z;
 
-            return Math.Sqrt(dx * dx + dy * dy + dz * dz);*/
+            return Math.Sqrt(dx * dx + dy * dy + dz * dz);
         }
 
         internal List<double> GetInfo(GeoPoint previous2Point, GeoPoint previous1Point, GeoPoint nextPoint, XmlProjectionEnum projection)

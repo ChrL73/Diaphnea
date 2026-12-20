@@ -72,13 +72,13 @@ namespace MapDataProcessing
                 result = AddKmlFiles(_mapData.XmlMapData.parameters.kmlDir);
             }
 
-            /*if (result == 0)
+            if (result == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Forming elements parts...");
-                result = formParts();
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "Forming elements parts...");
+                result = FormParts();
             }
 
-            if (result == 0)
+            /*if (result == 0)
             {
                 MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Smoothing line parts of polygon elements...");
                 result = PolygonLinePart.smoothAll(_mapData);
@@ -454,22 +454,28 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*private int formParts()
+        private int FormParts()
         {
             foreach (MapElement element in _elementDictionary.Values)
             {
-                if (element.formParts1() != 0) return -1;
+                if (element.FormParts1() != 0)
+                {
+                    return -1;
+                }
             }
 
             foreach (MapElement element in _elementDictionary.Values)
             {
-                if (element.formParts2() != 0) return -1;
+                /*if (element.FormParts2() != 0)
+                {
+                    return -1;
+                }*/
             }
 
             return 0;
         }
 
-        private int formContours()
+        /*private int formContours()
         {
             foreach (PolygonMapElement element in _elementDictionary.Values.OfType<PolygonMapElement>())
             {

@@ -21,7 +21,7 @@ namespace MapDataProcessing
             Cap2Round = true;
 
             //if (useBezierSuccessors) _type = "polygon";
-            //else _type = "line";
+            //else _type = "line"; // TODO: uncomment
 
             ++_instanceCounter;
         }
@@ -42,14 +42,18 @@ namespace MapDataProcessing
         internal bool Cap1Round { private get; set; }
         internal bool Cap2Round { private get; set; }
 
-        /*internal List<GeoPoint> getPointList(XmlResolution resolution)
+        /*internal List<GeoPoint>? GetPointList(XmlResolution resolution)
         {
-            List<GeoPoint> list;
-            if (_lineDictionary.TryGetValue(resolution, out list)) return list;
-            return null;
-        }
+            List<GeoPoint>? list;
+            if (_lineDictionary.TryGetValue(resolution, out list))
+            {
+                return list;
+            }
 
-        internal int generateCode(CodeGenerator codeGenerator, MapData mapData, string itemName)
+            return null;
+        }*/
+
+        /*internal int generateCode(CodeGenerator codeGenerator, MapData mapData, string itemName)
         {
             List<List<double>> lineList = new List<List<double>>();
 

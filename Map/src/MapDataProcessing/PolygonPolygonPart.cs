@@ -37,12 +37,12 @@ namespace MapDataProcessing
             _smoothedPolygonMapItem = new MultipointItem(false);
         }
 
-        /*internal KmlFileData Polygon { get { return _polygonData; } }
+        internal KmlFileData Polygon { get { return _polygonData; } }
 
-        internal List<GeoPoint> GetPointList(XmlResolution resolution)
+        /*internal List<GeoPoint> GetPointList(XmlResolution resolution)
         {
             return _smoothedPolygonMapItem.GetPointList(resolution);
-        }
+        }*/
 
         internal static int SmoothAll(MapData mapData)
         {
@@ -52,17 +52,21 @@ namespace MapDataProcessing
 
                 foreach (XmlResolution resolution in mapData.XmlMapData.resolutionList)
                 {
-                    List<GeoPoint> smoothedPolygon = Smoother.smoothPolygon(line, resolution, part.Polygon.Path);
-                    if (smoothedPolygon == null) return -1;
+                    List<GeoPoint>? smoothedPolygon = Smoother.SmoothPolygon(line, resolution, part.Polygon.Path);
+                    if (smoothedPolygon == null)
+                    {
+                        return -1;
+                    }
+
                     part._smoothedPolygonMapItem.AddLine(resolution, smoothedPolygon);
-                    KmlWriter.write(smoothedPolygon, KmlFileTypeEnum.POLYGON, "Polygons_Polygons", Path.GetFileName(part.Polygon.Path), resolution);
+                    KmlWriter.Write(smoothedPolygon, KmlFileTypeEnum.POLYGON, "Polygons_Polygons", Path.GetFileName(part.Polygon.Path), resolution);
                 }
             }
 
             return 0;
         }
 
-        internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
+        /*internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
         {
             foreach (PolygonPolygonPart part in _partDictionary.Values)
             {

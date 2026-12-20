@@ -35,18 +35,24 @@ namespace MapDataProcessing
             return smoothedLine;
         }
 
-        /*static internal List<GeoPoint> smoothPolygon(List<GeoPoint> originalLine, XmlResolution resolution, String originalLinePath)
+        static internal List<GeoPoint>? SmoothPolygon(List<GeoPoint> originalLine, XmlResolution resolution, String originalLinePath)
         {
-            List<GeoPoint> sampledPolygon = getSampledLine(originalLine, resolution, 3, originalLinePath);
-            if (sampledPolygon == null) return null;
+            List<GeoPoint>? sampledPolygon = GetSampledLine(originalLine, resolution, 3, originalLinePath);
+            if (sampledPolygon == null)
+            {
+                return null;
+            }
 
-            List<GeoPoint> smoothedPolygon = getSmoothedPolygon(sampledPolygon, resolution, originalLinePath);
-            if (smoothedPolygon == null) return null;
+            List<GeoPoint>? smoothedPolygon = GetSmoothedPolygon(sampledPolygon, resolution, originalLinePath);
+            if (smoothedPolygon == null)
+            {
+                return null;
+            }
 
             return smoothedPolygon;
         }
 
-        static internal double getLineLength(List<GeoPoint> line)
+        /*static internal double getLineLength(List<GeoPoint> line)
         {
             int pointCount = line.Count;
             if (pointCount < 2) return 0.0;
@@ -211,35 +217,38 @@ namespace MapDataProcessing
             return smoothedLine;
         }
 
-        /*static private List<GeoPoint> getSmoothedPolygon(List<GeoPoint> sampledPolygon, XmlResolution resolution, String originalLinePath)
+        static private List<GeoPoint>? GetSmoothedPolygon(List<GeoPoint> sampledPolygon, XmlResolution resolution, String originalLinePath)
         {
-            int sampleRatio = Int32.Parse(resolution.sampleRatio);
+            int sampleRatio = resolution.sampleRatio;
             if ((sampledPolygon.Count - 1) % sampleRatio != 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Fail to smooth polygon '{0}': Sample count ({1}) is not divisible by the sample ratio ({2})",
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Fail to smooth polygon '{0}': Sample count ({1}) is not divisible by the sample ratio ({2})",
                                                                               originalLinePath, sampledPolygon.Count - 1, sampleRatio));
                 return null;
             }
 
             int pointCount = sampledPolygon.Count;
             double x0 = 0.0, y0 = 0.0, z0 = 0.0;
-            foreach (GeoPoint p1 in sampledPolygon)
+
+            for (int i = 0; i < pointCount - 1; ++i)
             {
+                GeoPoint p1 = sampledPolygon[i];
+
                 x0 += p1.X;
                 y0 += p1.Y;
                 z0 += p1.Z;
             }
-            x0 /= (double)pointCount;
-            y0 /= (double)pointCount;
-            z0 /= (double)pointCount;
 
-            double area0 = getArea(sampledPolygon);
+            x0 /= (double)(pointCount - 1);
+            y0 /= (double)(pointCount - 1);
+            z0 /= (double)(pointCount - 1);
+
+            double area0 = GetArea(sampledPolygon);
 
             List<GeoPoint> smoothedPolygon0 = new List<GeoPoint>();
 
-            int i;
-            int width = Int32.Parse(resolution.smoothingWidth);
-            for (i = 0; i < pointCount; i += sampleRatio)
+            int width = resolution.smoothingWidth;
+            for (int i = 0; i < pointCount; i += sampleRatio)
             {
                 double d = 0.0;
                 double x = 0.0;
@@ -255,9 +264,14 @@ namespace MapDataProcessing
                         double u = (double)(j - i) / (double)width;
                         coeff = Math.Exp(-5.0 * u * u);
                     }
+
                     d += coeff;
                     int k = j;
-                    while (k < 0) k += pointCount - 1;
+                    while (k < 0)
+                    {
+                        k += pointCount - 1;
+                    }
+
                     k %= pointCount - 1;
                     x += coeff * sampledPolygon[k].X;
                     y += coeff * sampledPolygon[k].Y;
@@ -267,36 +281,38 @@ namespace MapDataProcessing
                 smoothedPolygon0.Add(new GeoPoint(x / d, y / d, z / d));
             }
 
-            double area1 = getArea(smoothedPolygon0);
+            double area1 = GetArea(smoothedPolygon0);
             double ratio = Math.Pow(area0 / area1, 0.35);
 
             List<GeoPoint> smoothedPolygon = new List<GeoPoint>();
             pointCount = smoothedPolygon0.Count;
-            for (i = 0; i < pointCount; ++i)
+            for (int i = 0; i < pointCount; ++i)
             {
                 double x = x0 + ratio * (smoothedPolygon0[i].X - x0);
                 double y = y0 + ratio * (smoothedPolygon0[i].Y - y0);
                 double z = z0 + ratio * (smoothedPolygon0[i].Z - z0);
 
-                smoothedPolygon.Add(new GeoPoint (x, y, z));
+                smoothedPolygon.Add(new GeoPoint(x, y, z));
             }
 
             return smoothedPolygon;
-        }*/
+        }
 
-        /*private static double GetArea(List<GeoPoint> pointList)
+        private static double GetArea(List<GeoPoint> pointList)
         {
             double x0 = 0.0, y0 = 0.0, z0 = 0.0;
+            int pointCount = pointList.Count;
 
-            foreach (GeoPoint p1 in pointList)
+            for (int i = 0; i < pointCount - 1; ++i)
             {
+                GeoPoint p1 = pointList[i];
+
                 x0 += p1.X;
                 y0 += p1.Y;
                 z0 += p1.Z;
             }
 
-            int pointCount = pointList.Count;
-            double a = 1.0 / (double)pointCount;
+            double a = 1.0 / (double)(pointCount - 1);
             GeoPoint p0 = new GeoPoint(a * x0, a * y0, a * z0);
 
             const double b = Math.PI / 180.0;
@@ -312,8 +328,7 @@ namespace MapDataProcessing
 
             double area2 = 0.0;
 
-            int i;
-            for (i = 0; i < pointCount - 1; ++i)
+            for (int i = 0; i < pointCount - 1; ++i)
             {
                 GeoPoint p1 = pointList[i];
                 GeoPoint p2 = pointList[i + 1];
@@ -327,6 +342,6 @@ namespace MapDataProcessing
             }
 
             return 0.5 * area2;
-        }*/
+        }
     }
 }

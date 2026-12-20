@@ -84,13 +84,13 @@ namespace MapDataProcessing
                 result = PolygonLinePart.SmoothAll(_mapData);
             }
 
-            /*if (result == 0)
+            if (result == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Smoothing polygon parts of polygon elements...");
-                result = PolygonPolygonPart.smoothAll(_mapData);
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "Smoothing polygon parts of polygon elements...");
+                result = PolygonPolygonPart.SmoothAll(_mapData);
             }
 
-            if (result == 0)
+            /*if (result == 0)
             {
                 MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Classifying segment for superposing algorithm...");
                 foreach (XmlResolution xmlResolution in _mapData.XmlMapData.resolutionList)

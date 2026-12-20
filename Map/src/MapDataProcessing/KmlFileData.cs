@@ -22,8 +22,6 @@ namespace MapDataProcessing
             return data;
         }
 
-        private static CultureInfo _cultureInfo = new CultureInfo("en-US");
-
         private readonly String _path;
         private readonly KmlFileTypeEnum _type = KmlFileTypeEnum.NONE;
         private readonly List<GeoPoint> _pointList = new List<GeoPoint>();
@@ -120,7 +118,7 @@ namespace MapDataProcessing
                     }
 
                     double lon;
-                    if (!Double.TryParse(coordinateArray[0], NumberStyles.Number | NumberStyles.AllowExponent, _cultureInfo, out lon))
+                    if (!Double.TryParse(coordinateArray[0], NumberStyles.Number | NumberStyles.AllowExponent, CultureInfo.InvariantCulture, out lon))
                     {
                         MessageLogger.AddMessage(XmlLogLevelEnum.WARNING, String.Format("Invalid file, can't convert {0} to double, {1} ignored", coordinateArray[0], path));
                         _type = KmlFileTypeEnum.NONE;
@@ -129,7 +127,7 @@ namespace MapDataProcessing
                     }
 
                     double lat;
-                    if (!Double.TryParse(coordinateArray[1], NumberStyles.Number | NumberStyles.AllowExponent, _cultureInfo, out lat))
+                    if (!Double.TryParse(coordinateArray[1], NumberStyles.Number | NumberStyles.AllowExponent, CultureInfo.InvariantCulture, out lat))
                     {
                         MessageLogger.AddMessage(XmlLogLevelEnum.WARNING, String.Format("Invalid file, can't convert {0} to double, {1} ignored", coordinateArray[1], path));
                         _type = KmlFileTypeEnum.NONE;

@@ -162,6 +162,14 @@ namespace MapDataProcessing
                 _pointList.Clear();
                 return;
             }
+
+            if (_type == KmlFileTypeEnum.POLYGON && DistanceCalculator.GetDistance(_pointList[0], _pointList[^1]) != 0.0)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.WARNING, $"Polygon is not closed, file {path} ignored");
+                _type = KmlFileTypeEnum.NONE;
+                _pointList.Clear();
+                return;
+            }
         }
 
         internal String Path { get { return _path; } }

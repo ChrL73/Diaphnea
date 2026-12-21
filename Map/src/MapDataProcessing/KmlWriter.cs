@@ -10,7 +10,7 @@ namespace MapDataProcessing
 {
     internal static class KmlWriter
     {
-        static internal int Write(List<GeoPoint> pointList, KmlFileTypeEnum type, String subDir, String fileName, XmlResolution resolution)
+        internal static int Write(List<GeoPoint> pointList, KmlFileTypeEnum type, String subDir, String fileName, XmlResolution resolution)
         {
             string dir = Path.Combine(resolution.outputDir, subDir);
 

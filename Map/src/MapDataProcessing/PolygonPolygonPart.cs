@@ -59,7 +59,10 @@ namespace MapDataProcessing
                     }
 
                     part._smoothedPolygonMapItem.AddLine(resolution, smoothedPolygon);
-                    KmlWriter.Write(smoothedPolygon, KmlFileTypeEnum.POLYGON, "Polygons_Polygons", Path.GetFileName(part.Polygon.Path), resolution);
+                    if (KmlWriter.Write(smoothedPolygon, KmlFileTypeEnum.POLYGON, "Polygons_Polygons", Path.GetFileName(part.Polygon.Path), resolution) != 0)
+                    {
+                        return -1;
+                    }
                 }
             }
 

@@ -36,7 +36,7 @@ namespace MapDataProcessing
             PolygonLinePart.ClearAll();
             PolygonPolygonPart.ClearAll();
             LineLinePart.ClearAll();
-            //GeoPoint.Reset();
+            GeoPoint.Reset();
             ElementName.Reset();
             //ItemId.reset();
             Look.Reset();
@@ -90,16 +90,21 @@ namespace MapDataProcessing
                 result = PolygonPolygonPart.SmoothAll(_mapData);
             }
 
-            /*if (result == 0)
+            if (result == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Classifying segment for superposing algorithm...");
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "Classifying segment for superposing algorithm...");
                 foreach (XmlResolution xmlResolution in _mapData.XmlMapData.resolutionList)
                 {
-                    _mapData.LineSuperposerDictionary[xmlResolution].classifySegments(_mapData.XmlMapData.parameters.superposingThreshold);
+                    result = _mapData.LineSuperposerDictionary[xmlResolution].ClassifySegments(_mapData.XmlMapData.parameters.superposingThreshold);
+
+                    if (result != 0)
+                    {
+                        break;
+                    }
                 }
             }
 
-            if (result == 0)
+            /*if (result == 0)
             {
                 MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Smoothing line parts of line elements...");
                 result = LineLinePart.smoothAll(_mapData);

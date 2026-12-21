@@ -11,22 +11,22 @@ namespace MapDataProcessing
 {
     internal class LineSuperposer
     {
-        /*private double _threshold;
+        private double _threshold;
         private int _nX;
         private int _nY;
         private int _nZ;
-        //private double _dx;
-        //private double _dy;
-        //private double _dz;
+        private double _dx;
+        private double _dy;
+        private double _dz;
         private double _xMin;
         private double _xMax;
         private double _yMin;
         private double _yMax;
         private double _zMin;
-        private double _zMax;*/
+        private double _zMax;
 
         private readonly List<SuperposerSegment> _segmentList = new List<SuperposerSegment>();
-        //private readonly Dictionary<int, SuperposerArea> _areaDictionary = new Dictionary<int, SuperposerArea>();
+        private readonly Dictionary<int, SuperposerArea> _areaDictionary = new Dictionary<int, SuperposerArea>();
 
         internal void AddReferenceLine(List<GeoPoint> pointList)
         {
@@ -37,38 +37,58 @@ namespace MapDataProcessing
             }
         }
 
-        /*internal void classifySegments(double threshold)
+        internal int ClassifySegments(double threshold)
         {
+            if (GeoPoint.XMin is not double xMin ||
+                GeoPoint.XMax is not double xMax ||
+                GeoPoint.YMin is not double yMin ||
+                GeoPoint.YMax is not double yMax ||
+                GeoPoint.ZMin is not double zMin ||
+                GeoPoint.ZMax is not double zMax)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Geographic bounds have not been initialized");
+                return -1;
+            }
+
             _threshold = threshold;
 
-            _xMin = GeoPoint.XMin.Value;
-            _xMax = GeoPoint.XMax.Value;
-            _yMin = GeoPoint.YMin.Value;
-            _yMax = GeoPoint.YMax.Value;
-            _zMin = GeoPoint.ZMin.Value;
-            _zMax = GeoPoint.ZMax.Value;
+            _xMin = xMin;
+            _xMax = xMax;
+            _yMin = yMin;
+            _yMax = yMax;
+            _zMin = zMin;
+            _zMax = zMax;
 
-            _Dx = _xMax - _xMin;
-            _Dy = _yMax - _yMin;
-            _Dz = _zMax - _zMin;
+            _dx = _xMax - _xMin;
+            _dy = _yMax - _yMin;
+            _dz = _zMax - _zMin;
 
-            double d = _Dx;
-            if (_Dy > d) d = _Dy;
-            if (_Dz > d) d = _Dz;
+            double d = _dx;
+            if (_dy > d)
+            {
+                d = _dy;
+            }
 
-            _nX = (int)Math.Ceiling(50.0 * _Dx / d);
-            _nY = (int)Math.Ceiling(50.0 * _Dy / d);
-            _nZ = (int)Math.Ceiling(50.0 * _Dz / d);
+            if (_dz > d)
+            {
+                d = _dz;
+            }
+
+            _nX = (int)Math.Ceiling(50.0 * _dx / d);
+            _nY = (int)Math.Ceiling(50.0 * _dy / d);
+            _nZ = (int)Math.Ceiling(50.0 * _dz / d);
 
             foreach (SuperposerSegment segment in _segmentList)
             {
                 Dictionary<int, SuperposerArea> areaDictionary = new Dictionary<int, SuperposerArea>();
-                getArea(segment.A1, areaDictionary);
-                getArea(segment.A2, areaDictionary);
+                GetArea(segment.A1, areaDictionary);
+                GetArea(segment.A2, areaDictionary);
 
-                foreach (SuperposerArea area in areaDictionary.Values) area.addSegment(segment);
+                foreach (SuperposerArea area in areaDictionary.Values) area.AddSegment(segment);
             }
-        }*/
+
+            return 0;
+        }
 
         /*internal void SuperposeLine(List<GeoPoint> pointList)
         {
@@ -156,7 +176,7 @@ namespace MapDataProcessing
             lineJ.InsertRange(j1, line);
         }*/
 
-        /*private void getArea(GeoPoint point, Dictionary<int, SuperposerArea> areaDictionary)
+        private void GetArea(GeoPoint point, Dictionary<int, SuperposerArea> areaDictionary)
         {
             int i, j, k;
             double x, y, z;
@@ -169,9 +189,9 @@ namespace MapDataProcessing
                     for (k = -1; k <= 1; ++k)
                     {
                         z = point.Z + (double)k * _threshold;
-                        int index = getIndex(x, y, z);
+                        int index = GetIndex(x, y, z);
 
-                        SuperposerArea area = null;
+                        SuperposerArea? area = null;
                         if (!_areaDictionary.TryGetValue(index, out area))
                         {
                             area = new SuperposerArea();
@@ -200,7 +220,7 @@ namespace MapDataProcessing
             return _nZ * (iX * _nY + iY) + iZ;
         }
 
-        private SuperposerPoint? GetNearestPoint(GeoPoint point)
+        /*private SuperposerPoint? GetNearestPoint(GeoPoint point)
         {
             int index = GetIndex(point.X, point.Y, point.Z);
 

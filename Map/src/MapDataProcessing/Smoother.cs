@@ -282,6 +282,13 @@ namespace MapDataProcessing
             }
 
             double area1 = GetArea(smoothedPolygon0);
+
+            if (!double.IsFinite(area0) || !double.IsFinite(area1) || area0 == 0.0 || area1 == 0.0 || Math.Sign(area0) != Math.Sign(area1))
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Invalid area while smoothing polygon '{originalLinePath}'");
+                return null;
+            }
+
             double ratio = Math.Pow(area0 / area1, 0.35);
 
             List<GeoPoint> smoothedPolygon = new List<GeoPoint>();

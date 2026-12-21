@@ -25,7 +25,10 @@ namespace MapDataProcessing
             _y = r * Math.Sin(longitude) * Math.Cos(latitude);
             _z = r * Math.Sin(latitude);
 
-            //if (!_mapCenterSet) updateMinAndMax(); // TODO : uncomment
+            if (!_mapCenterSet)
+            {
+                UpdateMinAndMax();
+            }
         }
 
         internal GeoPoint(double x, double y, double z)
@@ -39,7 +42,10 @@ namespace MapDataProcessing
             _longitude = b * Math.Atan2(y, x);
             _latitude = b * Math.Atan2(z, Math.Sqrt(x * x + y * y));
 
-            //if (!_mapCenterSet) UpdateMinAndMax(); // TODO: uncomment
+            if (!_mapCenterSet)
+            {
+                UpdateMinAndMax();
+            }
         }
 
         internal GeoPoint(GeoPoint point)
@@ -181,7 +187,7 @@ namespace MapDataProcessing
             internal double Y { get { return _y; } }
         }
 
-        private readonly Dictionary<XmlProjectionEnum, Pair> _projectionDictionary = new Dictionary<XmlProjectionEnum, Pair>();
+        private readonly Dictionary<XmlProjectionEnum, Pair> _projectionDictionary = new Dictionary<XmlProjectionEnum, Pair>();*/
 
         static private double? _xMin = null;
         static private double? _xMax = null;
@@ -190,8 +196,8 @@ namespace MapDataProcessing
         static private double? _zMin = null;
         static private double? _zMax = null;
         static private bool _mapCenterSet = false;
-        static private double _uX1, _uX2, _uX3;
-        static private double _uY1, _uY2, _uY3;
+        //static private double _uX1, _uX2, _uX3;
+        //static private double _uY1, _uY2, _uY3;
 
         static internal double? XMin { get { return _xMin; } }
         static internal double? XMax { get { return _xMax; } }
@@ -200,7 +206,7 @@ namespace MapDataProcessing
         static internal double? ZMin { get { return _zMin; } }
         static internal double? ZMax { get { return _zMax; } }
 
-        static internal void reset()
+        static internal void Reset()
         {
             _xMin = null;
             _xMax = null;
@@ -211,7 +217,7 @@ namespace MapDataProcessing
             _mapCenterSet = false;
         }
 
-        private void updateMinAndMax()
+        private void UpdateMinAndMax()
         {
             if (_xMin == null || _x < _xMin) _xMin = _x;
             if (_xMax == null || _x > _xMax) _xMax = _x;
@@ -221,7 +227,7 @@ namespace MapDataProcessing
             if (_zMax == null || _z > _zMax) _zMax = _z;
         }
 
-        internal bool getProjection(XmlProjectionEnum projection, out double X, out double Y)
+        /*internal bool GetProjection(XmlProjectionEnum projection, out double X, out double Y)
         {
             if (!_mapCenterSet) setMapCenter();
 

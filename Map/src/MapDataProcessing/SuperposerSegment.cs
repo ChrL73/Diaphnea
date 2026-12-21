@@ -14,8 +14,8 @@ namespace MapDataProcessing
         private readonly double _uz;
         private readonly double _r;
 
-        /*internal GeoPoint A1 { get { return _a1; } }
-        internal GeoPoint A2 { get { return _a2; } }*/
+        internal GeoPoint A1 { get { return _a1; } }
+        internal GeoPoint A2 { get { return _a2; } }
 
         internal SuperposerSegment(List<GeoPoint> line, int i1)
         {

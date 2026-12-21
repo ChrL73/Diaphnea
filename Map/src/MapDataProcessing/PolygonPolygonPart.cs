@@ -7,7 +7,7 @@ namespace MapDataProcessing
     {
         private static Dictionary<KmlFileData, PolygonPolygonPart> _partDictionary = new Dictionary<KmlFileData, PolygonPolygonPart>();
 
-        internal static void ClearAll()
+        internal static void Reset()
         {
             _partDictionary.Clear();
         }

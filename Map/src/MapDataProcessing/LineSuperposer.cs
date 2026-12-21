@@ -1,12 +1,6 @@
 // SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace MapDataProcessing
 {
     internal class LineSuperposer
@@ -63,6 +57,12 @@ namespace MapDataProcessing
             _dy = _yMax - _yMin;
             _dz = _zMax - _zMin;
 
+            if (_dx <= 0.0 || _dy <= 0.0 || _dz <= 0.0)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Invalid geographic bounds: all three dimensions must be positive");
+                return -1;
+            }
+
             double d = _dx;
             if (_dy > d)
             {
@@ -80,11 +80,14 @@ namespace MapDataProcessing
 
             foreach (SuperposerSegment segment in _segmentList)
             {
-                Dictionary<int, SuperposerArea> areaDictionary = new Dictionary<int, SuperposerArea>();
-                GetArea(segment.A1, areaDictionary);
-                GetArea(segment.A2, areaDictionary);
+                HashSet<SuperposerArea> areas = new HashSet<SuperposerArea>();
+                GetArea(segment.A1, areas);
+                GetArea(segment.A2, areas);
 
-                foreach (SuperposerArea area in areaDictionary.Values) area.AddSegment(segment);
+                foreach (SuperposerArea area in areas)
+                {
+                    area.AddSegment(segment);
+                }
             }
 
             return 0;
@@ -176,7 +179,7 @@ namespace MapDataProcessing
             lineJ.InsertRange(j1, line);
         }*/
 
-        private void GetArea(GeoPoint point, Dictionary<int, SuperposerArea> areaDictionary)
+        private void GetArea(GeoPoint point, HashSet<SuperposerArea> areas)
         {
             int i, j, k;
             double x, y, z;
@@ -198,7 +201,7 @@ namespace MapDataProcessing
                             _areaDictionary.Add(index, area);
                         }
 
-                        if (!areaDictionary.ContainsKey(index)) areaDictionary.Add(index, area);
+                        areas.Add(area);
                     }
                 }
             }

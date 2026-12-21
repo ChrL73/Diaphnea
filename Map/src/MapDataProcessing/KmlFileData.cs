@@ -22,6 +22,11 @@ namespace MapDataProcessing
             return data;
         }
 
+        internal static void Reset()
+        {
+            _fileDictionary.Clear();
+        }
+
         private readonly String _path;
         private readonly KmlFileTypeEnum _type = KmlFileTypeEnum.NONE;
         private readonly List<GeoPoint> _pointList = new List<GeoPoint>();

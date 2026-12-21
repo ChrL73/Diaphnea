@@ -33,14 +33,15 @@ namespace MapDataProcessing
         {
             int result = 0;
 
-            PolygonLinePart.ClearAll();
-            PolygonPolygonPart.ClearAll();
-            LineLinePart.ClearAll();
+            PolygonLinePart.Reset();
+            PolygonPolygonPart.Reset();
+            LineLinePart.Reset();
             GeoPoint.Reset();
             ElementName.Reset();
             //ItemId.reset();
             Look.Reset();
             Category.Reset();
+            KmlFileData.Reset();
 
             if (result == 0)
             {

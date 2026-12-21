@@ -37,15 +37,22 @@ namespace MapDataProcessing
             }
         }
 
-        /*internal double GetDistance(GeoPoint b)
+        internal double GetDistance(GeoPoint b)
         {
             double vx = b.X - _a1.X;
             double vy = b.Y - _a1.Y;
             double vz = b.Z - _a1.Z;
             double a = vx * _ux + vy * _uy + vz * _uz;
 
-            if (a <= 0) return DistanceCalculator.GetDistance(_a1, b);
-            if (a >= _r) return DistanceCalculator.GetDistance(_a2, b);
+            if (a <= 0)
+            {
+                return DistanceCalculator.GetDistance(_a1, b);
+            }
+
+            if (a >= _r)
+            {
+                return DistanceCalculator.GetDistance(_a2, b);
+            }
 
             GeoPoint c = new GeoPoint(_a1.X + a * _ux, _a1.Y + a * _uy, _a1.Z + a * _uz);
             return DistanceCalculator.GetDistance(c, b);
@@ -53,8 +60,12 @@ namespace MapDataProcessing
 
         internal SuperposerPoint GetNearestExtremity(GeoPoint b)
         {
-            if (DistanceCalculator.GetDistance(_a1, b) > DistanceCalculator.GetDistance(_a2, b)) return new SuperposerPoint(_line, _i1 + 1);
+            if (DistanceCalculator.GetDistance(_a1, b) > DistanceCalculator.GetDistance(_a2, b))
+            {
+                return new SuperposerPoint(_line, _i1 + 1);
+            }
+
             return new SuperposerPoint(_line, _i1);
-        }*/
+        }
     }
 }

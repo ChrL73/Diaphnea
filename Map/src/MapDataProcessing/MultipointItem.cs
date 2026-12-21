@@ -42,7 +42,7 @@ namespace MapDataProcessing
         internal bool Cap1Round { private get; set; }
         internal bool Cap2Round { private get; set; }
 
-        /*internal List<GeoPoint>? GetPointList(XmlResolution resolution)
+        internal List<GeoPoint>? GetPointList(XmlResolution resolution)
         {
             List<GeoPoint>? list;
             if (_lineDictionary.TryGetValue(resolution, out list))
@@ -51,7 +51,7 @@ namespace MapDataProcessing
             }
 
             return null;
-        }*/
+        }
 
         /*internal int generateCode(CodeGenerator codeGenerator, MapData mapData, string itemName)
         {

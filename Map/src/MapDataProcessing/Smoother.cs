@@ -5,7 +5,7 @@ namespace MapDataProcessing
 {
     internal class Smoother
     {
-        static internal List<GeoPoint>? SmoothLine(List<GeoPoint> originalLine, XmlResolution resolution, String originalLinePath, LineSuperposer superposer, bool below)
+        static internal List<GeoPoint>? SmoothLine(List<GeoPoint> originalLine, XmlResolution resolution, String originalLinePath, LineSuperposer? superposer, bool below)
         {
             List<GeoPoint>? sampledLine = GetSampledLine(originalLine, resolution, 1, originalLinePath);
             if (sampledLine == null)
@@ -27,8 +27,7 @@ namespace MapDataProcessing
                 }
                 else
                 {
-                    throw new NotImplementedException();
-                    //superposer.SuperposeLine(smoothedLine);
+                    superposer.SuperposeLine(smoothedLine);
                 }
             }
 

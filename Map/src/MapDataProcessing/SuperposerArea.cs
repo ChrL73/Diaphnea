@@ -9,7 +9,7 @@ namespace MapDataProcessing
 
         internal void AddSegment(SuperposerSegment segment) { _segmentList.Add(segment); }
 
-        /*internal SuperposerPoint? GetNearestPoint(GeoPoint point, double threshold)
+        internal SuperposerPoint? GetNearestPoint(GeoPoint point, double threshold)
         {
             double dMin = threshold;
             int bestI = -1;
@@ -25,8 +25,12 @@ namespace MapDataProcessing
                 }
             }
 
-            if (bestI != -1) return _segmentList[bestI].GetNearestExtremity(point);
+            if (bestI != -1)
+            {
+                return _segmentList[bestI].GetNearestExtremity(point);
+            }
+
             return null;
-        }*/
+        }
     }
 }

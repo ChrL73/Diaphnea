@@ -41,14 +41,17 @@ namespace MapDataProcessing
         private readonly KmlFileData _lineData;
         private readonly bool _superposable;
         private readonly MultipointItem _smoothedLineMapItem;
-        /*private bool _smoothed = false;
-        internal int MapItemCppOffset { get { return _smoothedLineMapItem.CppOffset; } }*/
+        private bool _smoothed = false;
+        /*internal int MapItemCppOffset { get { return _smoothedLineMapItem.CppOffset; } }*/
 
         //private LineLinePart(KmlFileData lineData, string element0Id)
         private LineLinePart(KmlFileData lineData)
         {
             _lineData = lineData;
+
+            // A '!' in the KML file name disables line superposition to prevent secondary river arms from merging with nearby boundaries.
             _superposable = (!Path.GetFileName(_lineData.Path).Contains("!"));
+
             //_smoothedLineMapItem = new MultipointItem(false, element0Id);
             _smoothedLineMapItem = new MultipointItem(false);
         }
@@ -65,13 +68,13 @@ namespace MapDataProcessing
         internal IAttachment? Attachment2 { get; set; }
 
         public List<GeoPoint> AttachmentLine { get { return _lineData.PointList; } }
-        public MultipointItem SmoothedAttachmentLine { get { throw new NotImplementedException() /*return _smoothedLineMapItem*/; } }
+        public MultipointItem SmoothedAttachmentLine { get { return _smoothedLineMapItem; } }
 
-        /*internal static int SmoothAll(MapData mapData)
+        internal static int SmoothAll(MapData mapData)
         {
             foreach (LineLinePart part in _partDictionary.Values)
             {
-                if (part.smooth(mapData) != 0) return -1;
+                if (part.Smooth(mapData) != 0) return -1;
             }
 
             return 0;
@@ -83,33 +86,85 @@ namespace MapDataProcessing
             if (Attachment1 is LineLinePart)
             {
                 _smoothedLineMapItem.Cap1Round = false;
-                ((LineLinePart)Attachment1).Smooth(mapData);
+                if (((LineLinePart)Attachment1).Smooth(mapData) != 0)
+                {
+                    return -1;
+                }
             }
 
             if (Attachment2 is LineLinePart)
             {
                 _smoothedLineMapItem.Cap2Round = false;
-                ((LineLinePart)Attachment2).Smooth(mapData);
+                if (((LineLinePart)Attachment2).Smooth(mapData) != 0)
+                {
+                    return -1;
+                }
             }
 
             foreach (XmlResolution resolution in mapData.XmlMapData.resolutionList)
             {
                 List<GeoPoint> line = new List<GeoPoint>(_lineData.PointList);
-                if (Attachment1 != null) line[0] = DistanceCalculator.getNearestPoint(Attachment1.SmoothedAttachmentLine.getPointList(resolution), Point1);
-                if (Attachment2 != null) line[line.Count - 1] = DistanceCalculator.getNearestPoint(Attachment2.SmoothedAttachmentLine.getPointList(resolution), Point2);
+                if (Attachment1 != null)
+                {
+                    List<GeoPoint>? pointList = Attachment1.SmoothedAttachmentLine.GetPointList(resolution);
 
-                LineSuperposer superposer = _superposable ? mapData.LineSuperposerDictionary[resolution] : null;
-                List <GeoPoint> smoothedLine = Smoother.smoothLine(line, resolution, _lineData.Path, superposer, false);
-                if (smoothedLine == null) return -1;
+                    if (pointList == null)
+                    {
+                        MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Missing smoothed attachment for '{_lineData.Path}'");
+                        return -1;
+                    }
+
+                    GeoPoint? nearestPoint = DistanceCalculator.GetNearestPoint(pointList, Point1);
+
+                    if (nearestPoint == null)
+                    {
+                        MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Empty smoothed attachment for '{_lineData.Path}'");
+                        return -1;
+                    }
+
+                    line[0] = nearestPoint;
+                }
+
+                if (Attachment2 != null)
+                {
+                    List<GeoPoint>? pointList = Attachment2.SmoothedAttachmentLine.GetPointList(resolution);
+
+                    if (pointList == null)
+                    {
+                        MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Missing smoothed attachment for '{_lineData.Path}'");
+                        return -1;
+                    }
+
+                    GeoPoint? nearestPoint = DistanceCalculator.GetNearestPoint(pointList, Point2);
+
+                    if (nearestPoint == null)
+                    {
+                        MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Empty smoothed attachment for '{_lineData.Path}'");
+                        return -1;
+                    }
+
+                    line[line.Count - 1] = nearestPoint;
+                }
+
+                LineSuperposer? superposer = _superposable ? mapData.LineSuperposerDictionary[resolution] : null;
+                List<GeoPoint>? smoothedLine = Smoother.SmoothLine(line, resolution, _lineData.Path, superposer, false);
+                if (smoothedLine == null)
+                {
+                    return -1;
+                }
+
                 _smoothedLineMapItem.AddLine(resolution, smoothedLine);
-                if (KmlWriter.write(smoothedLine, KmlFileTypeEnum.LINE, "Lines", Path.GetFileName(_lineData.Path), resolution) != 0) return -1;
+                if (KmlWriter.Write(smoothedLine, KmlFileTypeEnum.LINE, "Lines", Path.GetFileName(_lineData.Path), resolution) != 0)
+                {
+                    return -1;
+                }
             }
 
             _smoothed = true;
             return 0;
         }
 
-        internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
+        /*internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
         {
             foreach (LineLinePart part in _partDictionary.Values)
             {

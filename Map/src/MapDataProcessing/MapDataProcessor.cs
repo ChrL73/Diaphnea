@@ -105,13 +105,13 @@ namespace MapDataProcessing
                 }
             }
 
-            /*if (result == 0)
+            if (result == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Smoothing line parts of line elements...");
-                result = LineLinePart.smoothAll(_mapData);
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "Smoothing line parts of line elements...");
+                result = LineLinePart.SmoothAll(_mapData);
             }
 
-            if (result == 0)
+            /*if (result == 0)
             {
                 MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Forming contours of polygon elements...");
                 result = formContours();

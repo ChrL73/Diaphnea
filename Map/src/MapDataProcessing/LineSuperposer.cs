@@ -93,9 +93,9 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*internal void SuperposeLine(List<GeoPoint> pointList)
+        internal void SuperposeLine(List<GeoPoint> pointList)
         {
-            List<GeoPoint>? currentLine = null;
+            List<GeoPoint>? currentReferenceLine = null;
             int i1 = -1;
             int i2 = -1;
             int j1 = -1;
@@ -108,9 +108,9 @@ namespace MapDataProcessing
 
                 if (nearestPoint != null)
                 {
-                    if (currentLine == null)
+                    if (currentReferenceLine == null)
                     {
-                        currentLine = nearestPoint.Line;
+                        currentReferenceLine = nearestPoint.Line;
                         i1 = nearestPoint.I;
                         i2 = nearestPoint.I;
                         j1 = j;
@@ -118,18 +118,18 @@ namespace MapDataProcessing
                     }
                     else
                     {
-                        if (nearestPoint.Line == currentLine)
+                        if (nearestPoint.Line == currentReferenceLine)
                         {
                             i2 = nearestPoint.I;
                             j2 = j;
                         }
                         else
                         {
-                            ReplaceLine(pointList, j1, j2, currentLine, i1, i2);
+                            ReplaceLine(pointList, j1, j2, currentReferenceLine, i1, i2);
                             j += pointList.Count - n;
                             n = pointList.Count;
 
-                            currentLine = nearestPoint.Line;
+                            currentReferenceLine = nearestPoint.Line;
                             i1 = nearestPoint.I;
                             i2 = nearestPoint.I;
                             j1 = j;
@@ -139,15 +139,20 @@ namespace MapDataProcessing
                 }
                 else
                 {
-                    if (currentLine != null && j2 > j - 1)
+                    if (currentReferenceLine != null)
                     {
-                        ReplaceLine(pointList, j1, j2, currentLine, i1, i2);
+                        ReplaceLine(pointList, j1, j2, currentReferenceLine, i1, i2);
                         j += pointList.Count - n;
                         n = pointList.Count;
                     }
 
-                    currentLine = null;
+                    currentReferenceLine = null;
                 }
+            }
+
+            if (currentReferenceLine != null)
+            {
+                ReplaceLine(pointList, j1, j2, currentReferenceLine, i1, i2);
             }
 
             n = pointList.Count;
@@ -164,20 +169,33 @@ namespace MapDataProcessing
 
         private void ReplaceLine(List<GeoPoint> lineJ, int j1, int j2, List<GeoPoint> lineI, int i1, int i2)
         {
-            if (i1 == i2 || i1 == i2 - 1 || i1 == i2 + 1 || j1 == j2 || j1 == j2 - 1) return;
+            if (i1 == i2 || i1 == i2 - 1 || i1 == i2 + 1 || j1 == j2 || j1 == j2 - 1)
+            {
+                return;
+            }
 
             List<GeoPoint> line = new List<GeoPoint>();
             line.Add(new GeoPoint(0.5 * (lineI[i1].X + lineJ[j1].X), 0.5 * (lineI[i1].Y + lineJ[j1].Y), 0.5 * (lineI[i1].Z + lineJ[j1].Z)));
 
             int i;
-            if (i2 > i1) for (i = i1 + 1; i <= i2 - 1; ++i) line.Add(lineI[i]);
-            for (i = i1 - 1; i >= i2 + 1; --i) line.Add(lineI[i]);
+            if (i2 > i1)
+            {
+                for (i = i1 + 1; i <= i2 - 1; ++i)
+                {
+                    line.Add(lineI[i]);
+                }
+            }
+
+            for (i = i1 - 1; i >= i2 + 1; --i)
+            {
+                line.Add(lineI[i]);
+            }
 
             line.Add(new GeoPoint(0.5 * (lineI[i2].X + lineJ[j2].X), 0.5 * (lineI[i2].Y + lineJ[j2].Y), 0.5 * (lineI[i2].Z + lineJ[j2].Z)));
 
             lineJ.RemoveRange(j1, j2 - j1 + 1);
             lineJ.InsertRange(j1, line);
-        }*/
+        }
 
         private void GetArea(GeoPoint point, HashSet<SuperposerArea> areas)
         {
@@ -223,7 +241,7 @@ namespace MapDataProcessing
             return _nZ * (iX * _nY + iY) + iZ;
         }
 
-        /*private SuperposerPoint? GetNearestPoint(GeoPoint point)
+        private SuperposerPoint? GetNearestPoint(GeoPoint point)
         {
             int index = GetIndex(point.X, point.Y, point.Z);
 
@@ -234,6 +252,6 @@ namespace MapDataProcessing
             }
 
             return area.GetNearestPoint(point, _threshold);
-        }*/
+        }
     }
 }

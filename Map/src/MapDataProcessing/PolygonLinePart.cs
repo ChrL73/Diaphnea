@@ -83,10 +83,10 @@ namespace MapDataProcessing
         internal KmlFileData Point2 { get { return _pointData2; } }
         //internal int MapItemCppOffset { get { return _smoothedLineMapItem.CppOffset; } }*/
 
-        /*internal List<GeoPoint>? GetPointList(XmlResolution resolution)
+        internal List<GeoPoint>? GetPointList(XmlResolution resolution)
         {
             return _smoothedLineMapItem.GetPointList(resolution);
-        }*/
+        }
 
         internal static int SmoothAll(MapData mapData)
         {

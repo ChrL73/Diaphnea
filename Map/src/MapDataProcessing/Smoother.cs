@@ -51,7 +51,7 @@ namespace MapDataProcessing
             return smoothedPolygon;
         }
 
-        /*static internal double getLineLength(List<GeoPoint> line)
+        static internal double GetLineLength(List<GeoPoint> line)
         {
             int pointCount = line.Count;
             if (pointCount < 2) return 0.0;
@@ -71,7 +71,7 @@ namespace MapDataProcessing
             }
 
             return length;
-        }*/
+        }
 
         static private List<GeoPoint>? GetSampledLine(List<GeoPoint> originalLine, XmlResolution resolution, int minMultiplicity, String originalLinePath)
         {

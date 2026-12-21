@@ -39,10 +39,10 @@ namespace MapDataProcessing
 
         internal KmlFileData Polygon { get { return _polygonData; } }
 
-        /*internal List<GeoPoint> GetPointList(XmlResolution resolution)
+        internal List<GeoPoint>? GetPointList(XmlResolution resolution)
         {
             return _smoothedPolygonMapItem.GetPointList(resolution);
-        }*/
+        }
 
         internal static int SmoothAll(MapData mapData)
         {

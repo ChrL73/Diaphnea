@@ -50,13 +50,11 @@ namespace MapDataProcessing
 
         internal GeoPoint(GeoPoint point)
         {
-            throw new NotImplementedException();
-
-            /*_x = point._x;
+            _x = point._x;
             _y = point._y;
             _z = point._z;
             _latitude = point._latitude;
-            _longitude = point._longitude;*/
+            _longitude = point._longitude;
         }
 
         internal double Longitude { get { return _longitude; } }
@@ -65,8 +63,8 @@ namespace MapDataProcessing
         internal double Y { get { return _y; } }
         internal double Z { get { return _z; } }
 
-        /*internal GeoPoint BezierSuccessor { get; set; }
-        internal GeoPoint BezierPredecessor { get; set; }*/
+        internal GeoPoint? BezierSuccessor { get; set; }
+        internal GeoPoint? BezierPredecessor { get; set; }
 
         internal List<double> GetInfo(GeoPoint previous2Point, GeoPoint previous1Point, GeoPoint nextPoint, XmlProjectionEnum projection)
         {

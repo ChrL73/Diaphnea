@@ -111,13 +111,13 @@ namespace MapDataProcessing
                 result = LineLinePart.SmoothAll(_mapData);
             }
 
-            /*if (result == 0)
+            if (result == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Forming contours of polygon elements...");
-                result = formContours();
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "Forming contours of polygon elements...");
+                result = FormContours();
             }
 
-            if (result == 0)
+            /*if (result == 0)
             {
                 MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Linking elements...");
                 result = linkElements();
@@ -481,17 +481,20 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*private int formContours()
+        private int FormContours()
         {
             foreach (PolygonMapElement element in _elementDictionary.Values.OfType<PolygonMapElement>())
             {
-                if (element.formContours() != 0) return -1;
+                if (element.FormContours() != 0)
+                {
+                    return -1;
+                }
             }
 
             return 0;
         }
 
-        private int linkElements()
+        /*private int linkElements()
         {
             XmlResolution bestResolution = null;
             foreach(XmlResolution resolution in _mapData.XmlMapData.resolutionList)

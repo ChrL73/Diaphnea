@@ -20,15 +20,24 @@ namespace MapDataProcessing
         internal KmlFileData Point2 { get { return _orientation == OrientationEnum.DIRECT ? _part.Point2 : _part.Point1; } }
         //internal int MapItemCppOffset { get { return _part.MapItemCppOffset; } }*/
 
-        /*internal List<GeoPoint> GetPointList(XmlResolution resolution)
+        internal List<GeoPoint>? GetPointList(XmlResolution resolution)
         {
-            List<GeoPoint> list = new List<GeoPoint>(_part.GetPointList(resolution));
+            List<GeoPoint>? points = _part.GetPointList(resolution);
+
+            if (points == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Missing smoothed polygon line part '{_part.Line.Path}'");
+                return null;
+            }
+
+            List<GeoPoint> list = new List<GeoPoint>(points);
+
             if (_orientation == OrientationEnum.INVERSE)
             {
                 list.Reverse();
             }
 
             return list;
-        }*/
+        }
     }
 }

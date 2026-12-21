@@ -185,10 +185,12 @@ namespace MapDataProcessing
                     line.Add(lineI[i]);
                 }
             }
-
-            for (i = i1 - 1; i >= i2 + 1; --i)
+            else
             {
-                line.Add(lineI[i]);
+                for (i = i1 - 1; i >= i2 + 1; --i)
+                {
+                    line.Add(lineI[i]);
+                }
             }
 
             line.Add(new GeoPoint(0.5 * (lineI[i2].X + lineJ[j2].X), 0.5 * (lineI[i2].Y + lineJ[j2].Y), 0.5 * (lineI[i2].Z + lineJ[j2].Z)));

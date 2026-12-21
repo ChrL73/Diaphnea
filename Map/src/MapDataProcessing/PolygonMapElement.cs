@@ -229,36 +229,64 @@ namespace MapDataProcessing
 
         internal int FormContours()
         {
-            throw new NotImplementedException();
-
-            /*foreach (XmlResolution resolution in MapData.XmlMapData.resolutionList)
+            foreach (XmlResolution resolution in MapData.XmlMapData.resolutionList)
             {
                 List<List<GeoPoint>> polygonList = new List<List<GeoPoint>>();
-                SortedDictionary<double, List<GeoPoint>> polygonSortedDictionary = new SortedDictionary<double, List<GeoPoint>>();
+                List<List<GeoPoint>> polygonsToExport = new List<List<GeoPoint>>();
 
                 foreach (OrientedLineList lineList in _compoundPolygonList)
                 {
                     List<GeoPoint> list = new List<GeoPoint>();
+
                     foreach (OrientedPolygonLinePart part in lineList.LineList)
                     {
-                        List<GeoPoint> subList = part.getPointList(resolution);
+                        List<GeoPoint>? subList = part.GetPointList(resolution);
+
+                        if (subList == null || subList.Count < 2)
+                        {
+                            MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Invalid line part '{part.Line.Path}' in polygon element '{Id}'");
+                            return -1;
+                        }
+
                         list.AddRange(subList);
                         list.RemoveAt(list.Count - 1);
+                    }
+
+                    if (list.Count < 3)
+                    {
+                        MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Cannot form contour of polygon element '{Id}': compound polygon contains fewer than 3 points");
+                        return -1;
                     }
 
                     polygonList.Add(list);
 
                     List<GeoPoint> list2 = new List<GeoPoint>(list);
                     list2.Add(list2[0]);
-                    polygonSortedDictionary.Add(-Smoother.getLineLength(list2), list2);
+                    polygonsToExport.Add(list2);
                 }
 
                 foreach (PolygonPolygonPart part in _polygonPartList)
                 {
-                    List<GeoPoint> list = new List<GeoPoint>(part.getPointList(resolution));
-                    polygonSortedDictionary.Add(-Smoother.getLineLength(list), new List<GeoPoint>(list));
+                    List<GeoPoint>? points = part.GetPointList(resolution);
+
+                    if (points == null || points.Count < 4)
+                    {
+                        MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Cannot form contour of polygon element '{Id}': invalid polygon part");
+                        return -1;
+                    }
+
+                    List<GeoPoint> list = new List<GeoPoint>(points);
+
+                    polygonsToExport.Add(new List<GeoPoint>(list));
+
                     list.RemoveAt(list.Count - 1);
                     polygonList.Add(list);
+                }
+
+                if (polygonList.Count == 0)
+                {
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Cannot form contour of polygon element '{Id}': no polygons found");
+                    return -1;
                 }
 
                 GeoPoint newPoint;
@@ -270,56 +298,67 @@ namespace MapDataProcessing
                     if (!first)
                     {
                         newPoint.BezierPredecessor = contour.Last();
-                        contour.Last().BezierSuccessor = newPoint; 
+                        contour.Last().BezierSuccessor = newPoint;
                     }
+
                     contour.Add(newPoint);
                     first = false;
                 }
+
                 contour.Last().BezierSuccessor = contour.First();
                 contour.First().BezierPredecessor = contour.Last();
 
-                GeoPoint p = contour.Last();
+                GeoPoint anchorPoint = contour.Last();
                 int i, n = polygonList.Count;
                 for (i = 1; i < n; ++i)
                 {
-                    first = true;
-                    GeoPoint firstPoint = null;
-                    foreach (GeoPoint point in polygonList[i])
+                    List<GeoPoint> polygon = polygonList[i];
+
+                    GeoPoint firstPoint = new GeoPoint(polygon[0]);
+                    contour.Add(firstPoint);
+
+                    for (int j = 1; j < polygon.Count; ++j)
                     {
-                        newPoint = new GeoPoint(point);
-                        if (!first)
-                        {
-                            newPoint.BezierPredecessor = contour.Last();
-                            contour.Last().BezierSuccessor = newPoint;
-                        }
-                        else
-                        {
-                            firstPoint = newPoint;
-                            first = false;
-                        }
+                        newPoint = new GeoPoint(polygon[j]);
+                        newPoint.BezierPredecessor = contour.Last();
+                        contour.Last().BezierSuccessor = newPoint;
                         contour.Add(newPoint);
                     }
+
                     contour.Last().BezierSuccessor = firstPoint;
                     firstPoint.BezierPredecessor = contour.Last();
 
                     contour.Add(firstPoint);
-                    contour.Add(p);
+                    contour.Add(anchorPoint);
                 }
 
                 contour.Add(contour[0]);
 
-                _contourMapItem.addLine(resolution, contour);
+                _contourMapItem.AddLine(resolution, contour);
 
                 int index = 1;
-                foreach (List<GeoPoint> pointList in polygonSortedDictionary.Values)
+                foreach (List<GeoPoint> pointList in polygonsToExport.OrderByDescending(Smoother.GetLineLength))
                 {
-                    if (polygonSortedDictionary.Count > 1) KmlWriter.write(pointList, KmlFileTypeEnum.POLYGON, "Polygons", String.Format("{0}_#{1}.kml", Id, index), resolution);
-                    else KmlWriter.write(pointList, KmlFileTypeEnum.POLYGON, "Polygons", String.Format("{0}.kml", Id), resolution);
+                    if (polygonsToExport.Count > 1)
+                    {
+                        if (KmlWriter.Write(pointList, KmlFileTypeEnum.POLYGON, "Polygons", String.Format("{0}_#{1}.kml", Id, index), resolution) != 0)
+                        {
+                            return -1;
+                        }
+                    }
+                    else
+                    {
+                        if (KmlWriter.Write(pointList, KmlFileTypeEnum.POLYGON, "Polygons", String.Format("{0}.kml", Id), resolution) != 0)
+                        {
+                            return -1;
+                        }
+                    }
+
                     ++index;
                 }
             }
 
-            return 0;*/
+            return 0;
         }
 
         internal override int GenerateCode(CodeGenerator codeGenerator)

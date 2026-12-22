@@ -181,7 +181,7 @@ namespace MapDataProcessing
                     return null;
                 }
             }
-            /*else if (element is LineMapElement)
+            else if (element is LineMapElement)
             {
                 if (GetLinked1Polygons((LineMapElement)element, linked1Elements) != 0)
                 {
@@ -194,7 +194,7 @@ namespace MapDataProcessing
                 {
                     return null;
                 }
-            }*/
+            }
 
             return linked1Elements;
         }
@@ -309,40 +309,65 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*private int getLinked1Polygons(LineMapElement lineElement, Dictionary<MapElement, int> linked1Polygons)
+        private int GetLinked1Polygons(LineMapElement lineElement, HashSet<MapElement> linked1Polygons)
         {
-            List<GeoPoint> points = lineElement.getPoints(Resolution);
+            if (Resolution == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Resolution is null in ElementLinker");
+                return -1;
+            }
+
+            if (Projection == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Projection is null in ElementLinker");
+                return -1;
+            }
+
+            List<GeoPoint>? points = lineElement.GetPoints(Resolution);
+            if (points == null)
+            {
+                return -1;
+            }
+
             foreach (GeoPoint point in points)
             {
                 double x, y;
-                if (!point.getProjection(Projection, out x, out y))
+                if (point.GetProjection(Projection.Value, out x, out y) != 0)
                 {
-                    MessageLogger.addMessage(XmlLogLevelEnum.ERROR, "Projection error");
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Projection error");
                     return -1;
                 }
 
-                getLinkedPolygons(x, y, linked1Polygons);
+                GetLinkedPolygons(x, y, linked1Polygons);
             }
 
             return 0;
         }
 
-        private int getLinked1Polygons(PolygonMapElement polygonElement, Dictionary<MapElement, int> linked1Polygons)
+        private int GetLinked1Polygons(PolygonMapElement polygonElement, HashSet<MapElement> linked1Polygons)
         {
             foreach (string elementId in polygonElement.CoveredElementList)
             {
-                MapElement element;
+                MapElement? element;
                 if (_elementDictionary.TryGetValue(elementId, out element))
                 {
-                    if (element is PolygonMapElement && !linked1Polygons.ContainsKey((PolygonMapElement)element)) linked1Polygons.Add((PolygonMapElement)element, 0);
+                    if (element is PolygonMapElement)
+                    {
+                        linked1Polygons.Add((PolygonMapElement)element);
+                    }
                 }
             }
 
             return 0;
-        }*/
+        }
 
         private void GetLinkedPolygons(double x, double y, HashSet<MapElement> polygons)
         {
+            if (_segmentList.Count == 0)
+            {
+                return;
+            }
+
             y = Math.Round((double)BandCount * (y - _yMin) / (_yMax - _yMin), Digits) + _dy2;
             int i = GetIndex(y);
 

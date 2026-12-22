@@ -21,12 +21,23 @@ namespace MapDataProcessing
 
         protected override bool AllowMultiline() { return false; }
 
-        /*internal List<GeoPoint> getPoints(XmlResolution resolution)
+        internal List<GeoPoint>? GetPoints(XmlResolution resolution)
         {
             List<GeoPoint> points = new List<GeoPoint>();
-            foreach (LineLinePart part in _partList) points.AddRange(part.getLine(resolution));
+            foreach (LineLinePart part in _partList)
+            {
+                List<GeoPoint>? line = part.GetLine(resolution);
+                if (line == null)
+                {
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"No line for a LineLinePart of element {Id} for resolution {resolution.sampleLength1}");
+                    return null;
+                }
+
+                points.AddRange(line);
+            }
+
             return points;
-        }*/
+        }
 
         internal double? GetDistance(GeoPoint point, XmlResolution resolution)
         {

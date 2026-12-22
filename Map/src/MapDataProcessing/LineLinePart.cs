@@ -74,7 +74,10 @@ namespace MapDataProcessing
         {
             foreach (LineLinePart part in _partDictionary.Values)
             {
-                if (part.Smooth(mapData) != 0) return -1;
+                if (part.Smooth(mapData) != 0)
+                {
+                    return -1;
+                }
             }
 
             return 0;

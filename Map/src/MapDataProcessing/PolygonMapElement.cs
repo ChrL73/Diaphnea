@@ -31,8 +31,8 @@ namespace MapDataProcessing
             return _contourMapItem.GetPointList(resolution);
         }
 
-        /*internal List<string> CoveredElementList { get { return _coveredElementList; } }
-        internal List<OrientedLineList> CompoundPolygonList { get { return _compoundPolygonList; } }
+        internal List<string> CoveredElementList { get { return _coveredElementList; } }
+        /*internal List<OrientedLineList> CompoundPolygonList { get { return _compoundPolygonList; } }
         internal List<PolygonPolygonPart> PolygonPartList { get { return _polygonPartList; } }
         internal DatabaseMapItem ContourMapItem { get { return _contourMapItem; } }*/
 

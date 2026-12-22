@@ -28,7 +28,7 @@ namespace MapDataProcessing
 
         internal List<GeoPoint>? GetContourLine(XmlResolution resolution)
         {
-            return _contourMapItem.GetLine(resolution);
+            return _contourMapItem.GetPointList(resolution);
         }
 
         /*internal List<string> CoveredElementList { get { return _coveredElementList; } }

@@ -58,7 +58,7 @@ namespace MapDataProcessing
 
         internal List<GeoPoint>? GetLine(XmlResolution resolution)
         {
-            return _smoothedLineMapItem.GetLine(resolution);
+            return _smoothedLineMapItem.GetPointList(resolution);
         }
 
         internal GeoPoint Point1 { get { return _lineData.PointList[0]; } }

@@ -93,8 +93,19 @@ namespace MapDataProcessing
             return 0;
         }
 
-        internal void ClassifySegments()
+        internal int ClassifySegments()
         {
+            if (_segmentList.Count == 0)
+            {
+                return 0;
+            }
+
+            if (_yMax <= _yMin)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Invalid vertical bounds in ElementLinker");
+                return -1;
+            }
+
             int i;
             for (i = 0; i < BandCount; ++i)
             {
@@ -128,6 +139,8 @@ namespace MapDataProcessing
                     _segmentArray[i].Add(segment);
                 }
             }
+
+            return 0;
         }
 
         internal void AddAttachment(LineMapElement line1, LineMapElement line2)
@@ -202,23 +215,29 @@ namespace MapDataProcessing
             }
 
             return Linked1Elements;
-        }
+        }*/
 
-        internal Dictionary<MapElement, int> getLinked2Elements(MapElement element)
+        internal HashSet<MapElement>? GetLinked2Elements(MapElement element)
         {
-            Dictionary<MapElement, int> Linked2Elements = new Dictionary<MapElement, int>();
+            HashSet<MapElement> linked2Elements = new HashSet<MapElement>();
 
             if (element is LineMapElement)
             {
-                if (getLinked2Lines((LineMapElement)element, Linked2Elements) != 0) return null;
+                if (GetLinked2Lines((LineMapElement)element, linked2Elements) != 0)
+                {
+                    return null;
+                }
             }
             else if (element is PolygonMapElement)
             {
-                if (getLinked2Polygons((PolygonMapElement)element, Linked2Elements) != 0) return null;
+                if (GetLinked2Polygons((PolygonMapElement)element, linked2Elements) != 0)
+                {
+                    return null;
+                }
             }
 
-            return Linked2Elements;
-        }*/
+            return linked2Elements;
+        }
 
         private int GetLinked1Polygons(PointMapElement pointElement, HashSet<MapElement> linked1Polygons)
         {
@@ -268,7 +287,7 @@ namespace MapDataProcessing
                     return -1;
                 }
 
-                if (distance < LinePointLinkThreshold && !linked1Lines.Contains(lineElement))
+                if (distance < LinePointLinkThreshold)
                 {
                     linked1Lines.Add(lineElement);
                 }
@@ -277,20 +296,20 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*private int getLinked2Lines(LineMapElement lineElement, Dictionary<MapElement, int> linked2Lines)
+        private int GetLinked2Lines(LineMapElement lineElement, HashSet<MapElement> linked2Lines)
         {
             if (_attachmentDictionary.ContainsKey(lineElement))
             {
-                foreach (LineMapElement linkedLine in _attachmentDictionary[lineElement].Keys)
+                foreach (LineMapElement linkedLine in _attachmentDictionary[lineElement])
                 {
-                    if (!linked2Lines.ContainsKey(linkedLine)) linked2Lines.Add(linkedLine, 0);
+                    linked2Lines.Add(linkedLine);
                 }
             }
 
             return 0;
         }
 
-        private int getLinked1Polygons(LineMapElement lineElement, Dictionary<MapElement, int> linked1Polygons)
+        /*private int getLinked1Polygons(LineMapElement lineElement, Dictionary<MapElement, int> linked1Polygons)
         {
             List<GeoPoint> points = lineElement.getPoints(Resolution);
             foreach (GeoPoint point in points)
@@ -350,25 +369,25 @@ namespace MapDataProcessing
 
             foreach (KeyValuePair<MapElement, int> pair in intersectionCountDictionary)
             {
-                if (pair.Value % 2 == 1 && !polygons.Contains(pair.Key))
+                if (pair.Value % 2 == 1)
                 {
                     polygons.Add(pair.Key);
                 }
             }
         }
 
-        /*private int getLinked2Polygons(PolygonMapElement polygonElement, Dictionary<MapElement, int> linked2Polygons)
+        private int GetLinked2Polygons(PolygonMapElement polygonElement, HashSet<MapElement> linked2Polygons)
         {
             if (_neighborPolygonDictionary.ContainsKey(polygonElement))
             {
-                foreach (PolygonMapElement neighborPolygon in _neighborPolygonDictionary[polygonElement].Keys)
+                foreach (PolygonMapElement neighborPolygon in _neighborPolygonDictionary[polygonElement])
                 {
-                    if (!linked2Polygons.ContainsKey(neighborPolygon)) linked2Polygons.Add(neighborPolygon, 0);
+                    linked2Polygons.Add(neighborPolygon);
                 }
             }
 
             return 0;
-        }*/
+        }
 
         private int GetIndex(double y)
         {

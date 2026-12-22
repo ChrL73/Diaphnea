@@ -523,7 +523,10 @@ namespace MapDataProcessing
                 }
             }
 
-            _elementLinker.ClassifySegments();
+            if (_elementLinker.ClassifySegments() != 0)
+            {
+                return -1;
+            }
 
             foreach (MapElement element in _elementDictionary.Values)
             {
@@ -535,25 +538,21 @@ namespace MapDataProcessing
 
                 foreach (MapElement linked1Element in linked1Elements)
                 {
-                    if (!element.LinkedElements1.ContainsKey(linked1Element))
-                    {
-                        element.LinkedElements1.Add(linked1Element, 0);
-                    }
-
-                    if (!linked1Element.LinkedElements1.ContainsKey(element))
-                    {
-                        linked1Element.LinkedElements1.Add(element, 0);
-                    }
+                    element.LinkedElements1.Add(linked1Element);
+                    linked1Element.LinkedElements1.Add(element);
                 }
 
-                /*Dictionary<MapElement, int> linked2Elements = _elementLinker.GetLinked2Elements(element);
-                if (linked2Elements == null) return -1;
-
-                foreach (MapElement linked2Element in linked2Elements.Keys)
+                HashSet<MapElement>? linked2Elements = _elementLinker.GetLinked2Elements(element);
+                if (linked2Elements == null)
                 {
-                    if (!element.LinkedElements2.ContainsKey(linked2Element)) element.LinkedElements2.Add(linked2Element, 0);
-                    if (!linked2Element.LinkedElements2.ContainsKey(element)) linked2Element.LinkedElements2.Add(element, 0);
-                }*/
+                    return -1;
+                }
+
+                foreach (MapElement linked2Element in linked2Elements)
+                {
+                    element.LinkedElements2.Add(linked2Element);
+                    linked2Element.LinkedElements2.Add(element);
+                }
             }
 
             /*foreach (MapElement element in _elementDictionary.Values)
@@ -570,7 +569,7 @@ namespace MapDataProcessing
                     }
                 }
 
-                foreach (MapElement linkedElement in element.LinkedElements1.Keys)
+                foreach (MapElement linkedElement in element.LinkedElements1)
                 {
                     // If 'linkedElement' is a river, all rivers along the stream to the sea (or ocean) must be linked to 'element'
                     Dictionary<MapElement, int> unsymetricalLinked1Elements = _elementLinker.GetUnsymetricalLinked1Elements(linkedElement);
@@ -583,19 +582,19 @@ namespace MapDataProcessing
 
                 foreach (MapElement elementToLink in elementsToLink.Keys)
                 {
-                    if (!element.LinkedElements1.ContainsKey(elementToLink)) element.LinkedElements1.Add(elementToLink, 0);
+                    if (!element.LinkedElements1.Contains(elementToLink)) element.LinkedElements1.Add(elementToLink);
                 }
             }
 
             foreach (MapElement element in _elementDictionary.Values)
             {
-                foreach (MapElement linkedElement1 in element.LinkedElements1.Keys)
+                foreach (MapElement linkedElement1 in element.LinkedElements1)
                 {
-                    if (element.LinkedElements2.ContainsKey(linkedElement1)) element.LinkedElements2.Remove(linkedElement1);
+                    if (element.LinkedElements2.Contains(linkedElement1)) element.LinkedElements2.Remove(linkedElement1);
                 }
 
-                if (element.LinkedElements1.ContainsKey(element)) element.LinkedElements1.Remove(element);
-                if (element.LinkedElements2.ContainsKey(element)) element.LinkedElements2.Remove(element);
+                if (element.LinkedElements1.Contains(element)) element.LinkedElements1.Remove(element);
+                if (element.LinkedElements2.Contains(element)) element.LinkedElements2.Remove(element);
             }*/
 
             return 0;

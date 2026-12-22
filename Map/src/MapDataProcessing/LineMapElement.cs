@@ -37,7 +37,7 @@ namespace MapDataProcessing
                 List<GeoPoint>? line = part.GetLine(resolution);
                 if (line == null)
                 {
-                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Not line defined for LineLinePart for resolution {resolution.sampleLength1}");
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"No line defined for LineLinePart for resolution {resolution.sampleLength1}");
                     return null;
                 }
 

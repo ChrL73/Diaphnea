@@ -13,10 +13,8 @@ namespace MapDataProcessing
         private readonly List<Look> _looks = new List<Look>();
         private readonly Category _category;
 
-        private readonly Dictionary<MapElement, int> _linkedElements1 = new Dictionary<MapElement, int>();
-        private readonly Dictionary<MapElement, int> _linkedElements2 = new Dictionary<MapElement, int>();
-        internal Dictionary<MapElement, int> LinkedElements1 { get { return _linkedElements1; } }
-        internal Dictionary<MapElement, int> LinkedElements2 { get { return _linkedElements2; } }
+        internal HashSet<MapElement> LinkedElements1 { get; } = new HashSet<MapElement>();
+        internal HashSet<MapElement> LinkedElements2 { get; } = new HashSet<MapElement>();
         private readonly Dictionary<string, List<List<string>>> _nameDictionary = new Dictionary<string, List<List<string>>>();
 
         internal double Importance { get { return _importance; } }

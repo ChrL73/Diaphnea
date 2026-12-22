@@ -199,23 +199,27 @@ namespace MapDataProcessing
             return linked1Elements;
         }
 
-        /*internal Dictionary<MapElement, int> getUnsymetricalLinked1Elements(MapElement element)
+        internal HashSet<MapElement> GetUnsymetricalLinked1Elements(MapElement element)
         {
-            Dictionary<MapElement, int> Linked1Elements = new Dictionary<MapElement, int>();
+            HashSet<MapElement> linked1Elements = new HashSet<MapElement>();
 
             if (element is LineMapElement)
             {
                 LineMapElement currentElement = (LineMapElement)element;
                 while (true)
                 {
-                    if (!_attachmentDictionary.ContainsKey(currentElement) || _attachmentDictionary[currentElement].Count == 0) break;
-                    currentElement = _attachmentDictionary[currentElement].First().Key;
-                    Linked1Elements.Add(currentElement, 0);
+                    if (!_attachmentDictionary.ContainsKey(currentElement) || _attachmentDictionary[currentElement].Count == 0)
+                    {
+                        break;
+                    }
+
+                    currentElement = _attachmentDictionary[currentElement].First();
+                    linked1Elements.Add(currentElement);
                 }
             }
 
-            return Linked1Elements;
-        }*/
+            return linked1Elements;
+        }
 
         internal HashSet<MapElement>? GetLinked2Elements(MapElement element)
         {

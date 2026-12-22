@@ -555,34 +555,48 @@ namespace MapDataProcessing
                 }
             }
 
-            /*foreach (MapElement element in _elementDictionary.Values)
+            foreach (MapElement element in _elementDictionary.Values)
             {
-                Dictionary<MapElement, int> elementsToLink = new Dictionary<MapElement, int>();
+                HashSet<MapElement> elementsToLink = new HashSet<MapElement>();
 
                 {
                     // If 'element' is a river, all rivers along the stream to the sea (or ocean) must be linked to 'element'
-                    Dictionary<MapElement, int> unsymetricalLinked1Elements = _elementLinker.GetUnsymetricalLinked1Elements(element);
-                    if (unsymetricalLinked1Elements == null) return -1;
-                    foreach (MapElement unsymetricalLinked1Element in unsymetricalLinked1Elements.Keys)
+                    HashSet<MapElement> unsymetricalLinked1Elements = _elementLinker.GetUnsymetricalLinked1Elements(element);
+                    if (unsymetricalLinked1Elements == null)
                     {
-                        if (!elementsToLink.ContainsKey(unsymetricalLinked1Element)) elementsToLink.Add(unsymetricalLinked1Element, 0);
+                        return -1;
+                    }
+
+                    foreach (MapElement unsymetricalLinked1Element in unsymetricalLinked1Elements)
+                    {
+                        if (!elementsToLink.Contains(unsymetricalLinked1Element))
+                        {
+                            elementsToLink.Add(unsymetricalLinked1Element);
+                        }
                     }
                 }
 
                 foreach (MapElement linkedElement in element.LinkedElements1)
                 {
                     // If 'linkedElement' is a river, all rivers along the stream to the sea (or ocean) must be linked to 'element'
-                    Dictionary<MapElement, int> unsymetricalLinked1Elements = _elementLinker.GetUnsymetricalLinked1Elements(linkedElement);
-                    if (unsymetricalLinked1Elements == null) return -1;
-                    foreach (MapElement unsymetricalLinked1Element in unsymetricalLinked1Elements.Keys)
+                    HashSet<MapElement> unsymetricalLinked1Elements = _elementLinker.GetUnsymetricalLinked1Elements(linkedElement);
+                    if (unsymetricalLinked1Elements == null)
                     {
-                        if (unsymetricalLinked1Element != element && !elementsToLink.ContainsKey(unsymetricalLinked1Element)) elementsToLink.Add(unsymetricalLinked1Element, 0);
+                        return -1;
+                    }
+
+                    foreach (MapElement unsymetricalLinked1Element in unsymetricalLinked1Elements)
+                    {
+                        if (unsymetricalLinked1Element != element)
+                        {
+                            elementsToLink.Add(unsymetricalLinked1Element);
+                        }
                     }
                 }
 
-                foreach (MapElement elementToLink in elementsToLink.Keys)
+                foreach (MapElement elementToLink in elementsToLink)
                 {
-                    if (!element.LinkedElements1.Contains(elementToLink)) element.LinkedElements1.Add(elementToLink);
+                    element.LinkedElements1.Add(elementToLink);
                 }
             }
 
@@ -590,12 +604,12 @@ namespace MapDataProcessing
             {
                 foreach (MapElement linkedElement1 in element.LinkedElements1)
                 {
-                    if (element.LinkedElements2.Contains(linkedElement1)) element.LinkedElements2.Remove(linkedElement1);
+                    element.LinkedElements2.Remove(linkedElement1);
                 }
 
-                if (element.LinkedElements1.Contains(element)) element.LinkedElements1.Remove(element);
-                if (element.LinkedElements2.Contains(element)) element.LinkedElements2.Remove(element);
-            }*/
+                element.LinkedElements1.Remove(element);
+                element.LinkedElements2.Remove(element);
+            }
 
             return 0;
         }

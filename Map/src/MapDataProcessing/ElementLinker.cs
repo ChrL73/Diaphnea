@@ -5,20 +5,20 @@ namespace MapDataProcessing
 {
     internal class ElementLinker
     {
-        /*internal XmlResolution Resolution { get; set; }
-        internal XmlProjectionEnum Projection { get; set; }
-        internal double LinePointLinkThreshold { get; set; }   
+        internal XmlResolution? Resolution { get; set; }
+        internal XmlProjectionEnum? Projection { get; set; }
+        internal double LinePointLinkThreshold { get; set; }
 
         private double _yMin = Double.MaxValue;
         private double _yMax = Double.MinValue;
-        private const int _n = 5000;
-        private const int _digits = 4;
-        private readonly double _dy1 = 0.3 * Math.Pow(10.0, -_digits);
-        private readonly double _dy2 = 0.6 * Math.Pow(10.0, -_digits);*/
+        private const int BandCount = 5000;
+        private const int Digits = 4;
+        private readonly double _dy1 = 0.3 * Math.Pow(10.0, -Digits);
+        private readonly double _dy2 = 0.6 * Math.Pow(10.0, -Digits);
 
         private readonly Dictionary<string, MapElement> _elementDictionary = new Dictionary<string, MapElement>();
-        /*private readonly List<LinkerSegment> _segmentList = new List<LinkerSegment>();
-        private readonly List<LinkerSegment>[] _segmentArray = new List<LinkerSegment>[_n];*/
+        private readonly List<LinkerSegment> _segmentList = new List<LinkerSegment>();
+        private readonly List<LinkerSegment>[] _segmentArray = new List<LinkerSegment>[BandCount];
         private readonly Dictionary<LineMapElement, HashSet<LineMapElement>> _attachmentDictionary = new Dictionary<LineMapElement, HashSet<LineMapElement>>();
         private readonly Dictionary<PolygonMapElement, HashSet<PolygonMapElement>> _neighborPolygonDictionary = new Dictionary<PolygonMapElement, HashSet<PolygonMapElement>>();
 
@@ -27,23 +27,39 @@ namespace MapDataProcessing
             _elementDictionary.Add(id, element);
         }
 
-        /*internal int addPolygon(PolygonMapElement element)
+        internal int AddPolygon(PolygonMapElement element)
         {
-            List<GeoPoint> contour = element.getContourLine(Resolution);
+            if (Resolution == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Resolution is null in ElementLinker");
+                return -1;
+            }
+
+            if (Projection == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Projection is null in ElementLinker");
+                return -1;
+            }
+
+            List<GeoPoint>? contour = element.GetContourLine(Resolution);
+
+            if (contour == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Contour line is not defined for PolygonMapElement {element.Id} for resolution {Resolution.sampleLength1}");
+                return -1;
+            }
 
             int i, n = contour.Count;
             for (i = 0; i < n - 1; ++i)
             {
                 double x1, y1, x2, y2;
-                if (!contour[i].getProjection(Projection, out x1, out y1))
+                if (contour[i].GetProjection(Projection.Value, out x1, out y1) != 0)
                 {
-                    MessageLogger.addMessage(XmlLogLevelEnum.ERROR, "Projection error");
                     return -1;
                 }
 
-                if (!contour[i + 1].getProjection(Projection, out x2, out y2))
+                if (contour[i + 1].GetProjection(Projection.Value, out x2, out y2) != 0)
                 {
-                    MessageLogger.addMessage(XmlLogLevelEnum.ERROR, "Projection error");
                     return -1;
                 }
 
@@ -52,26 +68,43 @@ namespace MapDataProcessing
 
                 if (i == 0)
                 {
-                    if (y1 < _yMin) _yMin = y1;
-                    if (y1 > _yMax) _yMax = y1;
+                    if (y1 < _yMin)
+                    {
+                        _yMin = y1;
+                    }
+
+                    if (y1 > _yMax)
+                    {
+                        _yMax = y1;
+                    }
                 }
 
-                if (y2 < _yMin) _yMin = y2;
-                if (y2 > _yMax) _yMax = y2;
+                if (y2 < _yMin)
+                {
+                    _yMin = y2;
+                }
+
+                if (y2 > _yMax)
+                {
+                    _yMax = y2;
+                }
             }
-            
+
             return 0;
         }
 
-        internal void classifySegments()
+        internal void ClassifySegments()
         {
             int i;
-            for (i = 0; i < _n; ++i ) _segmentArray[i] = new List<LinkerSegment>();
-
-            foreach(LinkerSegment segment in _segmentList)
+            for (i = 0; i < BandCount; ++i)
             {
-                double y1 = Math.Round((double)_n * (segment.Y1 - _yMin) / (_yMax - _yMin), _digits) + _dy1;
-                double y2 = Math.Round((double)_n * (segment.Y2 - _yMin) / (_yMax - _yMin), _digits) + _dy1;
+                _segmentArray[i] = new List<LinkerSegment>();
+            }
+
+            foreach (LinkerSegment segment in _segmentList)
+            {
+                double y1 = Math.Round((double)BandCount * (segment.Y1 - _yMin) / (_yMax - _yMin), Digits) + _dy1;
+                double y2 = Math.Round((double)BandCount * (segment.Y2 - _yMin) / (_yMax - _yMin), Digits) + _dy1;
 
                 if (y1 <= y2)
                 {
@@ -87,12 +120,15 @@ namespace MapDataProcessing
                     segment.X2 = x;
                 }
 
-                int i1 = getIndex(segment.Y1);
-                int i2 = getIndex(segment.Y2);
+                int i1 = GetIndex(segment.Y1);
+                int i2 = GetIndex(segment.Y2);
 
-                for (i = i1; i <= i2; ++i) _segmentArray[i].Add(segment);
+                for (i = i1; i <= i2; ++i)
+                {
+                    _segmentArray[i].Add(segment);
+                }
             }
-        }*/
+        }
 
         internal void AddAttachment(LineMapElement line1, LineMapElement line2)
         {
@@ -116,28 +152,41 @@ namespace MapDataProcessing
             neighbors.Add(polygon2);
         }
 
-        /*internal Dictionary<MapElement, int> getLinked1Elements(MapElement element)
+        internal HashSet<MapElement>? GetLinked1Elements(MapElement element)
         {
-            Dictionary<MapElement, int> Linked1Elements = new Dictionary<MapElement, int>();
+            HashSet<MapElement> linked1Elements = new HashSet<MapElement>();
 
             if (element is PointMapElement)
             {
-                if (getLinked1Polygons((PointMapElement)element, Linked1Elements) != 0) return null;
-                if (getLinked1Lines((PointMapElement)element, Linked1Elements) != 0) return null;
+                if (GetLinked1Polygons((PointMapElement)element, linked1Elements) != 0)
+                {
+                    return null;
+                }
+
+                if (GetLinked1Lines((PointMapElement)element, linked1Elements) != 0)
+                {
+                    return null;
+                }
             }
-            else if (element is LineMapElement)
+            /*else if (element is LineMapElement)
             {
-                if (getLinked1Polygons((LineMapElement)element, Linked1Elements) != 0) return null;
+                if (GetLinked1Polygons((LineMapElement)element, linked1Elements) != 0)
+                {
+                    return null;
+                }
             }
             else if (element is PolygonMapElement)
             {
-                if (getLinked1Polygons((PolygonMapElement)element, Linked1Elements) != 0) return null;
-            }
+                if (GetLinked1Polygons((PolygonMapElement)element, linked1Elements) != 0)
+                {
+                    return null;
+                }
+            }*/
 
-            return Linked1Elements;
+            return linked1Elements;
         }
 
-        internal Dictionary<MapElement, int> getUnsymetricalLinked1Elements(MapElement element)
+        /*internal Dictionary<MapElement, int> getUnsymetricalLinked1Elements(MapElement element)
         {
             Dictionary<MapElement, int> Linked1Elements = new Dictionary<MapElement, int>();
 
@@ -169,32 +218,66 @@ namespace MapDataProcessing
             }
 
             return Linked2Elements;
-        }
+        }*/
 
-        private int getLinked1Polygons(PointMapElement pointElement, Dictionary<MapElement, int> linked1Polygons)
+        private int GetLinked1Polygons(PointMapElement pointElement, HashSet<MapElement> linked1Polygons)
         {
-            double x, y;
-            if (!pointElement.Point.getProjection(Projection, out x, out y))
+            if (Projection == null)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, "Projection error");
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Projection is null in ElementLinker");
                 return -1;
             }
 
-            getLinkedPolygons(x, y, linked1Polygons);
+            GeoPoint? point = pointElement.Point;
+            if (point == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"No point defined for PointElement {pointElement.Id}");
+                return -1;
+            }
+
+            double x, y;
+            if (point.GetProjection(Projection.Value, out x, out y) != 0)
+            {
+                return -1;
+            }
+
+            GetLinkedPolygons(x, y, linked1Polygons);
             return 0;
         }
 
-        private int getLinked1Lines(PointMapElement pointElement, Dictionary<MapElement, int> linked1Lines)
+        private int GetLinked1Lines(PointMapElement pointElement, HashSet<MapElement> linked1Lines)
         {
+            if (Resolution == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Resolution is null in ElementLinker");
+                return -1;
+            }
+
+            GeoPoint? point = pointElement.Point;
+            if (point == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"No point defined for PointElement {pointElement.Id}");
+                return -1;
+            }
+
             foreach (LineMapElement lineElement in _elementDictionary.Values.OfType<LineMapElement>())
             {
-                if (lineElement.getDistance(pointElement.Point, Resolution) < LinePointLinkThreshold && !linked1Lines.ContainsKey(lineElement)) linked1Lines.Add(lineElement, 0);
+                double? distance = lineElement.GetDistance(point, Resolution);
+                if (distance == null)
+                {
+                    return -1;
+                }
+
+                if (distance < LinePointLinkThreshold && !linked1Lines.Contains(lineElement))
+                {
+                    linked1Lines.Add(lineElement);
+                }
             }
 
             return 0;
         }
 
-        private int getLinked2Lines(LineMapElement lineElement, Dictionary<MapElement, int> linked2Lines)
+        /*private int getLinked2Lines(LineMapElement lineElement, Dictionary<MapElement, int> linked2Lines)
         {
             if (_attachmentDictionary.ContainsKey(lineElement))
             {
@@ -237,12 +320,12 @@ namespace MapDataProcessing
             }
 
             return 0;
-        }
+        }*/
 
-        private void getLinkedPolygons(double x, double y, Dictionary<MapElement, int> polygonDictionary)
+        private void GetLinkedPolygons(double x, double y, HashSet<MapElement> polygons)
         {
-            y = Math.Round((double)_n * (y - _yMin) / (_yMax - _yMin), _digits) + _dy2;
-            int i = getIndex(y);
+            y = Math.Round((double)BandCount * (y - _yMin) / (_yMax - _yMin), Digits) + _dy2;
+            int i = GetIndex(y);
 
             Dictionary<MapElement, int> intersectionCountDictionary = new Dictionary<MapElement, int>();
 
@@ -253,19 +336,28 @@ namespace MapDataProcessing
                     double xI = segment.X1 + (segment.X2 - segment.X1) * (y - segment.Y1) / (segment.Y2 - segment.Y1);
                     if (xI > x)
                     {
-                        if (!intersectionCountDictionary.ContainsKey(segment.Element)) intersectionCountDictionary.Add(segment.Element, 1);
-                        else ++intersectionCountDictionary[segment.Element];
+                        if (!intersectionCountDictionary.ContainsKey(segment.Element))
+                        {
+                            intersectionCountDictionary.Add(segment.Element, 1);
+                        }
+                        else
+                        {
+                            ++intersectionCountDictionary[segment.Element];
+                        }
                     }
                 }
             }
 
             foreach (KeyValuePair<MapElement, int> pair in intersectionCountDictionary)
             {
-                if (pair.Value % 2 == 1 && !polygonDictionary.ContainsKey(pair.Key)) polygonDictionary.Add(pair.Key, 0);
+                if (pair.Value % 2 == 1 && !polygons.Contains(pair.Key))
+                {
+                    polygons.Add(pair.Key);
+                }
             }
         }
 
-        private int getLinked2Polygons(PolygonMapElement polygonElement, Dictionary<MapElement, int> linked2Polygons)
+        /*private int getLinked2Polygons(PolygonMapElement polygonElement, Dictionary<MapElement, int> linked2Polygons)
         {
             if (_neighborPolygonDictionary.ContainsKey(polygonElement))
             {
@@ -276,14 +368,23 @@ namespace MapDataProcessing
             }
 
             return 0;
-        }
+        }*/
 
-        private int getIndex(double y)
+        private int GetIndex(double y)
         {
             int index = (int)Math.Floor(y);
-            if (index < 0) index = 0;
-            if (index >= _n) index = _n - 1;
+
+            if (index < 0)
+            {
+                index = 0;
+            }
+
+            if (index >= BandCount)
+            {
+                index = BandCount - 1;
+            }
+
             return index;
-        }*/
+        }
     }
 }

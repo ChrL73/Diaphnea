@@ -46,13 +46,13 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*internal GeoPoint Point
+        internal GeoPoint? Point
         {
             get
             {
-                return _kmlFile.PointList[0];
+                return _kmlFile?.PointList[0];
             }
-        }*/
+        }
 
         internal override int FormParts1()
         {

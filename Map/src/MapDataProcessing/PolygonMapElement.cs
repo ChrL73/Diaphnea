@@ -26,10 +26,10 @@ namespace MapDataProcessing
 
         protected override bool AllowMultiline() { return true; }
 
-        /*internal List<GeoPoint> getContourLine(XmlResolution resolution)
+        internal List<GeoPoint>? GetContourLine(XmlResolution resolution)
         {
-            return _contourMapItem.getLine(resolution);
-        }*/
+            return _contourMapItem.GetLine(resolution);
+        }
 
         /*internal List<string> CoveredElementList { get { return _coveredElementList; } }
         internal List<OrientedLineList> CompoundPolygonList { get { return _compoundPolygonList; } }
@@ -271,7 +271,7 @@ namespace MapDataProcessing
 
                     if (points == null || points.Count < 4)
                     {
-                        MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Cannot form contour of polygon element '{Id}': invalid polygon part");
+                        MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Invalid polygon part '{part.Polygon.Path}' in polygon element '{Id}'");
                         return -1;
                     }
 

@@ -174,18 +174,9 @@ namespace MapDataProcessing
             return ux * vx + uy * vy;*/
         }
 
-        /*private class Pair
-        {
-            private readonly double _x;
-            private readonly double _y;
+        private readonly record struct Pair(double X, double Y);
 
-            internal Pair(double x, double y) { _x = x; _y = y; }
-
-            internal double X { get { return _x; } }
-            internal double Y { get { return _y; } }
-        }
-
-        private readonly Dictionary<XmlProjectionEnum, Pair> _projectionDictionary = new Dictionary<XmlProjectionEnum, Pair>();*/
+        private readonly Dictionary<XmlProjectionEnum, Pair> _projectionDictionary = new Dictionary<XmlProjectionEnum, Pair>();
 
         static private double? _xMin = null;
         static private double? _xMax = null;
@@ -194,8 +185,8 @@ namespace MapDataProcessing
         static private double? _zMin = null;
         static private double? _zMax = null;
         static private bool _mapCenterSet = false;
-        //static private double _uX1, _uX2, _uX3;
-        //static private double _uY1, _uY2, _uY3;
+        static private double _uX1, _uX2, _uX3;
+        static private double _uY1, _uY2, _uY3;
 
         static internal double? XMin { get { return _xMin; } }
         static internal double? XMax { get { return _xMax; } }
@@ -225,31 +216,48 @@ namespace MapDataProcessing
             if (_zMax == null || _z > _zMax) _zMax = _z;
         }
 
-        /*internal bool GetProjection(XmlProjectionEnum projection, out double X, out double Y)
+        internal int GetProjection(XmlProjectionEnum projection, out double pX, out double pY)
         {
-            if (!_mapCenterSet) setMapCenter();
+            if (!_mapCenterSet)
+            {
+                if (SetMapCenter() != 0)
+                {
+                    pX = 0.0;
+                    pY = 0.0;
+                    return -1;
+                }
+            }
 
             Pair pair;
             if (_projectionDictionary.TryGetValue(projection, out pair))
             {
-                X = pair.X;
-                Y = pair.Y;
-                return true;
+                pX = pair.X;
+                pY = pair.Y;
+                return 0;
             }
 
             if (projection == XmlProjectionEnum.ORTHOGRAPHIC)
             {
-                X = _x * _uX1 + _y * _uX2 + _z * _uX3;
-                Y = _x * _uY1 + _y * _uY2 + _z * _uY3;
-                _projectionDictionary.Add(projection, new Pair(X, Y));
-                return true;
+                pX = _x * _uX1 + _y * _uX2 + _z * _uX3;
+                pY = _x * _uY1 + _y * _uY2 + _z * _uY3;
+                _projectionDictionary.Add(projection, new Pair(pX, pY));
+                return 0;
             }
 
-            throw new NotImplementedException();
+            MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Projection {projection} is not implemented");
+            pX = 0.0;
+            pY = 0.0;
+            return -1;
         }
 
-        static private void setMapCenter()
+        static private int SetMapCenter()
         {
+            if (_xMin == null || _xMax == null || _yMin == null || _yMax == null || _zMin == null || _zMax == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Geographic bounds have not been initialized");
+                return -1;
+            }
+
             _mapCenterSet = true;
 
             double refX = 0.5 * (_xMin.Value + _xMax.Value);
@@ -257,7 +265,7 @@ namespace MapDataProcessing
             double refZ = 0.5 * (_zMin.Value + _zMax.Value);
             GeoPoint refPoint = new GeoPoint(refX, refY, refZ);
 
-            const double a = 3.1415926535897932384626433832795 / 180.0;
+            const double a = Math.PI / 180.0;
             double refLon = refPoint.Longitude * a;
             double refLat = refPoint.Latitude * a;
 
@@ -267,6 +275,8 @@ namespace MapDataProcessing
             _uY1 = -Math.Cos(refLon) * Math.Sin(refLat);
             _uY2 = -Math.Sin(refLon) * Math.Sin(refLat);
             _uY3 = Math.Cos(refLat);
-        }*/
+
+            return 0;
+        }
     }
 }

@@ -31,12 +31,16 @@ namespace MapDataProcessing
             _lineDictionary.Add(resolution, line);
         }
 
-        /*internal List<GeoPoint> getLine(XmlResolution resolution)
+        internal List<GeoPoint>? GetLine(XmlResolution resolution)
         {
-            List<GeoPoint> line;
-            if (!_lineDictionary.TryGetValue(resolution, out line)) return null;
+            List<GeoPoint>? line;
+            if (!_lineDictionary.TryGetValue(resolution, out line))
+            {
+                return null;
+            }
+
             return line;
-        }*/
+        }
 
         //internal int CppOffset { get; private set; }
         internal bool Cap1Round { private get; set; }

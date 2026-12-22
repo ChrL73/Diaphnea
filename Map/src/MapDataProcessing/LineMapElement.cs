@@ -26,20 +26,30 @@ namespace MapDataProcessing
             List<GeoPoint> points = new List<GeoPoint>();
             foreach (LineLinePart part in _partList) points.AddRange(part.getLine(resolution));
             return points;
-        }
+        }*/
 
-        internal double getDistance(GeoPoint point, XmlResolution resolution)
+        internal double? GetDistance(GeoPoint point, XmlResolution resolution)
         {
             double d = Double.MaxValue;
 
             foreach (LineLinePart part in _partList)
             {
-                double d1 = DistanceCalculator.getDistance(part.getLine(resolution), point);
-                if (d1 < d) d = d1;
+                List<GeoPoint>? line = part.GetLine(resolution);
+                if (line == null)
+                {
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Not line defined for LineLinePart for resolution {resolution.sampleLength1}");
+                    return null;
+                }
+
+                double d1 = DistanceCalculator.GetDistance(line, point);
+                if (d1 < d)
+                {
+                    d = d1;
+                }
             }
 
             return d;
-        }*/
+        }
 
         internal override int AddKmlFile(String path)
         {

@@ -117,13 +117,13 @@ namespace MapDataProcessing
                 result = FormContours();
             }
 
-            /*if (result == 0)
+            if (result == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "Linking elements...");
-                result = linkElements();
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "Linking elements...");
+                result = LinkElements();
             }
 
-            if (result == 0)
+            /*if (result == 0)
             {
                 MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "C++ code generation...");
                 result = generateCode();
@@ -357,7 +357,7 @@ namespace MapDataProcessing
 
             if ((attr & FileAttributes.Directory) == FileAttributes.Directory)
             {
-                //MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, String.Format("Browsing Kml path {0} ...", path));
+                //MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, String.Format("Browsing Kml path {0} ...", path));
                 List<String> entries = new List<String>(Directory.EnumerateFileSystemEntries(path));
                 foreach (String entry in entries)
                 {
@@ -494,12 +494,18 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*private int linkElements()
+        private int LinkElements()
         {
-            XmlResolution bestResolution = null;
-            foreach(XmlResolution resolution in _mapData.XmlMapData.resolutionList)
+            if (_mapData == null)
             {
-                if (bestResolution == null || resolution.sampleLength1 * Double.Parse(resolution.sampleRatio) < bestResolution.sampleLength1 * Double.Parse(bestResolution.sampleRatio))
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null in LinkElements()");
+                return -1;
+            }
+
+            XmlResolution? bestResolution = null;
+            foreach (XmlResolution resolution in _mapData.XmlMapData.resolutionList)
+            {
+                if (bestResolution == null || resolution.sampleLength1 * (double)resolution.sampleRatio < bestResolution.sampleLength1 * (double)bestResolution.sampleRatio)
                 {
                     bestResolution = resolution;
                 }
@@ -511,39 +517,52 @@ namespace MapDataProcessing
 
             foreach (PolygonMapElement element in _elementDictionary.Values.OfType<PolygonMapElement>())
             {
-                if (_elementLinker.addPolygon(element) != 0) return -1;
+                if (_elementLinker.AddPolygon(element) != 0)
+                {
+                    return -1;
+                }
             }
 
-            _elementLinker.classifySegments();
+            _elementLinker.ClassifySegments();
 
             foreach (MapElement element in _elementDictionary.Values)
             {
-                Dictionary<MapElement, int> linked1Elements = _elementLinker.getLinked1Elements(element);
-                if (linked1Elements == null) return -1;
-
-                foreach(MapElement linked1Element in linked1Elements.Keys)
+                HashSet<MapElement>? linked1Elements = _elementLinker.GetLinked1Elements(element);
+                if (linked1Elements == null)
                 {
-                    if (!element.LinkedElements1.ContainsKey(linked1Element)) element.LinkedElements1.Add(linked1Element, 0);
-                    if (!linked1Element.LinkedElements1.ContainsKey(element)) linked1Element.LinkedElements1.Add(element, 0);
+                    return -1;
                 }
 
-                Dictionary<MapElement, int> linked2Elements = _elementLinker.getLinked2Elements(element);
+                foreach (MapElement linked1Element in linked1Elements)
+                {
+                    if (!element.LinkedElements1.ContainsKey(linked1Element))
+                    {
+                        element.LinkedElements1.Add(linked1Element, 0);
+                    }
+
+                    if (!linked1Element.LinkedElements1.ContainsKey(element))
+                    {
+                        linked1Element.LinkedElements1.Add(element, 0);
+                    }
+                }
+
+                /*Dictionary<MapElement, int> linked2Elements = _elementLinker.GetLinked2Elements(element);
                 if (linked2Elements == null) return -1;
 
                 foreach (MapElement linked2Element in linked2Elements.Keys)
                 {
                     if (!element.LinkedElements2.ContainsKey(linked2Element)) element.LinkedElements2.Add(linked2Element, 0);
                     if (!linked2Element.LinkedElements2.ContainsKey(element)) linked2Element.LinkedElements2.Add(element, 0);
-                }
+                }*/
             }
 
-            foreach (MapElement element in _elementDictionary.Values)
+            /*foreach (MapElement element in _elementDictionary.Values)
             {
                 Dictionary<MapElement, int> elementsToLink = new Dictionary<MapElement, int>();
 
                 {
                     // If 'element' is a river, all rivers along the stream to the sea (or ocean) must be linked to 'element'
-                    Dictionary<MapElement, int> unsymetricalLinked1Elements = _elementLinker.getUnsymetricalLinked1Elements(element);
+                    Dictionary<MapElement, int> unsymetricalLinked1Elements = _elementLinker.GetUnsymetricalLinked1Elements(element);
                     if (unsymetricalLinked1Elements == null) return -1;
                     foreach (MapElement unsymetricalLinked1Element in unsymetricalLinked1Elements.Keys)
                     {
@@ -554,7 +573,7 @@ namespace MapDataProcessing
                 foreach (MapElement linkedElement in element.LinkedElements1.Keys)
                 {
                     // If 'linkedElement' is a river, all rivers along the stream to the sea (or ocean) must be linked to 'element'
-                    Dictionary<MapElement, int> unsymetricalLinked1Elements = _elementLinker.getUnsymetricalLinked1Elements(linkedElement);
+                    Dictionary<MapElement, int> unsymetricalLinked1Elements = _elementLinker.GetUnsymetricalLinked1Elements(linkedElement);
                     if (unsymetricalLinked1Elements == null) return -1;
                     foreach (MapElement unsymetricalLinked1Element in unsymetricalLinked1Elements.Keys)
                     {
@@ -570,19 +589,19 @@ namespace MapDataProcessing
 
             foreach (MapElement element in _elementDictionary.Values)
             {
-                foreach(MapElement linkedElement1 in element.LinkedElements1.Keys)
+                foreach (MapElement linkedElement1 in element.LinkedElements1.Keys)
                 {
                     if (element.LinkedElements2.ContainsKey(linkedElement1)) element.LinkedElements2.Remove(linkedElement1);
                 }
 
                 if (element.LinkedElements1.ContainsKey(element)) element.LinkedElements1.Remove(element);
-                if (element.LinkedElements2.ContainsKey(element)) element.LinkedElements2.Remove(element); 
-            }
+                if (element.LinkedElements2.ContainsKey(element)) element.LinkedElements2.Remove(element);
+            }*/
 
             return 0;
         }
 
-        private int generateCode()
+        /*private int GenerateCode()
         {
             if (!Directory.Exists(_mapData.XmlMapData.parameters.cppGenerationDir))
             {

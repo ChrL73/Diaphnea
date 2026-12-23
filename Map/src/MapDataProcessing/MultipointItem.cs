@@ -61,9 +61,13 @@ namespace MapDataProcessing
             double yMin = Double.MaxValue;
             double yMax = Double.MinValue;
 
-            foreach (KeyValuePair<XmlResolution, List<GeoPoint>> pair in _lineDictionary)
+            foreach (XmlResolution resolution in mapData.XmlMapData.resolutionList)
             {
-                List<GeoPoint> list = pair.Value;
+                if (!_lineDictionary.TryGetValue(resolution, out List<GeoPoint>? list))
+                {
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Missing point list for item '{itemName}'");
+                    return -1;
+                }
 
                 int i, n = list.Count;
                 bool closedLine = (DistanceCalculator.GetDistance(list[0], list[n - 1]) < 0.0001);
@@ -110,6 +114,12 @@ namespace MapDataProcessing
                     List<double>? info = list[i].GetBezierSegmentData(previous2Point, previous1Point, nextPoint, mapData.XmlMapData.parameters.projection);
                     if (info == null)
                     {
+                        return -1;
+                    }
+
+                    if (info.Any(value => !double.IsFinite(value)))
+                    {
+                        MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Invalid Bezier segment data for item '{itemName}'");
                         return -1;
                     }
 

@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-using System.Text;
 using System.Globalization;
+using System.Text;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace MapDataProcessing
 {
@@ -378,7 +379,9 @@ namespace MapDataProcessing
             }
 
             fileContent.Append("\n}\n");
-            WriteAndClose(String.Format("_{0}.cpp", itemName.Replace("#", "_").Replace("!", "_").Replace("~", "_")), fileContent.ToString());
+
+            string fileName = String.Format("_{0}.cpp", itemName.Replace("#", "_").Replace("!", "_").Replace("~", "_"));
+            File.WriteAllText(Path.Combine(_dirName, fileName), fileContent.ToString());
 
             int pointArrayOffset = GetIntArrayOffset(pointListOffsets);
 
@@ -594,14 +597,6 @@ namespace MapDataProcessing
             }
 
             file.Write(text);
-        }
-
-        private void WriteAndClose(string fileName, string text)
-        {
-            string path = Path.Combine(_dirName, fileName);
-            StreamWriter file = new StreamWriter(path, false);
-            file.Write(text);
-            file.Close();
         }
 
         public void Dispose()

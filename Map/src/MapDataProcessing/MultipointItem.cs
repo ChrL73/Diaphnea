@@ -5,12 +5,12 @@ namespace MapDataProcessing
 {
     internal class MultipointItem
     {
-        //private readonly ItemId _itemId = new ItemId();
+        private readonly ItemId _itemId = new ItemId();
         private readonly Dictionary<XmlResolution, List<GeoPoint>> _lineDictionary = new Dictionary<XmlResolution, List<GeoPoint>>();
         private readonly bool _useBezierSuccessors;
-        //private readonly string _type;
+        private readonly string _type;
 
-        //private static int _generationCounter = 0;
+        private static int _generationCounter = 0;
         private static int _instanceCounter = 0;
 
         internal MultipointItem(bool useBezierSuccessors)
@@ -20,8 +20,14 @@ namespace MapDataProcessing
             Cap1Round = true;
             Cap2Round = true;
 
-            //if (useBezierSuccessors) _type = "polygon";
-            //else _type = "line"; // TODO: uncomment
+            if (useBezierSuccessors)
+            {
+                _type = "polygon";
+            }
+            else
+            {
+                _type = "line";
+            }
 
             ++_instanceCounter;
         }
@@ -31,7 +37,7 @@ namespace MapDataProcessing
             _lineDictionary.Add(resolution, line);
         }
 
-        //internal int CppOffset { get; private set; }
+        internal int CppOffset { get; private set; }
         internal bool Cap1Round { private get; set; }
         internal bool Cap2Round { private get; set; }
 
@@ -46,7 +52,7 @@ namespace MapDataProcessing
             return null;
         }
 
-        /*internal int generateCode(CodeGenerator codeGenerator, MapData mapData, string itemName)
+        internal int GenerateCode(CodeGenerator codeGenerator, MapData mapData, string itemName)
         {
             List<List<double>> lineList = new List<List<double>>();
 
@@ -60,13 +66,13 @@ namespace MapDataProcessing
                 List<GeoPoint> list = pair.Value;
 
                 int i, n = list.Count;
-                bool closedLine = (DistanceCalculator.getDistance(list[0], list[n - 1]) < 0.0001);
+                bool closedLine = (DistanceCalculator.GetDistance(list[0], list[n - 1]) < 0.0001);
                 List<double> pointList = new List<double>();
                 for (i = 0; i < n; ++i)
                 {
-                    GeoPoint previous2Point = null;
-                    GeoPoint previous1Point = null;
-                    GeoPoint nextPoint = null;
+                    GeoPoint? previous2Point = null;
+                    GeoPoint? previous1Point = null;
+                    GeoPoint? nextPoint = null;
 
                     if (i != 0)
                     {
@@ -101,7 +107,12 @@ namespace MapDataProcessing
                         }
                     }
 
-                    List<double> info = list[i].getInfo(previous2Point, previous1Point, nextPoint, mapData.XmlMapData.parameters.projection);
+                    List<double>? info = list[i].GetBezierSegmentData(previous2Point, previous1Point, nextPoint, mapData.XmlMapData.parameters.projection);
+                    if (info == null)
+                    {
+                        return -1;
+                    }
+
                     pointList.AddRange(info);
 
                     double x = info[4];
@@ -119,11 +130,11 @@ namespace MapDataProcessing
             if (_generationCounter == 0) Console.Write("0%");
             ++_generationCounter;
 
-            CppOffset = codeGenerator.addMultipointItem(xMin, xMax, yMin, yMax, _itemId.Value, itemName, lineList, Cap1Round, Cap2Round, _type);
+            CppOffset = codeGenerator.AddMultipointItem(xMin, xMax, yMin, yMax, _itemId.Value, itemName, lineList, Cap1Round, Cap2Round, _type);
 
             Console.Write(String.Format("\r{0}%", 100 * _generationCounter / _instanceCounter));
 
             return 0;
-        }*/
+        }
     }
 }

@@ -116,15 +116,18 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
+        internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
         {
             foreach (PolygonLinePart part in _partDictionary.Values)
             {
-                if (part._smoothedLineMapItem.generateCode(codeGenerator, mapData, Path.GetFileNameWithoutExtension(part.Line.Path)) != 0) return -1;
+                if (part._smoothedLineMapItem.GenerateCode(codeGenerator, mapData, Path.GetFileNameWithoutExtension(part.Line.Path)) != 0)
+                {
+                    return -1;
+                }
             }
 
             return 0;
-        }*/
+        }
 
         public List<GeoPoint> AttachmentLine
         {

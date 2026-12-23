@@ -14,18 +14,18 @@ namespace MapDataProcessing
         private readonly Dictionary<string, StreamWriter> _streamWriterDictionary = new Dictionary<string, StreamWriter>();
 
         private int _currentStringOffset;
-        /*private int _currentIntArrayOffset;
+        private int _currentIntArrayOffset;
         //private int _currentDoubleArrayOffset;
-        private int _currentPointElementOffset;
+        /*private int _currentPointElementOffset;
         private int _currentLineElementOffset;
-        private int _currentPolygonElementOffset;
-        private int _currentMultipointItemOffset;*/
+        private int _currentPolygonElementOffset;*/
+        private int _currentMultipointItemOffset;
         private int _currentPointLookOffset;
         private int _currentLineLookOffset;
         private int _currentPolygonLookOffset;
         /*private int _currentNameTranslationOffset;
-        private int _currentElementNameOffset;
-        private int _currentPointListOffset;*/
+        private int _currentElementNameOffset;*/
+        private int _currentPointListOffset;
 
         private int _pointElementCount;
         private int _lineElementCount;
@@ -46,18 +46,18 @@ namespace MapDataProcessing
             }
 
             _currentStringOffset = 1;
-            /*_currentIntArrayOffset = 1;
+            _currentIntArrayOffset = 1;
             //_currentDoubleArrayOffset = 0;
-            _currentPointElementOffset = 0;
+            /*_currentPointElementOffset = 0;
             _currentLineElementOffset = 0;
-            _currentPolygonElementOffset = 0;
-            _currentMultipointItemOffset = 0;*/
+            _currentPolygonElementOffset = 0;*/
+            _currentMultipointItemOffset = 0;
             _currentPointLookOffset = 0;
             _currentLineLookOffset = 0;
             _currentPolygonLookOffset = 0;
             /*_currentNameTranslationOffset = 0;
-            _currentElementNameOffset = 0;
-            _currentPointListOffset = 0;*/
+            _currentElementNameOffset = 0;*/
+            _currentPointListOffset = 0;
 
             _pointElementCount = 0;
             _lineElementCount = 0;
@@ -358,14 +358,14 @@ namespace MapDataProcessing
             return 0;
         }*/
 
-        /*internal int addMultipointItem(double xMin, double xMax, double yMin, double yMax, int itemId, string itemName, List<List<double>> lineList, bool cap1Round, bool cap2Round, string type)
+        internal int AddMultipointItem(double xMin, double xMax, double yMin, double yMax, int itemId, string itemName, List<List<double>> lineList, bool cap1Round, bool cap2Round, string type)
         {
             int offset = _currentMultipointItemOffset;
 
-            int[] xMinInt = doubleToIntArray(xMin);
-            int[] xMaxInt = doubleToIntArray(xMax);
-            int[] yMinInt = doubleToIntArray(-yMax);
-            int[] yMaxInt = doubleToIntArray(-yMin);
+            int[] xMinInt = DoubleToIntArray(xMin);
+            int[] xMaxInt = DoubleToIntArray(xMax);
+            int[] yMinInt = DoubleToIntArray(-yMax);
+            int[] yMaxInt = DoubleToIntArray(-yMin);
 
             int i = 0;
             List<int> pointListOffsets = new List<int>();
@@ -373,38 +373,39 @@ namespace MapDataProcessing
             fileContent.Append("namespace map_server\n{\n");
             foreach (List<double> pointList in lineList)
             {
-                pointListOffsets.Add(addPointList(pointList, itemName, itemId, fileContent, i, type));
+                pointListOffsets.Add(AddPointList(pointList, itemName, itemId, fileContent, i, type));
                 ++i;
             }
-            fileContent.Append("\n}\n");
-            writeAndClose(String.Format("_{0}.cpp", itemName.Replace("#", "_").Replace("!", "_").Replace("~", "_")), fileContent.ToString());
 
-            int pointArrayOffset = getIntArrayOffset(pointListOffsets);
+            fileContent.Append("\n}\n");
+            WriteAndClose(String.Format("_{0}.cpp", itemName.Replace("#", "_").Replace("!", "_").Replace("~", "_")), fileContent.ToString());
+
+            int pointArrayOffset = GetIntArrayOffset(pointListOffsets);
 
             string code = String.Format("{0}\n// {1} ({2})\n{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14}",
                 offset == 0 ? "" : ",", offset, itemName,
                 xMinInt[0], xMinInt[1], xMaxInt[0], xMaxInt[1], yMinInt[0], yMinInt[1], yMaxInt[0], yMaxInt[1], itemId, pointArrayOffset,
                 cap1Round ? 1 : 0, cap2Round ? 1 : 0);
 
-            append("MultipointItems.cpp", code);
+            Append("MultipointItems.cpp", code);
             _currentMultipointItemOffset += 12;
 
             return offset;
-        }*/
+        }
 
-        /*private int addPointList(List<double> pointList, string itemName, int itemId, StringBuilder fileContent, int i, string type)
+        private int AddPointList(List<double> pointList, string itemName, int itemId, StringBuilder fileContent, int i, string type)
         {
             // TODO: Return error if several 'itemCppId' are identical
             // TODO: Handle other incorrect chars than '_', '!' and '~' or return error if 'itemName' contains such chars
             string itemCppId = String.Format("_{0}_{1}", itemName.Replace("#", "_").Replace("!", "_").Replace("~", "_"), i);
 
-            append("PointLists.h", String.Format("extern double {0}[];\n", itemCppId));
+            Append("PointLists.h", String.Format("extern double {0}[];\n", itemCppId));
 
             int offset = _currentPointListOffset;
 
             //int arrayOffset = getDoubleArrayOffset(pointList);
             fileContent.Append(String.Format("double {0}[] =\n{{{1}}};\n",
-                itemCppId, String.Join(",", pointList.Select(v => v.ToString("G", _cultureInfo)))));
+                itemCppId, String.Join(",", pointList.Select(v => v.ToString("G", CultureInfo.InvariantCulture)))));
 
             List<string> pointJsonList = new List<string>();
             int j, n = pointList.Count() / 6;
@@ -412,7 +413,7 @@ namespace MapDataProcessing
             {
                 double x = pointList[j * 6 + 4];
                 double y = pointList[j * 6 + 5];
-                string pointJson = String.Format("{{\"x\":{0},\"y\":{1}}}", x.ToString("G6", _cultureInfo), y.ToString("G6", _cultureInfo));
+                string pointJson = String.Format("{{\"x\":{0},\"y\":{1}}}", x.ToString("G6", CultureInfo.InvariantCulture), y.ToString("G6", CultureInfo.InvariantCulture));
                 pointJsonList.Add(pointJson);
             }
             string infoJson = String.Format("{{\"type\":\"{0}\",\"points\":[{1}]}}", type, String.Join(",", pointJsonList));
@@ -420,17 +421,17 @@ namespace MapDataProcessing
             byte[] bytes = Encoding.UTF8.GetBytes(infoJson);
             fileContent.Append(String.Format("unsigned char {0}__j[] = {{{1},0}};\n", itemCppId, String.Join(",", bytes)));
 
-            append("ItemData.cpp", String.Format("extern unsigned char {0}__j[];\n", itemCppId));
+            Append("ItemData.cpp", String.Format("extern unsigned char {0}__j[];\n", itemCppId));
             _itemDataArray[itemId * _mapData.XmlMapData.resolutionList.Length + i] = String.Format("{0}__j", itemCppId);
 
             string code = String.Format("{0}\n// {1}\n{2},0,{3}",
                 offset == 0 ? "" : ",", offset, pointList.Count() / 6, itemCppId);
 
-            append("PointLists.cpp", code);
+            Append("PointLists.cpp", code);
             _currentPointListOffset += 1;
 
             return offset;
-        }*/
+        }
 
         internal int AddPointLook(int lookId, XmlPointLook look)
         {
@@ -485,7 +486,7 @@ namespace MapDataProcessing
 
             if (look1 != null && look2 == null)
             {
-                contourZIndex = look1!.contourZIndex;
+                contourZIndex = look1.contourZIndex;
                 contourAlpha = (int)look1.contourAlpha;
                 contourRed = (int)look1.contourRed;
                 contourGreen = (int)look1.contourGreen;
@@ -550,16 +551,16 @@ namespace MapDataProcessing
             return offset;
         }
 
-        /*private int getIntArrayOffset(IEnumerable<int> values)
+        private int GetIntArrayOffset(IEnumerable<int> values)
         {
             int offset = _currentIntArrayOffset;
 
             string code = String.Format(",\n// {0}\n{1}", offset, String.Join(",", values));
-            append("IntArrays.cpp", code);
+            Append("IntArrays.cpp", code);
             _currentIntArrayOffset += values.Count();
 
             return offset;
-        }*/
+        }
 
         /*private int getDoubleArrayOffset(IEnumerable<double> values)
         {
@@ -597,12 +598,10 @@ namespace MapDataProcessing
 
         private void WriteAndClose(string fileName, string text)
         {
-            throw new NotImplementedException();
-
-            /*string path = String.Format("{0}/{1}", _dirName, fileName);
+            string path = Path.Combine(_dirName, fileName);
             StreamWriter file = new StreamWriter(path, false);
             file.Write(text);
-            file.Close();*/
+            file.Close();
         }
 
         public void Dispose()

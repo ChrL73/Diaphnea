@@ -645,10 +645,10 @@ namespace MapDataProcessing
                 }
             }
 
-            /*if (PolygonLinePart.GenerateCode(codeGenerator, _mapData) != 0)
+            if (PolygonLinePart.GenerateCode(codeGenerator, _mapData) != 0)
             {
                 return -1;
-            }*/
+            }
 
             /*if (PolygonPolygonPart.GenerateCode(codeGenerator, _mapData) != 0) return -1;
             if (LineLinePart.GenerateCode(codeGenerator, _mapData) != 0) return -1;

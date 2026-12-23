@@ -66,12 +66,13 @@ namespace MapDataProcessing
         internal GeoPoint? BezierSuccessor { get; set; }
         internal GeoPoint? BezierPredecessor { get; set; }
 
-        internal List<double> GetInfo(GeoPoint previous2Point, GeoPoint previous1Point, GeoPoint nextPoint, XmlProjectionEnum projection)
+        internal List<double>? GetBezierSegmentData(GeoPoint? previous2Point, GeoPoint? previous1Point, GeoPoint? nextPoint, XmlProjectionEnum projection)
         {
-            throw new NotImplementedException();
-
-            /*double x, y;
-            if (!getProjection(projection, out x, out y)) return null;
+            double x, y;
+            if (GetProjection(projection, out x, out y) != 0)
+            {
+                return null;
+            }
 
             List<double> info = new List<double>();
 
@@ -87,7 +88,10 @@ namespace MapDataProcessing
             else
             {
                 double xP1, yP1;
-                if (!previous1Point.getProjection(projection, out xP1, out yP1)) return null;
+                if (previous1Point.GetProjection(projection, out xP1, out yP1) != 0)
+                {
+                    return null;
+                }
 
                 double x1 = xP1;
                 double y1 = yP1;
@@ -101,7 +105,10 @@ namespace MapDataProcessing
                 if (previous2Point != null)
                 {
                     double xP2, yP2;
-                    if (!previous2Point.getProjection(projection, out xP2, out yP2)) return null;
+                    if (previous2Point.GetProjection(projection, out xP2, out yP2) != 0)
+                    {
+                        return null;
+                    }
 
                     double ux = x - xP2;
                     double uy = y - yP2;
@@ -114,7 +121,7 @@ namespace MapDataProcessing
                     double d2 = Math.Sqrt(dx * dx + dy * dy);
                     if (d < d2) d2 = d;
 
-                    double cos = getCos(xP1, yP1, xP2, yP2, x, y);
+                    double cos = GetCos(xP1, yP1, xP2, yP2, x, y);
                     double q = d2 * 0.1 * (3.0 - cos);
 
                     x1 = xP1 + q * ux;
@@ -124,7 +131,10 @@ namespace MapDataProcessing
                 if (nextPoint != null)
                 {
                     double xN, yN;
-                    if (!nextPoint.getProjection(projection, out xN, out yN)) return null;
+                    if (nextPoint.GetProjection(projection, out xN, out yN) != 0)
+                    {
+                        return null;
+                    }
 
                     double ux = xP1 - xN;
                     double uy = yP1 - yN;
@@ -137,7 +147,7 @@ namespace MapDataProcessing
                     double d2 = Math.Sqrt(dx * dx + dy * dy);
                     if (d < d2) d2 = d;
 
-                    double cos = getCos(x, y, xP1, yP1, xN, yN);
+                    double cos = GetCos(x, y, xP1, yP1, xN, yN);
                     double q = d2 * 0.1 * (3.0 - cos);
 
                     x2 = x + q * ux;
@@ -152,14 +162,12 @@ namespace MapDataProcessing
                 info.Add(-y);
             }
 
-            return info;*/
+            return info;
         }
 
         private double GetCos(double xO, double yO, double xA, double yA, double xB, double yB)
         {
-            throw new NotImplementedException();
-
-            /*double ux = xA - xO;
+            double ux = xA - xO;
             double uy = yA - yO;
             double r = Math.Sqrt(ux * ux + uy * uy);
             ux /= r;
@@ -171,7 +179,7 @@ namespace MapDataProcessing
             vx /= r;
             vy /= r;
 
-            return ux * vx + uy * vy;*/
+            return ux * vx + uy * vy;
         }
 
         private readonly record struct Pair(double X, double Y);

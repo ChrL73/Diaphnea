@@ -20,6 +20,7 @@ namespace MapDataProcessing
         private readonly List<LinkerSegment> _segmentList = new List<LinkerSegment>();
         private readonly List<LinkerSegment>[] _segmentArray = new List<LinkerSegment>[BandCount];
         private readonly Dictionary<LineMapElement, HashSet<LineMapElement>> _attachmentDictionary = new Dictionary<LineMapElement, HashSet<LineMapElement>>();
+        private readonly Dictionary<LineMapElement, LineMapElement> _downstreamDictionary = new Dictionary<LineMapElement, LineMapElement>();
         private readonly Dictionary<PolygonMapElement, HashSet<PolygonMapElement>> _neighborPolygonDictionary = new Dictionary<PolygonMapElement, HashSet<PolygonMapElement>>();
 
         internal void AddElement(string id, MapElement element)
@@ -149,6 +150,9 @@ namespace MapDataProcessing
             {
                 attachments = new HashSet<LineMapElement>();
                 _attachmentDictionary.Add(line1, attachments);
+
+                // The first line attachment in the XML defines the downstream river.
+                _downstreamDictionary.Add(line1, line2);
             }
 
             attachments.Add(line2);
@@ -199,26 +203,25 @@ namespace MapDataProcessing
             return linked1Elements;
         }
 
-        internal HashSet<MapElement> GetUnsymetricalLinked1Elements(MapElement element)
+        internal HashSet<MapElement>? GetDownstreamElements(MapElement element)
         {
-            HashSet<MapElement> linked1Elements = new HashSet<MapElement>();
+            HashSet<MapElement> downstreamElements = new HashSet<MapElement>();
 
-            if (element is LineMapElement)
+            if (element is LineMapElement currentElement)
             {
-                LineMapElement currentElement = (LineMapElement)element;
-                while (true)
+                while (_downstreamDictionary.TryGetValue(currentElement, out LineMapElement? downstream))
                 {
-                    if (!_attachmentDictionary.ContainsKey(currentElement) || _attachmentDictionary[currentElement].Count == 0)
+                    if (downstream == element || !downstreamElements.Add(downstream))
                     {
-                        break;
+                        MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Circular river attachment detected for element '{element.Id}'");
+                        return null;
                     }
 
-                    currentElement = _attachmentDictionary[currentElement].First();
-                    linked1Elements.Add(currentElement);
+                    currentElement = downstream;
                 }
             }
 
-            return linked1Elements;
+            return downstreamElements;
         }
 
         internal HashSet<MapElement>? GetLinked2Elements(MapElement element)

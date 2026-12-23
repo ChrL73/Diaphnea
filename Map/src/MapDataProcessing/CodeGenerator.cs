@@ -8,13 +8,13 @@ namespace MapDataProcessing
 {
     internal class CodeGenerator
     {
-        /*private readonly string _dirName;
+        private readonly string _dirName;
         private readonly MapData _mapData;
 
         private readonly Dictionary<string, StreamWriter> _streamWriterDictionary = new Dictionary<string, StreamWriter>();
 
         private int _currentStringOffset;
-        private int _currentIntArrayOffset;
+        /*private int _currentIntArrayOffset;
         //private int _currentDoubleArrayOffset;
         private int _currentPointElementOffset;
         private int _currentLineElementOffset;
@@ -25,7 +25,7 @@ namespace MapDataProcessing
         private int _currentPolygonLookOffset;
         private int _currentNameTranslationOffset;
         private int _currentElementNameOffset;
-        private int _currentPointListOffset;
+        private int _currentPointListOffset;*/
 
         private int _pointElementCount;
         private int _lineElementCount;
@@ -33,20 +33,20 @@ namespace MapDataProcessing
 
         private readonly Dictionary<string, int> _stringDictionary = new Dictionary<string, int>();
         private readonly string[] _itemDataArray;
-        private readonly CultureInfo _cultureInfo = CultureInfo.CreateSpecificCulture("en-US");*/
 
         internal CodeGenerator(string dirName, MapData mapData)
         {
-            /*if (!Directory.Exists(dirName)) Directory.CreateDirectory(dirName);
-
             _dirName = dirName;
             _mapData = mapData;
 
             DirectoryInfo dirInfo = new DirectoryInfo(dirName);
-            foreach(FileInfo file in dirInfo.GetFiles()) file.Delete();
+            foreach (FileInfo file in dirInfo.GetFiles())
+            {
+                file.Delete();
+            }
 
             _currentStringOffset = 1;
-            _currentIntArrayOffset = 1;
+            /*_currentIntArrayOffset = 1;
             //_currentDoubleArrayOffset = 0;
             _currentPointElementOffset = 0;
             _currentLineElementOffset = 0;
@@ -57,7 +57,7 @@ namespace MapDataProcessing
             _currentPolygonLookOffset = 0;
             _currentNameTranslationOffset = 0;
             _currentElementNameOffset = 0;
-            _currentPointListOffset = 0;
+            _currentPointListOffset = 0;*/
 
             _pointElementCount = 0;
             _lineElementCount = 0;
@@ -68,106 +68,91 @@ namespace MapDataProcessing
             _itemDataArray = new string[(ItemId.MaxValue + 1) * mapData.XmlMapData.resolutionList.Length];
 
             string path = String.Format("{0}/Strings.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("Strings.cpp", "namespace map_server\n{\nunsigned char strings[] =\n{\n// 0: Empty string\n0");
+            Append("Strings.cpp", "namespace map_server\n{\nunsigned char strings[] =\n{\n// 0: Empty string\n0");
 
             path = String.Format("{0}/IntArrays.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("IntArrays.cpp", "namespace map_server\n{\nint intArrays[] =\n{\n0");
+            Append("IntArrays.cpp", "namespace map_server\n{\nint intArrays[] =\n{\n0");
 
             //path = String.Format("{0}/DoubleArrays.cpp", dirName);
-            //if (File.Exists(path)) File.Delete(path);
             //append("DoubleArrays.cpp", "namespace map_server\n{\ndouble doubleArrays[] =\n{");
 
             path = String.Format("{0}/PointElements.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("PointElements.cpp", "namespace map_server\n{\nint pointElements[] =\n{");
+            Append("PointElements.cpp", "namespace map_server\n{\nint pointElements[] =\n{");
 
             path = String.Format("{0}/LineElements.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("LineElements.cpp", "namespace map_server\n{\nint lineElements[] =\n{");
+            Append("LineElements.cpp", "namespace map_server\n{\nint lineElements[] =\n{");
 
             path = String.Format("{0}/PolygonElements.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("PolygonElements.cpp", "namespace map_server\n{\nint polygonElements[] =\n{");
+            Append("PolygonElements.cpp", "namespace map_server\n{\nint polygonElements[] =\n{");
 
             path = String.Format("{0}/MultipointItems.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("MultipointItems.cpp", "namespace map_server\n{\nint multipointItems[] =\n{");
+            Append("MultipointItems.cpp", "namespace map_server\n{\nint multipointItems[] =\n{");
 
             path = String.Format("{0}/PointLooks.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("PointLooks.cpp", "namespace map_server\n{\nint pointLooks[] =\n{");
+            Append("PointLooks.cpp", "namespace map_server\n{\nint pointLooks[] =\n{");
 
             path = String.Format("{0}/LineLooks.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("LineLooks.cpp", "namespace map_server\n{\nint lineLooks[] =\n{");
+            Append("LineLooks.cpp", "namespace map_server\n{\nint lineLooks[] =\n{");
 
             path = String.Format("{0}/PolygonLooks.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("PolygonLooks.cpp", "namespace map_server\n{\nint polygonLooks[] =\n{");
+            Append("PolygonLooks.cpp", "namespace map_server\n{\nint polygonLooks[] =\n{");
 
             path = String.Format("{0}/NameTranslations.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("NameTranslations.cpp", "namespace map_server\n{\nint nameTranslations[] =\n{");
+            Append("NameTranslations.cpp", "namespace map_server\n{\nint nameTranslations[] =\n{");
 
             path = String.Format("{0}/ElementNames.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("ElementNames.cpp", "namespace map_server\n{\nint elementNames[] =\n{");
+            Append("ElementNames.cpp", "namespace map_server\n{\nint elementNames[] =\n{");
 
             path = String.Format("{0}/PointLists.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("PointLists.cpp", "#include \"PointLists.h\"\n\nnamespace map_server\n{\n\ntypedef struct { int a; int b; double *c; } pList;\n\npList pointLists[] =\n{");
+            Append("PointLists.cpp", "#include \"PointLists.h\"\n\nnamespace map_server\n{\n\ntypedef struct { int a; int b; double *c; } pList;\n\npList pointLists[] =\n{");
 
             path = String.Format("{0}/PointLists.h", dirName);
-            if (File.Exists(path)) File.Delete(path);
-            append("PointLists.h", "#pragma once\n\nnamespace map_server\n{\n");
+            Append("PointLists.h", "#pragma once\n\nnamespace map_server\n{\n");
 
             path = String.Format("{0}/ItemData.cpp", dirName);
-            if (File.Exists(path)) File.Delete(path);
-             append("ItemData.cpp", "namespace map_server\n{\n");*/
+            Append("ItemData.cpp", "namespace map_server\n{\n");
         }
 
         internal void Close(string mapInfo)
         {
-            /*string path = String.Format("{0}/MapData.cpp", _dirName);
-            if (File.Exists(path)) File.Delete(path);
+            string path = String.Format("{0}/MapData.cpp", _dirName);
 
             string code = String.Format(
                 "namespace map_server\n{{\n    int pointElementCount = {0};\n    int lineElementCount = {1};\n    int polygonElementCount = {2};\n",
                 _pointElementCount, _lineElementCount, _polygonElementCount);
-            append("MapData.cpp", code);
+            Append("MapData.cpp", code);
 
-            int mapInfoOffset = getStringOffset(mapInfo);
+            int mapInfoOffset = GetStringOffset(mapInfo);
             XmlParameters parameters = _mapData.XmlMapData.parameters;
             code = String.Format(
                 "    double zoomMinDistance = {0};\n    double zoomMaxDistance = {1};\n    double resolutionThreshold = {2};\n    double sizeParameter1 = {3};\n    double sizeParameter2 = {4};\n    int mapInfo = {5};\n",
-                parameters.zoomMinDistance.ToString(_cultureInfo), parameters.zoomMaxDistance.ToString(_cultureInfo),
-                parameters.resolutionThreshold.ToString(_cultureInfo), parameters.sizeParameter1.ToString(_cultureInfo),
-                parameters.sizeParameter2.ToString(_cultureInfo), mapInfoOffset);
-            append("MapData.cpp", code);
+                parameters.zoomMinDistance.ToString(CultureInfo.InvariantCulture), parameters.zoomMaxDistance.ToString(CultureInfo.InvariantCulture),
+                parameters.resolutionThreshold.ToString(CultureInfo.InvariantCulture), parameters.sizeParameter1.ToString(CultureInfo.InvariantCulture),
+                parameters.sizeParameter2.ToString(CultureInfo.InvariantCulture), mapInfoOffset);
+            Append("MapData.cpp", code);
 
             List<string> sampleLengthList = new List<string>();
             int i, n = _mapData.XmlMapData.resolutionList.Length;
             for (i = 0; i < n; ++i)
             {
                 XmlResolution resolution = _mapData.XmlMapData.resolutionList[i];
-                double sampleLength = resolution.sampleLength1 * Double.Parse(resolution.sampleRatio);
-                sampleLengthList.Add(sampleLength.ToString(_cultureInfo));
+                double sampleLength = resolution.sampleLength1 * (double)resolution.sampleRatio;
+                sampleLengthList.Add(sampleLength.ToString(CultureInfo.InvariantCulture));
             }
+
             code = String.Format("    int sampleLengthCount = {0};\n    double sampleLengths[] = {{{1}}};\n", n, String.Join(", ", sampleLengthList));
-            append("MapData.cpp", code);
+            Append("MapData.cpp", code);
 
             List<int> languageIdOffsetList = new List<int>();
             foreach (XmlLanguage language in _mapData.XmlMapData.parameters.languageList)
             {
-                languageIdOffsetList.Add(getStringOffset(language.id.ToString()));
+                languageIdOffsetList.Add(GetStringOffset(language.id.ToString()));
             }
             code = String.Format("    int languageCount = {0};\n    int languageIds[] = {{{1}}};\n    int itemCount = {2};\n}}\n",
                                  _mapData.XmlMapData.parameters.languageList.Count(), String.Join(", ", languageIdOffsetList), ItemId.MaxValue + 1);
-            append("MapData.cpp", code);
+            Append("MapData.cpp", code);
 
-            append("ItemData.cpp", "unsigned char *itemData[] = {\n");
+            Append("ItemData.cpp", "unsigned char *itemData[] = {\n");
             int j;
             for (j = 0; j <= ItemId.MaxValue; ++j)
             {
@@ -176,32 +161,41 @@ namespace MapDataProcessing
                 {
                     data.Add(_itemDataArray[j * n + i]);
                 }
-                append("ItemData.cpp", String.Join(",", data));
-                if (j != ItemId.MaxValue) append("ItemData.cpp", ",");
-                append("ItemData.cpp", "\n");
+
+                Append("ItemData.cpp", String.Join(",", data));
+                if (j != ItemId.MaxValue)
+                {
+                    Append("ItemData.cpp", ",");
+                }
+
+                Append("ItemData.cpp", "\n");
             }
-            append("ItemData.cpp", "};\n");
 
-            append("Strings.cpp", "\n};\n}\n");
-            append("IntArrays.cpp", "\n};\n}\n");
+            Append("ItemData.cpp", "};\n");
+
+            Append("Strings.cpp", "\n};\n}\n");
+            Append("IntArrays.cpp", "\n};\n}\n");
             //append("DoubleArrays.cpp", "\n};\n}\n");
-            append("PointElements.cpp", "\n};\n}\n");
-            append("LineElements.cpp", "\n};\n}\n");
-            append("PolygonElements.cpp", "\n};\n}\n");
-            append("MultipointItems.cpp", "\n};\n}\n");
-            append("PointLooks.cpp", "\n};\n}\n");
-            append("LineLooks.cpp", "\n};\n}\n");
-            append("PolygonLooks.cpp", "\n};\n}\n");
-            append("NameTranslations.cpp", "\n};\n}\n");
-            append("ElementNames.cpp", "\n};\n}\n");
-            append("PointLists.cpp", "\n};\n}\n");
-            append("PointLists.h", "\n}\n");
-            append("ItemData.cpp", "\n}\n");
+            Append("PointElements.cpp", "\n};\n}\n");
+            Append("LineElements.cpp", "\n};\n}\n");
+            Append("PolygonElements.cpp", "\n};\n}\n");
+            Append("MultipointItems.cpp", "\n};\n}\n");
+            Append("PointLooks.cpp", "\n};\n}\n");
+            Append("LineLooks.cpp", "\n};\n}\n");
+            Append("PolygonLooks.cpp", "\n};\n}\n");
+            Append("NameTranslations.cpp", "\n};\n}\n");
+            Append("ElementNames.cpp", "\n};\n}\n");
+            Append("PointLists.cpp", "\n};\n}\n");
+            Append("PointLists.h", "\n}\n");
+            Append("ItemData.cpp", "\n}\n");
 
-            foreach (StreamWriter file in _streamWriterDictionary.Values) file.Close();*/
+            foreach (StreamWriter file in _streamWriterDictionary.Values)
+            {
+                file.Close();
+            }
         }
 
-        /*private int getStringOffset(string str)
+        private int GetStringOffset(string str)
         {
             int offset;
             if (!_stringDictionary.TryGetValue(str, out offset))
@@ -217,11 +211,11 @@ namespace MapDataProcessing
 
                 _currentStringOffset += bytes.Count() + 1;
 
-                append("Strings.cpp", code);
+                Append("Strings.cpp", code);
             }
 
             return offset;
-        }*/
+        }
 
         /*internal void addPointElement(PointMapElement element, XmlProjectionEnum projection)
         {
@@ -618,20 +612,21 @@ namespace MapDataProcessing
 
         private void Append(string fileName, string text)
         {
-            /*string path = String.Format("{0}/{1}", _dirName, fileName);
+            string path = Path.Combine(_dirName, fileName);
 
-            StreamWriter file;
-            if (!_streamWriterDictionary.TryGetValue(path, out file))
+            if (!_streamWriterDictionary.TryGetValue(path, out StreamWriter? file))
             {
-                file = new StreamWriter(path, true);
+                file = new StreamWriter(path);
                 _streamWriterDictionary.Add(path, file);
             }
 
-            file.Write(text);*/
+            file.Write(text);
         }
 
         private void WriteAndClose(string fileName, string text)
         {
+            throw new NotImplementedException();
+
             /*string path = String.Format("{0}/{1}", _dirName, fileName);
             StreamWriter file = new StreamWriter(path, false);
             file.Write(text);

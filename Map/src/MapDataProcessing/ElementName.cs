@@ -8,11 +8,11 @@ namespace MapDataProcessing
     internal class ElementName
     {
         // TODO (#2): Remove global language state.
-        //private static HashSet<string> _languages = new HashSet<string>();
+        private static HashSet<string> _languages = new HashSet<string>();
 
         internal static void Reset()
         {
-            //_languages.Clear();
+            _languages.Clear();
         }
 
         private readonly SortedDictionary<string, string> _dictionary = new SortedDictionary<string, string>();
@@ -24,7 +24,7 @@ namespace MapDataProcessing
                 foreach (XmlName translation in name)
                 {
                     string languageId = translation.language.ToString();
-                    //_languages.Add(languageId);
+                    _languages.Add(languageId);
                     _dictionary.Add(languageId, translation.text);
                 }
             }
@@ -50,16 +50,14 @@ namespace MapDataProcessing
 
         internal string GetJson()
         {
-            throw new NotImplementedException();
-
-            /*Dictionary<string, string> names = new();
+            Dictionary<string, string> names = new Dictionary<string, string>();
 
             foreach (string languageId in _languages)
             {
                 names[languageId] = _dictionary.TryGetValue(languageId, out string? name) ? name : string.Empty;
             }
 
-            return JsonSerializer.Serialize(names);*/
+            return JsonSerializer.Serialize(names);
         }
     }
 }

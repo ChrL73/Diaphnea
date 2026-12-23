@@ -123,12 +123,12 @@ namespace MapDataProcessing
                 result = LinkElements();
             }
 
-            /*if (result == 0)
+            if (result == 0)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.MESSAGE, "C++ code generation...");
-                result = generateCode();
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "C++ code generation...");
+                result = GenerateCode();
                 Console.WriteLine();
-            }*/
+            }
 
             return result;
         }
@@ -561,17 +561,17 @@ namespace MapDataProcessing
 
                 {
                     // If 'element' is a river, all rivers along the stream to the sea (or ocean) must be linked to 'element'
-                    HashSet<MapElement> unsymetricalLinked1Elements = _elementLinker.GetUnsymetricalLinked1Elements(element);
-                    if (unsymetricalLinked1Elements == null)
+                    HashSet<MapElement>? downstream1Elements = _elementLinker.GetDownstreamElements(element);
+                    if (downstream1Elements == null)
                     {
                         return -1;
                     }
 
-                    foreach (MapElement unsymetricalLinked1Element in unsymetricalLinked1Elements)
+                    foreach (MapElement downstream1Element in downstream1Elements)
                     {
-                        if (!elementsToLink.Contains(unsymetricalLinked1Element))
+                        if (!elementsToLink.Contains(downstream1Element))
                         {
-                            elementsToLink.Add(unsymetricalLinked1Element);
+                            elementsToLink.Add(downstream1Element);
                         }
                     }
                 }
@@ -579,17 +579,17 @@ namespace MapDataProcessing
                 foreach (MapElement linkedElement in element.LinkedElements1)
                 {
                     // If 'linkedElement' is a river, all rivers along the stream to the sea (or ocean) must be linked to 'element'
-                    HashSet<MapElement> unsymetricalLinked1Elements = _elementLinker.GetUnsymetricalLinked1Elements(linkedElement);
-                    if (unsymetricalLinked1Elements == null)
+                    HashSet<MapElement>? downstream1Elements = _elementLinker.GetDownstreamElements(linkedElement);
+                    if (downstream1Elements == null)
                     {
                         return -1;
                     }
 
-                    foreach (MapElement unsymetricalLinked1Element in unsymetricalLinked1Elements)
+                    foreach (MapElement downstream1Element in downstream1Elements)
                     {
-                        if (unsymetricalLinked1Element != element)
+                        if (downstream1Element != element)
                         {
-                            elementsToLink.Add(unsymetricalLinked1Element);
+                            elementsToLink.Add(downstream1Element);
                         }
                     }
                 }
@@ -614,39 +614,69 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*private int GenerateCode()
+        private int GenerateCode()
         {
-            if (!Directory.Exists(_mapData.XmlMapData.parameters.cppGenerationDir))
+            if (_mapData == null)
             {
-                MessageLogger.addMessage(XmlLogLevelEnum.ERROR, String.Format("Generation folder does not exist ({0})", _mapData.XmlMapData.parameters.cppGenerationDir));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null in LinkElements()");
                 return -1;
             }
 
-            CodeGenerator codeGenerator = new CodeGenerator(String.Format("{0}/{1}", _mapData.XmlMapData.parameters.cppGenerationDir, _mapData.XmlMapData.parameters.mapId), _mapData);
+            string dirName = Path.Combine(_mapData.XmlMapData.parameters.cppGenerationDir, _mapData.XmlMapData.parameters.mapId);
 
-            foreach (Look look in _mapData.LookList)
+            try
             {
-                if (look.generateCode(codeGenerator) != 0) return -1;
+                Directory.CreateDirectory(dirName);
+            }
+            catch (Exception e)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, String.Format("Cannot create generation folder ({0}): {1}", _mapData.XmlMapData.parameters.cppGenerationDir, e.Message));
+                return -1;
             }
 
-            if (PolygonLinePart.generateCode(codeGenerator, _mapData) != 0) return -1;
-            if (PolygonPolygonPart.generateCode(codeGenerator, _mapData) != 0) return -1;
-            if (LineLinePart.generateCode(codeGenerator, _mapData) != 0) return -1;
+            CodeGenerator codeGenerator = new CodeGenerator(dirName, _mapData);
+
+            /*foreach (Look look in _mapData.LookList)
+            {
+                if (look.GenerateCode(codeGenerator) != 0)
+                {
+                    return -1;
+                }
+            }*/
+
+            /*if (PolygonLinePart.GenerateCode(codeGenerator, _mapData) != 0)
+            {
+                return -1;
+            }*/
+
+            /*if (PolygonPolygonPart.GenerateCode(codeGenerator, _mapData) != 0) return -1;
+            if (LineLinePart.GenerateCode(codeGenerator, _mapData) != 0) return -1;
 
             foreach (MapElement element in _elementDictionary.Values)
             {
-                if (element.generateCode(codeGenerator) != 0) return -1;
+                if (element.GenerateCode(codeGenerator) != 0) return -1;
+            }*/
+
+            string? mapInfo = GetMapInfoJson();
+
+            if (mapInfo == null)
+            {
+                return -1;
             }
 
-            string mapInfo = getMapInfoJson();
-
-            codeGenerator.close(mapInfo);
+            codeGenerator.Close(mapInfo);
 
             return 0;
         }
 
-        private string getMapInfoJson()
+        private string? GetMapInfoJson()
         {
+            if (_mapData == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null in GetMapInfoJson()");
+                return null;
+            }
+
             StringBuilder mapInfo = new StringBuilder();
 
             mapInfo.Append("{\"elementIds\":[\"");
@@ -677,12 +707,12 @@ namespace MapDataProcessing
             mapInfo.Append("},\"categories\":[");
 
             List<string> categoryList = new List<string>();
-            foreach(XmlCategory xmlCategory in _mapData.XmlMapData.categoryList)
+            foreach (XmlCategory xmlCategory in _mapData.XmlMapData.categoryList)
             {
                 StringBuilder categoryInfo = new StringBuilder();
                 categoryInfo.Append("{");
                 List<string> categoryNameList = new List<string>();
-                foreach(XmlName xmlName in xmlCategory.name)
+                foreach (XmlName xmlName in xmlCategory.name)
                 {
                     categoryNameList.Add(String.Format("\"{0}\":\"{1}\"", xmlName.language, xmlName.text));
                 }
@@ -695,7 +725,7 @@ namespace MapDataProcessing
             mapInfo.Append("],\"looks\":[");
 
             List<string> lookList = new List<string>();
-            foreach(Look look in _mapData.LookList) lookList.Add(look.getJson());
+            foreach (Look look in _mapData.LookList) lookList.Add(look.GetJson());
             mapInfo.Append(String.Join(",", lookList));
 
             mapInfo.Append("],\"zoomMinDistance\":");
@@ -710,6 +740,6 @@ namespace MapDataProcessing
             mapInfo.Append("}");
 
             return mapInfo.ToString();
-        }*/
+        }
     }
 }

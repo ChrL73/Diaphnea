@@ -67,16 +67,20 @@ namespace MapDataProcessing
         /*internal string DataFileName
         {
             get { return _dataFileName; }
-        }
+        }*/
 
-        internal Look getLook(string id)
+        internal Look? GetLook(string id)
         {
-            Look look;
-            if (_lookDictionary.TryGetValue(id, out look)) return look;
+            Look? look;
+            if (_lookDictionary.TryGetValue(id, out look))
+            {
+                return look;
+            }
+
             return null;
         }
 
-        internal List<Look> LookList { get { return _lookList; } }*/
+        internal List<Look> LookList { get { return _lookList; } }
 
         internal Category GetCategory(string id)
         {

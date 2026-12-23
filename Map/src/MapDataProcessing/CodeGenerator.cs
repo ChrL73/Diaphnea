@@ -19,11 +19,11 @@ namespace MapDataProcessing
         private int _currentPointElementOffset;
         private int _currentLineElementOffset;
         private int _currentPolygonElementOffset;
-        private int _currentMultipointItemOffset;
+        private int _currentMultipointItemOffset;*/
         private int _currentPointLookOffset;
         private int _currentLineLookOffset;
         private int _currentPolygonLookOffset;
-        private int _currentNameTranslationOffset;
+        /*private int _currentNameTranslationOffset;
         private int _currentElementNameOffset;
         private int _currentPointListOffset;*/
 
@@ -51,11 +51,11 @@ namespace MapDataProcessing
             _currentPointElementOffset = 0;
             _currentLineElementOffset = 0;
             _currentPolygonElementOffset = 0;
-            _currentMultipointItemOffset = 0;
+            _currentMultipointItemOffset = 0;*/
             _currentPointLookOffset = 0;
             _currentLineLookOffset = 0;
             _currentPolygonLookOffset = 0;
-            _currentNameTranslationOffset = 0;
+            /*_currentNameTranslationOffset = 0;
             _currentElementNameOffset = 0;
             _currentPointListOffset = 0;*/
 
@@ -432,60 +432,60 @@ namespace MapDataProcessing
             return offset;
         }*/
 
-        /*internal int addPointLook(int lookId, XmlPointLook look)
+        internal int AddPointLook(int lookId, XmlPointLook look)
         {
             int offset = _currentPointLookOffset;
 
-            int[] pointSize = doubleToIntArray(look.pointSize);
-            int[] textSize = doubleToIntArray(look.textSize);
-            int[] pointOpacity = doubleToIntArray((double)look.pointAlpha / 255.0);
-            int[] textOpacity = doubleToIntArray((double)look.textAlpha / 255.0);
-            int pointColorOffset = getStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", look.pointRed, look.pointGreen, look.pointBlue));
-            int textColorOffset = getStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", look.textRed, look.textGreen, look.textBlue));
+            int[] pointSize = DoubleToIntArray(look.pointSize);
+            int[] textSize = DoubleToIntArray(look.textSize);
+            int[] pointOpacity = DoubleToIntArray((double)look.pointAlpha / 255.0);
+            int[] textOpacity = DoubleToIntArray((double)look.textAlpha / 255.0);
+            int pointColorOffset = GetStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", look.pointRed, look.pointGreen, look.pointBlue));
+            int textColorOffset = GetStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", look.textRed, look.textGreen, look.textBlue));
 
             string code = String.Format("{0}\n// {1}\n{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13}",
                 offset == 0 ? "" : ",", offset,
                 lookId, (int)look.pointZIndex, pointSize[0], pointSize[1], pointOpacity[0], pointOpacity[1], pointColorOffset,
                 textColorOffset, textSize[0], textSize[1], textOpacity[0], textOpacity[1]);
 
-            append("PointLooks.cpp", code);
+            Append("PointLooks.cpp", code);
             _currentPointLookOffset += 12;
 
             return offset;
-        }*/
+        }
 
-        /*internal int addLineLook(int lookId, XmlLineLook look)
+        internal int AddLineLook(int lookId, XmlLineLook look)
         {
             int offset = _currentLineLookOffset;
 
-            int[] lineSize = doubleToIntArray(look.lineSize);
-            int[] textSize = doubleToIntArray(look.textSize);
-            int[] lineOpacity = doubleToIntArray((double)look.lineAlpha / 255.0);
-            int[] textOpacity = doubleToIntArray((double)look.textAlpha / 255.0);
-            int lineColorOffset = getStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", look.lineRed, look.lineGreen, look.lineBlue));
-            int textColorOffset = getStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", look.textRed, look.textGreen, look.textBlue));
+            int[] lineSize = DoubleToIntArray(look.lineSize);
+            int[] textSize = DoubleToIntArray(look.textSize);
+            int[] lineOpacity = DoubleToIntArray((double)look.lineAlpha / 255.0);
+            int[] textOpacity = DoubleToIntArray((double)look.textAlpha / 255.0);
+            int lineColorOffset = GetStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", look.lineRed, look.lineGreen, look.lineBlue));
+            int textColorOffset = GetStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", look.textRed, look.textGreen, look.textBlue));
 
             string code = String.Format("{0}\n// {1}\n{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13}",
                 offset == 0 ? "" : ",", offset,
                 lookId, (int)look.lineZIndex, lineSize[0], lineSize[1], lineOpacity[0], lineOpacity[1], lineColorOffset,
                 textColorOffset, textSize[0], textSize[1], textOpacity[0], textOpacity[1]);
 
-            append("LineLooks.cpp", code);
+            Append("LineLooks.cpp", code);
             _currentLineLookOffset += 12;
 
             return offset;
-        }*/
+        }
 
-        /*internal int addPolygonLook(int lookId, XmlPolygonLook1 look1, XmlPolygonLook2 look2)
+        internal int? AddPolygonLook(int lookId, XmlPolygonLook1? look1, XmlPolygonLook2? look2)
         {
             int contourZIndex, contourAlpha, contourRed, contourGreen, contourBlue;
             int fillZIndex, fillAlpha, fillRed, fillGreen, fillBlue;
             int textAlpha, textRed, textGreen, textBlue;
             double contourSize, textSize;
 
-            if (look2 == null)
+            if (look1 != null && look2 == null)
             {
-                contourZIndex = look1.contourZIndex;
+                contourZIndex = look1!.contourZIndex;
                 contourAlpha = (int)look1.contourAlpha;
                 contourRed = (int)look1.contourRed;
                 contourGreen = (int)look1.contourGreen;
@@ -502,7 +502,7 @@ namespace MapDataProcessing
                 textBlue = (int)look1.textBlue;
                 textSize = look1.textSize;
             }
-            else
+            else if (look2 != null && look1 == null)
             {
                 contourZIndex = look2.contourZIndex;
                 contourAlpha = (int)look2.contourAlpha;
@@ -521,17 +521,22 @@ namespace MapDataProcessing
                 textBlue = (int)look2.textBlue;
                 textSize = look2.textSize;
             }
+            else
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Exactly one of look1 and look2 must be non-null in CodeGenerator.AddPolygonLook");
+                return null;
+            }
 
             int offset = _currentPolygonLookOffset;
 
-            int[] contourSizeInt = doubleToIntArray(contourSize);
-            int[] textSizeInt = doubleToIntArray(textSize);
-            int[] contourOpacity = doubleToIntArray((double)contourAlpha / 255.0);
-            int[] textOpacity = doubleToIntArray((double)textAlpha / 255.0);
-            int[] fillOpacity = doubleToIntArray((double)fillAlpha / 255.0);
-            int contourColorOffset = getStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", contourRed, contourGreen, contourBlue));
-            int textColorOffset = getStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", textRed, textGreen, textBlue));
-            int fillColorOffset = getStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", fillRed, fillGreen, fillBlue));
+            int[] contourSizeInt = DoubleToIntArray(contourSize);
+            int[] textSizeInt = DoubleToIntArray(textSize);
+            int[] contourOpacity = DoubleToIntArray((double)contourAlpha / 255.0);
+            int[] textOpacity = DoubleToIntArray((double)textAlpha / 255.0);
+            int[] fillOpacity = DoubleToIntArray((double)fillAlpha / 255.0);
+            int contourColorOffset = GetStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", contourRed, contourGreen, contourBlue));
+            int textColorOffset = GetStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", textRed, textGreen, textBlue));
+            int fillColorOffset = GetStringOffset(String.Format("#{0:x2}{1:x2}{2:x2}", fillRed, fillGreen, fillBlue));
 
             string code = String.Format("{0}\n// {1}\n{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17}",
                 offset == 0 ? "" : ",", offset,
@@ -539,11 +544,11 @@ namespace MapDataProcessing
                 textColorOffset, textSizeInt[0], textSizeInt[1], textOpacity[0], textOpacity[1],
                 fillZIndex, fillColorOffset, fillOpacity[0], fillOpacity[1]);
 
-            append("PolygonLooks.cpp", code);
+            Append("PolygonLooks.cpp", code);
             _currentPolygonLookOffset += 16;
 
             return offset;
-        }*/
+        }
 
         /*private int getIntArrayOffset(IEnumerable<int> values)
         {
@@ -568,14 +573,14 @@ namespace MapDataProcessing
             return offset;
         }*/
 
-        /*private int[] doubleToIntArray(double d)
+        private int[] DoubleToIntArray(double d)
         {
             byte[] b = BitConverter.GetBytes(d);
             int[] r = new int[2];
             r[0] = (((int)b[3]) << 24) | (((int)b[2]) << 16) | (((int)b[1]) << 8) | ((int)b[0]);
             r[1] = (((int)b[7]) << 24) | (((int)b[6]) << 16) | (((int)b[5]) << 8) | ((int)b[4]);
             return r;
-        }*/
+        }
 
         private void Append(string fileName, string text)
         {

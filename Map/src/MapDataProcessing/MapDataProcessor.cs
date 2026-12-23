@@ -637,13 +637,13 @@ namespace MapDataProcessing
             using CodeGenerator codeGenerator = new CodeGenerator(dirName, _mapData);
             codeGenerator.Initialize();
 
-            /*foreach (Look look in _mapData.LookList)
+            foreach (Look look in _mapData.LookList)
             {
                 if (look.GenerateCode(codeGenerator) != 0)
                 {
                     return -1;
                 }
-            }*/
+            }
 
             /*if (PolygonLinePart.GenerateCode(codeGenerator, _mapData) != 0)
             {

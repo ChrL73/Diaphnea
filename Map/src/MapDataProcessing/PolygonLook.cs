@@ -60,11 +60,14 @@ namespace MapDataProcessing
 
         internal override int GenerateCode(CodeGenerator codeGenerator)
         {
-            throw new NotImplementedException();
+            int? offset = codeGenerator.AddPolygonLook(Id, _look1, _look2);
+            if (offset == null)
+            {
+                return -1;
+            }
 
-            /*CppOffset = codeGenerator.AddPolygonLook(Id, _look1, _look2);
-
-            return 0;*/
+            CppOffset = offset.Value;
+            return 0;
         }
     }
 }

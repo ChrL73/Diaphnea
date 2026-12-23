@@ -31,11 +31,9 @@ namespace MapDataProcessing
 
         internal override int GenerateCode(CodeGenerator codeGenerator)
         {
-            throw new NotImplementedException();
+            CppOffset = codeGenerator.AddLineLook(Id, _look);
 
-            /*CppOffset = codeGenerator.AddLineLook(Id, _look);
-
-            return 0;*/
+            return 0;
         }
     }
 }

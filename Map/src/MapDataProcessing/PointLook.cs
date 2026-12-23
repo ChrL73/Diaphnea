@@ -20,8 +20,8 @@ namespace MapDataProcessing
 
         internal override string GetJson()
         {
-            string textSize = _look.textSize.ToString("G2", CultureInfo.CreateSpecificCulture("en-US"));
-            string pointSize = _look.pointSize.ToString("G2", CultureInfo.CreateSpecificCulture("en-US"));
+            string textSize = _look.textSize.ToString("G2", CultureInfo.InvariantCulture);
+            string pointSize = _look.pointSize.ToString("G2", CultureInfo.InvariantCulture);
 
             return String.Format(
                 "{{\"id\":{0},\"name\":{1},\"zI\":0,\"a\":{2},\"r\":{3},\"g\":{4},\"b\":{5},\"size\":{6}}},{{\"id\":{7},\"name\":{8},\"zI\":{9},\"a\":{10},\"r\":{11},\"g\":{12},\"b\":{13},\"size\":{14}}}",

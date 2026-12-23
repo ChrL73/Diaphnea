@@ -38,13 +38,13 @@ namespace MapDataProcessing
             int textRed = _look2 == null ? _look1!.textRed : _look2.textRed;
             int textGreen = _look2 == null ? _look1!.textGreen : _look2.textGreen;
             int textBlue = _look2 == null ? _look1!.textBlue : _look2.textBlue;
-            string textSize = (_look2 == null ? _look1!.textSize : _look2.textSize).ToString("G2", CultureInfo.CreateSpecificCulture("en-US"));
+            string textSize = (_look2 == null ? _look1!.textSize : _look2.textSize).ToString("G2", CultureInfo.InvariantCulture);
             int contourZIndex = _look2 == null ? _look1!.contourZIndex : _look2.contourZIndex;
             int contourAlpha = _look2 == null ? _look1!.contourAlpha : _look2.contourAlpha;
             int contourRed = _look2 == null ? _look1!.contourRed : _look2.contourRed;
             int contourGreen = _look2 == null ? _look1!.contourGreen : _look2.contourGreen;
             int contourBlue = _look2 == null ? _look1!.contourBlue : _look2.contourBlue;
-            string contourSize = (_look2 == null ? _look1!.contourSize : _look2.contourSize).ToString("G2", CultureInfo.CreateSpecificCulture("en-US"));
+            string contourSize = (_look2 == null ? _look1!.contourSize : _look2.contourSize).ToString("G2", CultureInfo.InvariantCulture);
             int fillZIndex = _look2 == null ? _look1!.fillZIndex : _look2.fillZIndex;
             int fillAlpha = _look2 == null ? _look1!.contourAlpha : _look2.fillAlpha;
             int fillRed = _look2 == null ? 255 - (int)((double)(255 - _look1!.contourRed) * _look1.fillLightRatio) : _look2.fillRed;

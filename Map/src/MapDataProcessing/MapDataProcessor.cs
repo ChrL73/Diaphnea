@@ -38,7 +38,7 @@ namespace MapDataProcessing
             LineLinePart.Reset();
             GeoPoint.Reset();
             ElementName.Reset();
-            //ItemId.reset();
+            ItemId.Reset();
             Look.Reset();
             Category.Reset();
             KmlFileData.Reset();
@@ -618,7 +618,7 @@ namespace MapDataProcessing
         {
             if (_mapData == null)
             {
-                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null in LinkElements()");
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null in GenerateCode()");
                 return -1;
             }
 
@@ -634,7 +634,8 @@ namespace MapDataProcessing
                 return -1;
             }
 
-            CodeGenerator codeGenerator = new CodeGenerator(dirName, _mapData);
+            using CodeGenerator codeGenerator = new CodeGenerator(dirName, _mapData);
+            codeGenerator.Initialize();
 
             /*foreach (Look look in _mapData.LookList)
             {
@@ -664,7 +665,7 @@ namespace MapDataProcessing
                 return -1;
             }
 
-            codeGenerator.Close(mapInfo);
+            codeGenerator.CompleteGeneration(mapInfo);
 
             return 0;
         }
@@ -729,13 +730,13 @@ namespace MapDataProcessing
             mapInfo.Append(String.Join(",", lookList));
 
             mapInfo.Append("],\"zoomMinDistance\":");
-            mapInfo.Append(_mapData.XmlMapData.parameters.zoomMinDistance.ToString("G5", CultureInfo.CreateSpecificCulture("en-US")));
+            mapInfo.Append(_mapData.XmlMapData.parameters.zoomMinDistance.ToString("G5", CultureInfo.InvariantCulture));
             mapInfo.Append(",\"zoomMaxDistance\":");
-            mapInfo.Append(_mapData.XmlMapData.parameters.zoomMaxDistance.ToString("G5", CultureInfo.CreateSpecificCulture("en-US")));
+            mapInfo.Append(_mapData.XmlMapData.parameters.zoomMaxDistance.ToString("G5", CultureInfo.InvariantCulture));
             mapInfo.Append(",\"sizeParameter1\":");
-            mapInfo.Append(_mapData.XmlMapData.parameters.sizeParameter1.ToString("G5", CultureInfo.CreateSpecificCulture("en-US")));
+            mapInfo.Append(_mapData.XmlMapData.parameters.sizeParameter1.ToString("G5", CultureInfo.InvariantCulture));
             mapInfo.Append(",\"sizeParameter2\":");
-            mapInfo.Append(_mapData.XmlMapData.parameters.sizeParameter2.ToString("G5", CultureInfo.CreateSpecificCulture("en-US")));
+            mapInfo.Append(_mapData.XmlMapData.parameters.sizeParameter2.ToString("G5", CultureInfo.InvariantCulture));
 
             mapInfo.Append("}");
 

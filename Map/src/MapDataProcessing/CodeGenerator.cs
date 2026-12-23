@@ -6,7 +6,7 @@ using System.Globalization;
 
 namespace MapDataProcessing
 {
-    internal class CodeGenerator
+    internal class CodeGenerator : IDisposable
     {
         private readonly string _dirName;
         private readonly MapData _mapData;
@@ -66,57 +66,29 @@ namespace MapDataProcessing
             _stringDictionary.Add("", 0);
 
             _itemDataArray = new string[(ItemId.MaxValue + 1) * mapData.XmlMapData.resolutionList.Length];
+        }
 
-            string path = String.Format("{0}/Strings.cpp", dirName);
+        internal void Initialize()
+        {
             Append("Strings.cpp", "namespace map_server\n{\nunsigned char strings[] =\n{\n// 0: Empty string\n0");
-
-            path = String.Format("{0}/IntArrays.cpp", dirName);
             Append("IntArrays.cpp", "namespace map_server\n{\nint intArrays[] =\n{\n0");
-
-            //path = String.Format("{0}/DoubleArrays.cpp", dirName);
             //append("DoubleArrays.cpp", "namespace map_server\n{\ndouble doubleArrays[] =\n{");
-
-            path = String.Format("{0}/PointElements.cpp", dirName);
             Append("PointElements.cpp", "namespace map_server\n{\nint pointElements[] =\n{");
-
-            path = String.Format("{0}/LineElements.cpp", dirName);
             Append("LineElements.cpp", "namespace map_server\n{\nint lineElements[] =\n{");
-
-            path = String.Format("{0}/PolygonElements.cpp", dirName);
             Append("PolygonElements.cpp", "namespace map_server\n{\nint polygonElements[] =\n{");
-
-            path = String.Format("{0}/MultipointItems.cpp", dirName);
             Append("MultipointItems.cpp", "namespace map_server\n{\nint multipointItems[] =\n{");
-
-            path = String.Format("{0}/PointLooks.cpp", dirName);
             Append("PointLooks.cpp", "namespace map_server\n{\nint pointLooks[] =\n{");
-
-            path = String.Format("{0}/LineLooks.cpp", dirName);
             Append("LineLooks.cpp", "namespace map_server\n{\nint lineLooks[] =\n{");
-
-            path = String.Format("{0}/PolygonLooks.cpp", dirName);
             Append("PolygonLooks.cpp", "namespace map_server\n{\nint polygonLooks[] =\n{");
-
-            path = String.Format("{0}/NameTranslations.cpp", dirName);
             Append("NameTranslations.cpp", "namespace map_server\n{\nint nameTranslations[] =\n{");
-
-            path = String.Format("{0}/ElementNames.cpp", dirName);
             Append("ElementNames.cpp", "namespace map_server\n{\nint elementNames[] =\n{");
-
-            path = String.Format("{0}/PointLists.cpp", dirName);
             Append("PointLists.cpp", "#include \"PointLists.h\"\n\nnamespace map_server\n{\n\ntypedef struct { int a; int b; double *c; } pList;\n\npList pointLists[] =\n{");
-
-            path = String.Format("{0}/PointLists.h", dirName);
             Append("PointLists.h", "#pragma once\n\nnamespace map_server\n{\n");
-
-            path = String.Format("{0}/ItemData.cpp", dirName);
             Append("ItemData.cpp", "namespace map_server\n{\n");
         }
 
-        internal void Close(string mapInfo)
+        internal void CompleteGeneration(string mapInfo)
         {
-            string path = String.Format("{0}/MapData.cpp", _dirName);
-
             string code = String.Format(
                 "namespace map_server\n{{\n    int pointElementCount = {0};\n    int lineElementCount = {1};\n    int polygonElementCount = {2};\n",
                 _pointElementCount, _lineElementCount, _polygonElementCount);
@@ -188,11 +160,6 @@ namespace MapDataProcessing
             Append("PointLists.cpp", "\n};\n}\n");
             Append("PointLists.h", "\n}\n");
             Append("ItemData.cpp", "\n}\n");
-
-            foreach (StreamWriter file in _streamWriterDictionary.Values)
-            {
-                file.Close();
-            }
         }
 
         private int GetStringOffset(string str)
@@ -631,6 +598,16 @@ namespace MapDataProcessing
             StreamWriter file = new StreamWriter(path, false);
             file.Write(text);
             file.Close();*/
+        }
+
+        public void Dispose()
+        {
+            foreach (StreamWriter file in _streamWriterDictionary.Values)
+            {
+                file.Dispose();
+            }
+
+            _streamWriterDictionary.Clear();
         }
     }
 }

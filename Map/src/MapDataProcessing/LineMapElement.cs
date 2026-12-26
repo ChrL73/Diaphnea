@@ -220,11 +220,9 @@ namespace MapDataProcessing
 
         internal override int GenerateCode(CodeGenerator codeGenerator)
         {
-            throw new NotImplementedException();
+            codeGenerator.AddLineElement(this);
 
-            /*codeGenerator.addLineElement(this);
-
-            return 0;*/
+            return 0;
         }
     }
 }

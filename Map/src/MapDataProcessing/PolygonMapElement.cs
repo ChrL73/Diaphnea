@@ -32,9 +32,9 @@ namespace MapDataProcessing
         }
 
         internal List<string> CoveredElementList { get { return _coveredElementList; } }
-        /*internal List<OrientedLineList> CompoundPolygonList { get { return _compoundPolygonList; } }
+        internal List<OrientedLineList> CompoundPolygonList { get { return _compoundPolygonList; } }
         internal List<PolygonPolygonPart> PolygonPartList { get { return _polygonPartList; } }
-        internal DatabaseMapItem ContourMapItem { get { return _contourMapItem; } }*/
+        internal MultipointItem ContourMapItem { get { return _contourMapItem; } }
 
         internal override int AddKmlFile(String path)
         {
@@ -363,12 +363,10 @@ namespace MapDataProcessing
 
         internal override int GenerateCode(CodeGenerator codeGenerator)
         {
-            throw new NotImplementedException();
+            _contourMapItem.GenerateCode(codeGenerator, MapData, Id);
+            codeGenerator.AddPolygonElement(this);
 
-            /*_contourMapItem.generateCode(codeGenerator, MapData, Id);
-            codeGenerator.addPolygonElement(this);
-
-            return 0;*/
+            return 0;
         }
     }
 }

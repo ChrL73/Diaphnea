@@ -69,15 +69,11 @@ namespace MapDataProcessing
             get { return _dataFileName; }
         }*/
 
-        internal Look? GetLook(string id)
+        internal Look GetLook(string id)
         {
-            Look? look;
-            if (_lookDictionary.TryGetValue(id, out look))
-            {
-                return look;
-            }
-
-            return null;
+            // The caller must provide an existing look ID.
+            // XML schema validation ensures this for look references.
+            return _lookDictionary[id];
         }
 
         internal List<Look> LookList { get { return _lookList; } }

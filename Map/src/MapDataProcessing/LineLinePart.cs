@@ -42,7 +42,7 @@ namespace MapDataProcessing
         private readonly bool _superposable;
         private readonly MultipointItem _smoothedLineMapItem;
         private bool _smoothed = false;
-        /*internal int MapItemCppOffset { get { return _smoothedLineMapItem.CppOffset; } }*/
+        internal int MapItemCppOffset { get { return _smoothedLineMapItem.CppOffset; } }
 
         //private LineLinePart(KmlFileData lineData, string element0Id)
         private LineLinePart(KmlFileData lineData)
@@ -167,14 +167,17 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
+        internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
         {
             foreach (LineLinePart part in _partDictionary.Values)
             {
-                if (part._smoothedLineMapItem.generateCode(codeGenerator, mapData, Path.GetFileNameWithoutExtension(part._lineData.Path)) != 0) return -1;
+                if (part._smoothedLineMapItem.GenerateCode(codeGenerator, mapData, Path.GetFileNameWithoutExtension(part._lineData.Path)) != 0)
+                {
+                    return -1;
+                }
             }
 
             return 0;
-        }*/
+        }
     }
 }

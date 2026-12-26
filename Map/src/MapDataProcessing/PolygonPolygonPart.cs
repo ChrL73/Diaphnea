@@ -27,7 +27,7 @@ namespace MapDataProcessing
 
         private readonly KmlFileData _polygonData;
         private readonly MultipointItem _smoothedPolygonMapItem;
-        //internal int MapItemCppOffset { get { return _smoothedPolygonMapItem.CppOffset; } }*/
+        internal int MapItemCppOffset { get { return _smoothedPolygonMapItem.CppOffset; } }
 
         //private PolygonPolygonPart(KmlFileData polygonData, string element0Id)
         private PolygonPolygonPart(KmlFileData polygonData)
@@ -69,15 +69,18 @@ namespace MapDataProcessing
             return 0;
         }
 
-        /*internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
+        internal static int GenerateCode(CodeGenerator codeGenerator, MapData mapData)
         {
             foreach (PolygonPolygonPart part in _partDictionary.Values)
             {
-                if (part._smoothedPolygonMapItem.GenerateCode(codeGenerator, mapData, Path.GetFileNameWithoutExtension(part.Polygon.Path)) != 0) return -1;
+                if (part._smoothedPolygonMapItem.GenerateCode(codeGenerator, mapData, Path.GetFileNameWithoutExtension(part.Polygon.Path)) != 0)
+                {
+                    return -1;
+                }
             }
 
             return 0;
-        }*/
+        }
 
         public List<GeoPoint> AttachmentLine { get { return _polygonData.PointList; } }
         public MultipointItem SmoothedAttachmentLine { get { throw new NotImplementedException() /* return _smoothedPolygonMapItem*/; } }

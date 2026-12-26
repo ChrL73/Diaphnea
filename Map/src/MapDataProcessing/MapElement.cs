@@ -31,10 +31,13 @@ namespace MapDataProcessing
             _importance = importance;
             _category = mapData.GetCategory(categoryId);
 
-            /*foreach (string lookId in lookIds) _looks.Add(mapData.GetLook(lookId));
+            foreach (string lookId in lookIds)
+            {
+                _looks.Add(mapData.GetLook(lookId));
+            }
 
-            if (_name != null) addName(_name);
-            if (_shortName != null) addName(_shortName);*/
+            AddName(_name);
+            AddName(_shortName);
         }
 
         abstract protected bool AllowMultiline();
@@ -48,19 +51,18 @@ namespace MapDataProcessing
 
         private void AddName(ElementName name)
         {
-            throw new NotImplementedException();
-
-            /*foreach (KeyValuePair<string, string> pair in name.Dictionary)
+            foreach (KeyValuePair<string, string> pair in name.Dictionary)
             {
-                if (pair.Value.Length > 0) addName(pair.Key, pair.Value);
-            }*/
+                if (pair.Value.Length > 0)
+                {
+                    AddName(pair.Key, pair.Value);
+                }
+            }
         }
 
         private void AddName(string languageId, string name)
         {
-            throw new NotImplementedException();
-
-            /*if (!AllowMultiline())
+            if (!AllowMultiline())
             {
                 List<string> lineList = new List<string>();
                 lineList.Add(name);
@@ -101,9 +103,9 @@ namespace MapDataProcessing
                     // The text width is the width of the longest line)
                     // There are C(n, k) ways to split a (n+1)-word string into k+1 lines
                     // (where C(n, k) is the number of k-combinations from a set of n elements)
-                    List<string> bestLineList = null;
+                    List<string>? bestLineList = null;
                     int bestWidth = Int32.MaxValue;
-                    int combinationCount = Combinations.getCount(n, k);
+                    int combinationCount = Combinations.GetCount(n, k);
                     for (i = 0; i < combinationCount; ++i)
                     {
                         List<string> lineList = new List<string>();
@@ -113,8 +115,14 @@ namespace MapDataProcessing
                         for (j = 0; j <= k; ++j)
                         {
                             int index;
-                            if (j < k) index = Combinations.get(n, k, i, j);
-                            else index = n;
+                            if (j < k)
+                            {
+                                index = Combinations.Get(n, k, i, j);
+                            }
+                            else
+                            {
+                                index = n;
+                            }
 
                             int w = 0;
                             string line = "";
@@ -133,7 +141,10 @@ namespace MapDataProcessing
 
                             lineList.Add(line);
                             index0 = index + 1;
-                            if (w > width) width = w;
+                            if (w > width)
+                            {
+                                width = w;
+                            }
                         }
 
                         if (width < bestWidth)
@@ -143,28 +154,35 @@ namespace MapDataProcessing
                         }
                     }
 
-                    if (!_nameDictionary.ContainsKey(languageId)) _nameDictionary.Add(languageId, new List<List<string>>());
+                    if (!_nameDictionary.ContainsKey(languageId))
+                    {
+                        _nameDictionary.Add(languageId, new List<List<string>>());
+                    }
+
+                    if (bestLineList == null)
+                    {
+                        throw new InvalidOperationException($"Cannot find a line combination for name '{name}'");
+                    }
+
                     _nameDictionary[languageId].Add(bestLineList);
                 }
-            }*/
+            }
         }
 
         internal string GetInfoJson()
         {
-            throw new NotImplementedException();
-
-            /*List<string> linkedElements1Array = new List<string>();
-            foreach (MapElement linkedElement in _linkedElements1.Keys) linkedElements1Array.Add(String.Format("\"{0}\"", linkedElement.Id));
+            List<string> linkedElements1Array = new List<string>();
+            foreach (MapElement linkedElement in LinkedElements1) linkedElements1Array.Add(String.Format("\"{0}\"", linkedElement.Id));
             string linkedElements1 = String.Join(",", linkedElements1Array);
 
             List<string> linkedElements2Array = new List<string>();
-            foreach (MapElement linkedElement in _linkedElements2.Keys) linkedElements2Array.Add(String.Format("\"{0}\"", linkedElement.Id));
+            foreach (MapElement linkedElement in LinkedElements2) linkedElements2Array.Add(String.Format("\"{0}\"", linkedElement.Id));
             string linkedElements2 = String.Join(",", linkedElements2Array);
 
             string tmp = String.Format("{{\"names\":{0},\"linkedElements1\":[{1}],\"linkedElements2\":[{2}],\"category\":{3}}}",
                 _name.GetJson(), linkedElements1, linkedElements2, _category.Id);
 
-            return tmp;*/
+            return tmp;
         }
 
         abstract internal int GenerateCode(CodeGenerator codeGenerator);

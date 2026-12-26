@@ -6,7 +6,7 @@ namespace MapDataProcessing
     internal class PointMapElement : MapElement
     {
         private KmlFileData? _kmlFile = null;
-        //private readonly ItemId _itemId = new ItemId();
+        private readonly ItemId _itemId = new ItemId();
 
         internal PointMapElement(String id, MapData mapData, XmlName[] name, XmlName[]? shortName, double importance, List<string> lookIds, string categoryId) :
             base(id, mapData, name, shortName, importance, lookIds, categoryId)
@@ -14,7 +14,7 @@ namespace MapDataProcessing
         }
 
         protected override bool AllowMultiline() { return false; }
-        //internal ItemId ItemId { get { return _itemId; } }
+        internal ItemId ItemId { get { return _itemId; } }
 
         internal override int AddKmlFile(String path)
         {
@@ -72,11 +72,12 @@ namespace MapDataProcessing
 
         internal override int GenerateCode(CodeGenerator codeGenerator)
         {
-            throw new NotImplementedException();
+            if (codeGenerator.AddPointElement(this, _mapData.XmlMapData.parameters.projection) != 0)
+            {
+                return -1;
+            }
 
-            /*codeGenerator.addPointElement(this, _mapData.XmlMapData.parameters.projection);
-
-            return 0;*/
+            return 0;
         }
     }
 }

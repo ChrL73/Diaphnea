@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
+using System.Drawing;
 using System.Globalization;
 using System.Text;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace MapDataProcessing
 {
@@ -17,15 +17,15 @@ namespace MapDataProcessing
         private int _currentStringOffset;
         private int _currentIntArrayOffset;
         //private int _currentDoubleArrayOffset;
-        /*private int _currentPointElementOffset;
+        private int _currentPointElementOffset;
         private int _currentLineElementOffset;
-        private int _currentPolygonElementOffset;*/
+        private int _currentPolygonElementOffset;
         private int _currentMultipointItemOffset;
         private int _currentPointLookOffset;
         private int _currentLineLookOffset;
         private int _currentPolygonLookOffset;
-        /*private int _currentNameTranslationOffset;
-        private int _currentElementNameOffset;*/
+        private int _currentNameTranslationOffset;
+        private int _currentElementNameOffset;
         private int _currentPointListOffset;
 
         private int _pointElementCount;
@@ -49,15 +49,15 @@ namespace MapDataProcessing
             _currentStringOffset = 1;
             _currentIntArrayOffset = 1;
             //_currentDoubleArrayOffset = 0;
-            /*_currentPointElementOffset = 0;
+            _currentPointElementOffset = 0;
             _currentLineElementOffset = 0;
-            _currentPolygonElementOffset = 0;*/
+            _currentPolygonElementOffset = 0;
             _currentMultipointItemOffset = 0;
             _currentPointLookOffset = 0;
             _currentLineLookOffset = 0;
             _currentPolygonLookOffset = 0;
-            /*_currentNameTranslationOffset = 0;
-            _currentElementNameOffset = 0;*/
+            _currentNameTranslationOffset = 0;
+            _currentElementNameOffset = 0;
             _currentPointListOffset = 0;
 
             _pointElementCount = 0;
@@ -185,78 +185,111 @@ namespace MapDataProcessing
             return offset;
         }
 
-        /*internal void addPointElement(PointMapElement element, XmlProjectionEnum projection)
+        internal int AddPointElement(PointMapElement element, XmlProjectionEnum projection)
         {
-            int idOffset = getStringOffset(element.Id);
+            int idOffset = GetStringOffset(element.Id);
             int itemId = element.ItemId.Value;
 
             double x = 0.0, y = 0.0;
-            element.Point.getProjection(projection, out x, out y);
-            y = -y;
-            int[] xInt = doubleToIntArray(x);
-            int[] yInt = doubleToIntArray(y);
+            GeoPoint? point = element.Point;
+            if (point == null)
+            {
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"No GeoPoint for element {element.Id}");
+                return -1;
+            }
 
-            int[] importance = doubleToIntArray(element.Importance);
+            point.GetProjection(projection, out x, out y);
+            y = -y;
+            int[] xInt = DoubleToIntArray(x);
+            int[] yInt = DoubleToIntArray(y);
+
+            int[] importance = DoubleToIntArray(element.Importance);
 
             List<int> lookOffsetList = new List<int>();
-            foreach (Look look in element.Looks) lookOffsetList.Add(look.CppOffset);
+            foreach (Look look in element.Looks)
+            {
+                lookOffsetList.Add(look.CppOffset);
+            }
+
             int looksOffset = 0;
-            if (lookOffsetList.Count() != 0) looksOffset = getIntArrayOffset(lookOffsetList);
+            if (lookOffsetList.Count() != 0)
+            {
+                looksOffset = GetIntArrayOffset(lookOffsetList);
+            }
 
             int framingLevel = element.Category.XmlCategory.framingLevel;
-                
-            int translationsOffset = addElementName(element.NameDictionary);
-            int infoJsonOffset = getStringOffset(element.getInfoJson());
+
+            int translationsOffset = AddElementName(element.NameDictionary);
+            int infoJsonOffset = GetStringOffset(element.GetInfoJson());
 
             string code = String.Format("{0}\n// {1} \"{2}\", ...\n{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15}",
                 _currentPointElementOffset == 0 ? "" : ",", _currentPointElementOffset, element.Id,
                 idOffset, itemId, xInt[0], xInt[1], yInt[0], yInt[1], importance[0], importance[1], lookOffsetList.Count(), looksOffset,
                 framingLevel, translationsOffset, infoJsonOffset);
 
-            append("PointElements.cpp", code);
+            Append("PointElements.cpp", code);
             _currentPointElementOffset += 13;
             ++_pointElementCount;
 
-            string infoJson = String.Format("{{\"type\":\"point\",\"x\":{0},\"y\":{1}}}", x.ToString("G6", _cultureInfo), y.ToString("G6", _cultureInfo));
+            string infoJson = String.Format("{{\"type\":\"point\",\"x\":{0},\"y\":{1}}}", x.ToString("G6", CultureInfo.InvariantCulture), y.ToString("G6", CultureInfo.InvariantCulture));
             byte[] bytes = Encoding.UTF8.GetBytes(infoJson);
-            append("ItemData.cpp", String.Format("unsigned char _{0}__j[] = {{{1},0}};\n", element.Id, String.Join(",", bytes)));
+            Append("ItemData.cpp", String.Format("unsigned char _{0}__j[] = {{{1},0}};\n", element.Id, String.Join(",", bytes)));
 
             int i, n = _mapData.XmlMapData.resolutionList.Length;
-            for (i = 0; i < n; ++i) _itemDataArray[itemId * n + i] = String.Format("_{0}__j", element.Id);
-        }*/
+            for (i = 0; i < n; ++i)
+            {
+                _itemDataArray[itemId * n + i] = String.Format("_{0}__j", element.Id);
+            }
 
-        /*internal void addLineElement(LineMapElement element)
+            return 0;
+        }
+
+        internal void AddLineElement(LineMapElement element)
         {
-            int idOffset = getStringOffset(element.Id);
+            int idOffset = GetStringOffset(element.Id);
 
             List<int> itemOffsetList = new List<int>();
-            foreach (LineLinePart part in element.PartList) itemOffsetList.Add(part.MapItemCppOffset);
+            foreach (LineLinePart part in element.PartList)
+            {
+                itemOffsetList.Add(part.MapItemCppOffset);
+            }
+
             int itemsOffset = 0;
-            if (itemOffsetList.Count() != 0) itemsOffset = getIntArrayOffset(itemOffsetList);
+            if (itemOffsetList.Count() != 0)
+            {
+                itemsOffset = GetIntArrayOffset(itemOffsetList);
+            }
 
             List<int> lookOffsetList = new List<int>();
-            foreach (Look look in element.Looks) lookOffsetList.Add(look.CppOffset);
+            foreach (Look look in element.Looks)
+            {
+                lookOffsetList.Add(look.CppOffset);
+            }
+
             int looksOffset = 0;
-            if (lookOffsetList.Count() != 0) looksOffset = getIntArrayOffset(lookOffsetList);
+            if (lookOffsetList.Count() != 0)
+            {
+                looksOffset = GetIntArrayOffset(lookOffsetList);
+            }
 
             int framingLevel = element.Category.XmlCategory.framingLevel;
 
-            int[] importance = doubleToIntArray(element.Importance);
+            int[] importance = DoubleToIntArray(element.Importance);
 
-            int translationsOffset = addElementName(element.NameDictionary);
-            int infoJsonOffset = getStringOffset(element.getInfoJson());
+            int translationsOffset = AddElementName(element.NameDictionary);
+            int infoJsonOffset = GetStringOffset(element.GetInfoJson());
 
             string code = String.Format("{0}\n// {1} \"{2}\", ...\n{3},{4},{5},{6},{7},{8},{9},{10},{11},{12}",
                 _currentLineElementOffset == 0 ? "" : ",", _currentLineElementOffset, element.Id,
                 idOffset, itemOffsetList.Count(), itemsOffset, lookOffsetList.Count(), looksOffset,
                 framingLevel, importance[0], importance[1], translationsOffset, infoJsonOffset);
 
-            append("LineElements.cpp", code);
+            Append("LineElements.cpp", code);
             _currentLineElementOffset += 10;
             ++_lineElementCount;
-        }*/
+        }
 
-        /*internal void addPolygonElement(PolygonMapElement element)
+        internal void AddPolygonElement(PolygonMapElement element)
         {
             List<int> itemOffsetList = new List<int>();
             foreach (OrientedLineList list in element.CompoundPolygonList)
@@ -266,38 +299,50 @@ namespace MapDataProcessing
                     itemOffsetList.Add(linePart.MapItemCppOffset);
                 }
             }
+
             foreach (PolygonPolygonPart part in element.PolygonPartList)
             {
                 itemOffsetList.Add(part.MapItemCppOffset);
             }
 
-            int idOffset = getStringOffset(element.Id);
+            int idOffset = GetStringOffset(element.Id);
 
             int itemsOffset = 0;
             if (itemOffsetList.Count() != 0)
             {
-                itemsOffset = getIntArrayOffset(itemOffsetList);
+                itemsOffset = GetIntArrayOffset(itemOffsetList);
             }
 
             int coveredElementsOffset = 0;
             if (element.CoveredElementList.Count() != 0)
             {
                 List<int> stringOffsets = new List<int>();
-                foreach (string str in element.CoveredElementList) stringOffsets.Add(getStringOffset(str));
-                coveredElementsOffset = getIntArrayOffset(stringOffsets);
+                foreach (string str in element.CoveredElementList)
+                {
+                    stringOffsets.Add(GetStringOffset(str));
+                }
+
+                coveredElementsOffset = GetIntArrayOffset(stringOffsets);
             }
 
-            int[] importance = doubleToIntArray(element.Importance);
+            int[] importance = DoubleToIntArray(element.Importance);
 
             List<int> lookOffsetList = new List<int>();
-            foreach (Look look in element.Looks) lookOffsetList.Add(look.CppOffset);
+            foreach (Look look in element.Looks)
+            {
+                lookOffsetList.Add(look.CppOffset);
+            }
+
             int looksOffset = 0;
-            if (lookOffsetList.Count() != 0) looksOffset = getIntArrayOffset(lookOffsetList);
+            if (lookOffsetList.Count() != 0)
+            {
+                looksOffset = GetIntArrayOffset(lookOffsetList);
+            }
 
             int framingLevel = element.Category.XmlCategory.framingLevel;
 
-            int translationsOffset = addElementName(element.NameDictionary);
-            int infoJsonOffset = getStringOffset(element.getInfoJson());
+            int translationsOffset = AddElementName(element.NameDictionary);
+            int infoJsonOffset = GetStringOffset(element.GetInfoJson());
 
             string code = String.Format("{0}\n// {1} \"{2}\", ...\n{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15}",
                 _currentPolygonElementOffset == 0 ? "" : ",", _currentPolygonElementOffset, element.Id,
@@ -305,12 +350,12 @@ namespace MapDataProcessing
                 element.CoveredElementList.Count(), coveredElementsOffset, importance[0], importance[1],
                 lookOffsetList.Count(), looksOffset, framingLevel, translationsOffset, infoJsonOffset);
 
-            append("PolygonElements.cpp", code);
+            Append("PolygonElements.cpp", code);
             _currentPolygonElementOffset += 13;
             ++_polygonElementCount;
-        }*/
+        }
 
-        /*private int addElementName(Dictionary<string, List<List<string>>> nameDictionary)
+        private int AddElementName(Dictionary<string, List<List<string>>> nameDictionary)
         {
             List<int> translationOffset = new List<int>();
 
@@ -329,23 +374,23 @@ namespace MapDataProcessing
                         List<int> lineOffset = new List<int>();
                         foreach (string line in name)
                         {
-                            lineOffset.Add(getStringOffset(line));
+                            lineOffset.Add(GetStringOffset(line));
                         }
 
                         int linesOffset = 0;
-                        if (lineOffset.Count() != 0) linesOffset = getIntArrayOffset(lineOffset);
+                        if (lineOffset.Count() != 0) linesOffset = GetIntArrayOffset(lineOffset);
 
                         string code1 = String.Format("{0}\n// {1}\n{2},{3}", _currentElementNameOffset == 0 ? "" : ",", _currentElementNameOffset, lineOffset.Count(), linesOffset);
-                        append("ElementNames.cpp", code1);
+                        Append("ElementNames.cpp", code1);
                         nameOffset.Add(_currentElementNameOffset);
                         _currentElementNameOffset += 2;
                     }
 
                     int namesOffset = 0;
-                    if (nameOffset.Count() != 0) namesOffset = getIntArrayOffset(nameOffset);
+                    if (nameOffset.Count() != 0) namesOffset = GetIntArrayOffset(nameOffset);
 
                     string code2 = String.Format("{0}\n// {1}\n{2},{3}", _currentNameTranslationOffset == 0 ? "" : ",", _currentNameTranslationOffset, nameOffset.Count(), namesOffset);
-                    append("NameTranslations.cpp", code2);
+                    Append("NameTranslations.cpp", code2);
                     translationOffset.Add(_currentNameTranslationOffset);
                     _currentNameTranslationOffset += 2;
                 }
@@ -355,9 +400,13 @@ namespace MapDataProcessing
                 }
             }
 
-            if (translationOffset.Count() != 0) return getIntArrayOffset(translationOffset);
+            if (translationOffset.Count() != 0)
+            {
+                return GetIntArrayOffset(translationOffset);
+            }
+
             return 0;
-        }*/
+        }
 
         internal int AddMultipointItem(double xMin, double xMax, double yMin, double yMax, int itemId, string itemName, List<List<double>> lineList, bool cap1Round, bool cap2Round, string type)
         {

@@ -105,9 +105,16 @@ namespace MapDataProcessing
                         }
                         else
                         {
-                            if (i != 1) previous2Point = list[i - 2];
+                            if (i != 1)
+                            {
+                                previous2Point = list[i - 2];
+                            }
+
                             previous1Point = list[i - 1];
-                            if (i != n - 1) nextPoint = list[i + 1];
+                            if (i != n - 1)
+                            {
+                                nextPoint = list[i + 1];
+                            }
                         }
                     }
 

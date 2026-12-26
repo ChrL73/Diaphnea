@@ -363,8 +363,15 @@ namespace MapDataProcessing
 
         internal override int GenerateCode(CodeGenerator codeGenerator)
         {
-            _contourMapItem.GenerateCode(codeGenerator, MapData, Id);
-            codeGenerator.AddPolygonElement(this);
+            if (_contourMapItem.GenerateCode(codeGenerator, MapData, Id) != 0)
+            {
+                return -1;
+            }
+
+            if (codeGenerator.AddPolygonElement(this) != 0)
+            {
+                return -1;
+            }
 
             return 0;
         }

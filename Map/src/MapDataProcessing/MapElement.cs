@@ -53,7 +53,7 @@ namespace MapDataProcessing
         {
             foreach (KeyValuePair<string, string> pair in name.Dictionary)
             {
-                if (pair.Value.Length > 0)
+                if (!string.IsNullOrWhiteSpace(pair.Value))
                 {
                     AddName(pair.Key, pair.Value);
                 }
@@ -133,7 +133,7 @@ namespace MapDataProcessing
                                 w += wordSizeList[p];
                             }
 
-                            while (line[line.Length - 1] == ' ')
+                            while (line.Length > 0 && line[line.Length - 1] == ' ')
                             {
                                 line = line.Remove(line.Length - 1);
                                 --w;

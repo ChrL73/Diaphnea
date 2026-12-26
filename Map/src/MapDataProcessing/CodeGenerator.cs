@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-using System.Drawing;
 using System.Globalization;
 using System.Text;
 
@@ -198,7 +197,11 @@ namespace MapDataProcessing
                 return -1;
             }
 
-            point.GetProjection(projection, out x, out y);
+            if (point.GetProjection(projection, out x, out y) != 0)
+            {
+                return -1;
+            }
+
             y = -y;
             int[] xInt = DoubleToIntArray(x);
             int[] yInt = DoubleToIntArray(y);
@@ -219,7 +222,12 @@ namespace MapDataProcessing
 
             int framingLevel = element.Category.XmlCategory.framingLevel;
 
-            int translationsOffset = AddElementName(element.NameDictionary);
+            int? translationsOffset = AddElementName(element);
+            if (translationsOffset == null)
+            {
+                return -1;
+            }
+
             int infoJsonOffset = GetStringOffset(element.GetInfoJson());
 
             string code = String.Format("{0}\n// {1} \"{2}\", ...\n{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15}",
@@ -244,7 +252,7 @@ namespace MapDataProcessing
             return 0;
         }
 
-        internal void AddLineElement(LineMapElement element)
+        internal int AddLineElement(LineMapElement element)
         {
             int idOffset = GetStringOffset(element.Id);
 
@@ -276,7 +284,12 @@ namespace MapDataProcessing
 
             int[] importance = DoubleToIntArray(element.Importance);
 
-            int translationsOffset = AddElementName(element.NameDictionary);
+            int? translationsOffset = AddElementName(element);
+            if (translationsOffset == null)
+            {
+                return -1;
+            }
+
             int infoJsonOffset = GetStringOffset(element.GetInfoJson());
 
             string code = String.Format("{0}\n// {1} \"{2}\", ...\n{3},{4},{5},{6},{7},{8},{9},{10},{11},{12}",
@@ -287,9 +300,11 @@ namespace MapDataProcessing
             Append("LineElements.cpp", code);
             _currentLineElementOffset += 10;
             ++_lineElementCount;
+
+            return 0;
         }
 
-        internal void AddPolygonElement(PolygonMapElement element)
+        internal int AddPolygonElement(PolygonMapElement element)
         {
             List<int> itemOffsetList = new List<int>();
             foreach (OrientedLineList list in element.CompoundPolygonList)
@@ -341,7 +356,12 @@ namespace MapDataProcessing
 
             int framingLevel = element.Category.XmlCategory.framingLevel;
 
-            int translationsOffset = AddElementName(element.NameDictionary);
+            int? translationsOffset = AddElementName(element);
+            if (translationsOffset == null)
+            {
+                return -1;
+            }
+
             int infoJsonOffset = GetStringOffset(element.GetInfoJson());
 
             string code = String.Format("{0}\n// {1} \"{2}\", ...\n{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15}",
@@ -353,10 +373,14 @@ namespace MapDataProcessing
             Append("PolygonElements.cpp", code);
             _currentPolygonElementOffset += 13;
             ++_polygonElementCount;
+
+            return 0;
         }
 
-        private int AddElementName(Dictionary<string, List<List<string>>> nameDictionary)
+        private int? AddElementName(MapElement element)
         {
+            Dictionary<string, List<List<string>>> nameDictionary = element.NameDictionary;
+
             List<int> translationOffset = new List<int>();
 
             int i, n = _mapData.XmlMapData.parameters.languageList.Count();
@@ -378,7 +402,10 @@ namespace MapDataProcessing
                         }
 
                         int linesOffset = 0;
-                        if (lineOffset.Count() != 0) linesOffset = GetIntArrayOffset(lineOffset);
+                        if (lineOffset.Count() != 0)
+                        {
+                            linesOffset = GetIntArrayOffset(lineOffset);
+                        }
 
                         string code1 = String.Format("{0}\n// {1}\n{2},{3}", _currentElementNameOffset == 0 ? "" : ",", _currentElementNameOffset, lineOffset.Count(), linesOffset);
                         Append("ElementNames.cpp", code1);
@@ -396,7 +423,8 @@ namespace MapDataProcessing
                 }
                 else
                 {
-                    throw new NotImplementedException();
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Missing name for element '{element.Id}' in language '{languageId}'");
+                    return null;
                 }
             }
 

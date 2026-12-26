@@ -220,7 +220,10 @@ namespace MapDataProcessing
 
         internal override int GenerateCode(CodeGenerator codeGenerator)
         {
-            codeGenerator.AddLineElement(this);
+            if (codeGenerator.AddLineElement(this) != 0)
+            {
+                return -1;
+            }
 
             return 0;
         }

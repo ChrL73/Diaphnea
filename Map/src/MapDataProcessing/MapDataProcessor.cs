@@ -41,7 +41,6 @@ namespace MapDataProcessing
 
             if (result == 0)
             {
-                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, String.Format("Loading configurationfile {0} ...", _configFile));
                 result = LoadData();
             }
 
@@ -53,6 +52,7 @@ namespace MapDataProcessing
 
             if (result == 0)
             {
+                MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, String.Format("Loading configurationfile {0} ...", _configFile));
                 MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, "Creating elements...");
                 result = CreateElements();
             }
@@ -212,9 +212,7 @@ namespace MapDataProcessing
 
             _mapData = new MapData(mapData);
 
-            MessageLogger.LogFileName = mapData.parameters.logFileName;
-            MessageLogger.FileLogLevel = mapData.parameters.fileLogLevel;
-            MessageLogger.ConsoleLogLevel = mapData.parameters.consoleLogLevel;
+            MessageLogger.Initialize(mapData.parameters.logFileName, mapData.parameters.fileLogLevel, mapData.parameters.consoleLogLevel);
 
             return 0;
         }

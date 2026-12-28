@@ -5,19 +5,44 @@ namespace MapDataProcessing
 {
     internal static class MessageLogger
     {
+        private static readonly List<(XmlLogLevelEnum LogLevel, string Message)> _pendingMessages = new List<(XmlLogLevelEnum LogLevel, string Message)>();
+        private static bool _initialized;
+
         static MessageLogger()
         {
             LogFileName = "log.txt";
             ConsoleLogLevel = XmlLogLevelEnum.MESSAGE;
             FileLogLevel = XmlLogLevelEnum.MESSAGE;
-
-            // TODO (#1): Initialize the log file after loading the XML configuration.
-            File.Delete(LogFileName);
         }
 
-        internal static string LogFileName { get; set; }
-        internal static XmlLogLevelEnum ConsoleLogLevel { get; set; }
-        internal static XmlLogLevelEnum FileLogLevel { get; set; }
+        internal static string LogFileName { get; private set; }
+        internal static XmlLogLevelEnum ConsoleLogLevel { get; private set; }
+        internal static XmlLogLevelEnum FileLogLevel { get; private set; }
+        internal static bool IsInitialized => _initialized;
+
+        // Called once the XML configuration has been loaded, so that the log file
+        // named by the configuration is the one that gets cleared and written to.
+        internal static void Initialize(string logFileName, XmlLogLevelEnum fileLogLevel, XmlLogLevelEnum consoleLogLevel)
+        {
+            bool firstInitialization = !_initialized;
+
+            LogFileName = logFileName;
+            FileLogLevel = fileLogLevel;
+            ConsoleLogLevel = consoleLogLevel;
+            _initialized = true;
+
+            if (firstInitialization && File.Exists(LogFileName))
+            {
+                File.Delete(LogFileName);
+            }
+
+            foreach ((XmlLogLevelEnum logLevel, string message) in _pendingMessages)
+            {
+                AddFileMessage(logLevel, message);
+            }
+
+            _pendingMessages.Clear();
+        }
 
         internal static void AddMessage(XmlLogLevelEnum logLevel, string message)
         {
@@ -27,6 +52,12 @@ namespace MapDataProcessing
 
         private static void AddFileMessage(XmlLogLevelEnum logLevel, string message)
         {
+            if (!_initialized)
+            {
+                _pendingMessages.Add((logLevel, message));
+                return;
+            }
+
             if (logLevel == XmlLogLevelEnum.NO_LOG || logLevel > FileLogLevel)
             {
                 return;

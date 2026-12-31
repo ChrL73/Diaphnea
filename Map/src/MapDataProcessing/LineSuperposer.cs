@@ -195,11 +195,11 @@ namespace MapDataProcessing
         private void IndexSegment(SuperposerSegment segment)
         {
             // Include cells near the interior of the segment as well as its endpoints.
-            var min = GetCell(
+            (int X, int Y, int Z) min = GetCell(
                 Math.Min(segment.A1.X, segment.A2.X) - _threshold,
                 Math.Min(segment.A1.Y, segment.A2.Y) - _threshold,
                 Math.Min(segment.A1.Z, segment.A2.Z) - _threshold);
-            var max = GetCell(
+            (int X, int Y, int Z) max = GetCell(
                 Math.Max(segment.A1.X, segment.A2.X) + _threshold,
                 Math.Max(segment.A1.Y, segment.A2.Y) + _threshold,
                 Math.Max(segment.A1.Z, segment.A2.Z) + _threshold);
@@ -239,7 +239,7 @@ namespace MapDataProcessing
 
         private SuperposerPoint? GetNearestPoint(GeoPoint point)
         {
-            var cell = GetCell(point.X, point.Y, point.Z);
+            (int X, int Y, int Z) cell = GetCell(point.X, point.Y, point.Z);
             int index = GetIndex(cell.X, cell.Y, cell.Z);
 
             SuperposerArea? area = null;

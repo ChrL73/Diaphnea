@@ -23,7 +23,22 @@ namespace MapDataProcessing.Tests
                 string[] actualHashes = GetFileHashes(generatedDir);
 
                 string mapDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../.."));
-                string referencePath = Path.Combine(mapDir, "tests", "MapDataProcessing.Tests", "ReferenceHashes", $"{mapName}.Windows.txt");
+
+                string platform;
+                if (OperatingSystem.IsWindows())
+                {
+                    platform = "Windows";
+                }
+                else if (OperatingSystem.IsLinux())
+                {
+                    platform = "Linux";
+                }
+                else
+                {
+                    throw new PlatformNotSupportedException();
+                }
+
+                string referencePath = Path.Combine(mapDir, "tests", "MapDataProcessing.Tests", "ReferenceHashes", $"{mapName}.{platform}.txt");
 
                 string[] expectedHashes = File.ReadAllLines(referencePath);
                 string[] missingHashes = expectedHashes.Except(actualHashes, StringComparer.Ordinal).ToArray();

@@ -10,6 +10,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="MapDataProcessing.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Remove="LineTemplate.kml" />
     <None Remove="PointTemplate.kml" />
     <None Remove="PolygonTemplate.kml" />

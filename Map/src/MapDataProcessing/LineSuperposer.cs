@@ -80,14 +80,7 @@ namespace MapDataProcessing
 
             foreach (SuperposerSegment segment in _segmentList)
             {
-                HashSet<SuperposerArea> areas = new HashSet<SuperposerArea>();
-                GetArea(segment.A1, areas);
-                GetArea(segment.A2, areas);
-
-                foreach (SuperposerArea area in areas)
-                {
-                    area.AddSegment(segment);
-                }
+                IndexSegment(segment);
             }
 
             return 0;
@@ -199,76 +192,55 @@ namespace MapDataProcessing
             lineJ.InsertRange(j1, line);
         }
 
-        private void GetArea(GeoPoint point, HashSet<SuperposerArea> areas)
+        private void IndexSegment(SuperposerSegment segment)
         {
-            int i, j, k;
-            double x, y, z;
-            for (i = -1; i <= 1; ++i)
-            {
-                x = point.X + (double)i * _threshold;
-                for (j = -1; j <= 1; ++j)
-                {
-                    y = point.Y + (double)j * _threshold;
-                    for (k = -1; k <= 1; ++k)
-                    {
-                        z = point.Z + (double)k * _threshold;
-                        int index = GetIndex(x, y, z);
+            // Include cells near the interior of the segment as well as its endpoints.
+            var min = GetCell(
+                Math.Min(segment.A1.X, segment.A2.X) - _threshold,
+                Math.Min(segment.A1.Y, segment.A2.Y) - _threshold,
+                Math.Min(segment.A1.Z, segment.A2.Z) - _threshold);
+            var max = GetCell(
+                Math.Max(segment.A1.X, segment.A2.X) + _threshold,
+                Math.Max(segment.A1.Y, segment.A2.Y) + _threshold,
+                Math.Max(segment.A1.Z, segment.A2.Z) + _threshold);
 
-                        SuperposerArea? area = null;
-                        if (!_areaDictionary.TryGetValue(index, out area))
+            for (int i = min.X; i <= max.X; ++i)
+            {
+                for (int j = min.Y; j <= max.Y; ++j)
+                {
+                    for (int k = min.Z; k <= max.Z; ++k)
+                    {
+                        int index = GetIndex(i, j, k);
+                        if (!_areaDictionary.TryGetValue(index, out SuperposerArea? area))
                         {
                             area = new SuperposerArea();
                             _areaDictionary.Add(index, area);
                         }
 
-                        areas.Add(area);
+                        area.AddSegment(segment);
                     }
                 }
             }
         }
 
-        private int GetIndex(double x, double y, double z)
+        private (int X, int Y, int Z) GetCell(double x, double y, double z)
         {
-            int iX = (int)Math.Floor((double)_nX * (x - _xMin) / (_xMax - _xMin));
-            int iY = (int)Math.Floor((double)_nY * (y - _yMin) / (_yMax - _yMin));
-            int iZ = (int)Math.Floor((double)_nZ * (z - _zMin) / (_zMax - _zMin));
+            int iX = (int)Math.Clamp(Math.Floor(_nX * (x - _xMin) / _dx), 0, _nX - 1);
+            int iY = (int)Math.Clamp(Math.Floor(_nY * (y - _yMin) / _dy), 0, _nY - 1);
+            int iZ = (int)Math.Clamp(Math.Floor(_nZ * (z - _zMin) / _dz), 0, _nZ - 1);
 
-            if (iX < 0)
-            {
-                iX = 0;
-            }
+            return (iX, iY, iZ);
+        }
 
-            if (iX >= _nX)
-            {
-                iX = _nX - 1;
-            }
-
-            if (iY < 0)
-            {
-                iY = 0;
-            }
-
-            if (iY >= _nY)
-            {
-                iY = _nY - 1;
-            }
-
-            if (iZ < 0)
-            {
-                iZ = 0;
-            }
-
-            if (iZ >= _nZ)
-            {
-                iZ = _nZ - 1;
-            }
-
+        private int GetIndex(int iX, int iY, int iZ)
+        {
             return _nZ * (iX * _nY + iY) + iZ;
         }
 
         private SuperposerPoint? GetNearestPoint(GeoPoint point)
         {
-            int index = GetIndex(point.X, point.Y, point.Z);
+            var cell = GetCell(point.X, point.Y, point.Z);
+            int index = GetIndex(cell.X, cell.Y, cell.Z);
 
             SuperposerArea? area = null;
             if (!_areaDictionary.TryGetValue(index, out area))

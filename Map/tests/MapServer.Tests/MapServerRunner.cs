@@ -13,7 +13,21 @@ namespace MapServer.Tests
         {
             string mapDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../.."));
             string configuration = new DirectoryInfo(AppContext.BaseDirectory).Parent!.Name;
-            string executablePath = Path.Combine(mapDir, "x64", configuration, "MapServer.exe");
+
+            string executablePath;
+
+            if (OperatingSystem.IsWindows())
+            {
+                executablePath = Path.Combine(mapDir, "x64", configuration, "MapServer.exe");
+            }
+            else if (OperatingSystem.IsLinux())
+            {
+                executablePath = Path.Combine(mapDir, "bin", "MapServer_France");
+            }
+            else
+            {
+                throw new PlatformNotSupportedException();
+            }
 
             ProcessStartInfo startInfo = new ProcessStartInfo(executablePath)
             {

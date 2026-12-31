@@ -32,3 +32,6 @@ ReflowComments: false
 BreakConstructorInitializers: AfterColon
 PackConstructorInitializers: Never
 ConstructorInitializerIndentWidth: 4
+
+# Microsoft SAL annotations
+AttributeMacros: [_Acquires_lock_, _Releases_lock_]

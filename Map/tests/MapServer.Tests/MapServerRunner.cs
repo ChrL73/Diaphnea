@@ -55,22 +55,41 @@ namespace MapServer.Tests
 
         internal static async Task<string> GetResponseJson(string requestBody, string expectedMessageType, int seed)
         {
+            List<(string MessageType, string Json)> responses = await GetResponses(requestBody, seed);
+
+            Assert.HasCount(1, responses);
+            Assert.AreEqual(expectedMessageType, responses[0].MessageType);
+
+            return responses[0].Json;
+        }
+
+        internal static async Task<List<(string MessageType, string Json)>> GetResponses(string requestBody, int seed)
+        {
             Random random = new Random(seed);
 
             string socketId = random.Next(1, int.MaxValue).ToString(CultureInfo.InvariantCulture);
             string requestId = random.Next(1, int.MaxValue).ToString(CultureInfo.InvariantCulture);
             string request = $"{socketId} {requestId} {requestBody}";
 
-            string response = await MapServerRunner.Run(request, TimeSpan.FromSeconds(10));
+            string output = await MapServerRunner.Run(request, TimeSpan.FromSeconds(10));
 
-            string[] parts = response.Split(' ', 4);
+            List<(string MessageType, string Json)> responses = [];
 
-            Assert.AreEqual(4, parts.Length);
-            Assert.AreEqual(socketId, parts[0]);
-            Assert.AreEqual(requestId, parts[1]);
-            Assert.AreEqual(expectedMessageType, parts[2]);
+            using StringReader reader = new StringReader(output);
 
-            return parts[3];
+            string? line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                string[] parts = line.Split(' ', 4);
+
+                Assert.AreEqual(4, parts.Length, $"Invalid response: {line}");
+                Assert.AreEqual(socketId, parts[0]);
+                Assert.AreEqual(requestId, parts[1]);
+
+                responses.Add((parts[2], parts[3]));
+            }
+
+            return responses;
         }
 
         internal static string ReadElementInfoReference(string elementId)

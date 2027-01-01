@@ -11,24 +11,24 @@ namespace map_server
     {
         if (_emptySet || i._emptySet)
         {
-            return std::move(Interval());
+            return Interval();
         }
 
         if (i._a < _a)
         {
             if (i._b < _b)
             {
-                return std::move(Interval(_a, i._b));
+                return Interval(_a, i._b);
             }
 
-            return std::move(Interval(_a, _b));
+            return Interval(_a, _b);
         }
 
         if (_b < i._b)
         {
-            return std::move(Interval(i._a, _b));
+            return Interval(i._a, _b);
         }
 
-        return std::move(Interval(i._a, i._b));
+        return Interval(i._a, i._b);
     }
 }

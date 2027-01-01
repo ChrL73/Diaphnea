@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+// SPDX-FileCopyrightText: 2016-2018, 2026-2027 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
 #pragma once
@@ -88,6 +88,6 @@ namespace map_server
 
         void addTextInfo(TextInfo* textInfo) { _textInfoVector.push_back(textInfo); }
         std::size_t getTextInfoCount(void) const { return _textInfoVector.size(); }
-        TextInfo* getTextInfo(int i) const { return _textInfoVector[i]; }
+        TextInfo* getTextInfo(std::size_t i) const { return _textInfoVector[i]; }
     };
 }

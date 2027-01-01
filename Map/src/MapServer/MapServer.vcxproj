@@ -115,6 +115,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <TreatWarningAsError>true</TreatWarningAsError>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -134,6 +135,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <TreatWarningAsError>true</TreatWarningAsError>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -147,6 +149,7 @@
     <ClInclude Include="..\..\generated\cpp\_France\PointLists.h" />
     <ClInclude Include="Data\CommonData.h" />
     <ClInclude Include="Data\ElementInfo.h" />
+    <ClInclude Include="Data\ElementName.h" />
     <ClInclude Include="Data\ElementTypeEnum.h" />
     <ClInclude Include="Data\FilledPolygonItem.h" />
     <ClInclude Include="Data\LineElement.h" />
@@ -155,9 +158,11 @@
     <ClInclude Include="Data\MapData.h" />
     <ClInclude Include="Data\MapItem.h" />
     <ClInclude Include="Data\MultipointItem.h" />
+    <ClInclude Include="Data\NameTranslation.h" />
     <ClInclude Include="Data\Point.h" />
     <ClInclude Include="Data\PointElement.h" />
     <ClInclude Include="Data\PointItem.h" />
+    <ClInclude Include="Data\PointList.h" />
     <ClInclude Include="Data\PointLook.h" />
     <ClInclude Include="Data\PolygonElement.h" />
     <ClInclude Include="Data\PolygonLook.h" />
@@ -171,10 +176,14 @@
     <ClInclude Include="Requests\RenderRequest.h" />
     <ClInclude Include="Requests\Request.h" />
     <ClInclude Include="Requests\SvgCustomColor.h" />
+    <ClInclude Include="TextDisplayer\Interval.h" />
+    <ClInclude Include="TextDisplayer\Potential.h" />
     <ClInclude Include="TextDisplayer\RepulsiveCenter.h" />
+    <ClInclude Include="TextDisplayer\TextDisplayer.h" />
     <ClInclude Include="TextDisplayer\TextDisplayerParameters.h" />
     <ClInclude Include="TextDisplayer\TextInfo.h" />
     <ClInclude Include="TextDisplayer\TextInfoLine.h" />
+    <ClInclude Include="TextDisplayer\TextPotential.h" />
     <ClInclude Include="ThreadInfo.h" />
   </ItemGroup>
   <ItemGroup>
@@ -709,15 +718,18 @@
     <ClCompile Include="..\..\generated\cpp\_France\_VireRiver.cpp" />
     <ClCompile Include="..\..\generated\cpp\_France\_Yonne.cpp" />
     <ClCompile Include="Data\CommonData.cpp" />
+    <ClCompile Include="Data\ElementName.cpp" />
     <ClCompile Include="Data\FilledPolygonItem.cpp" />
     <ClCompile Include="Data\LineElement.cpp" />
     <ClCompile Include="Data\LineItem.cpp" />
     <ClCompile Include="Data\LineLook.cpp" />
     <ClCompile Include="Data\MapItem.cpp" />
     <ClCompile Include="Data\MultipointItem.cpp" />
+    <ClCompile Include="Data\NameTranslation.cpp" />
     <ClCompile Include="Data\Point.cpp" />
     <ClCompile Include="Data\PointElement.cpp" />
     <ClCompile Include="Data\PointItem.cpp" />
+    <ClCompile Include="Data\PointList.cpp" />
     <ClCompile Include="Data\PointLook.cpp" />
     <ClCompile Include="Data\PolygonElement.cpp" />
     <ClCompile Include="Data\PolygonLook.cpp" />
@@ -730,10 +742,14 @@
     <ClCompile Include="Requests\RenderRequest.cpp" />
     <ClCompile Include="Requests\Request.cpp" />
     <ClCompile Include="Requests\SvgCustomColor.cpp" />
+    <ClCompile Include="TextDisplayer\Interval.cpp" />
+    <ClCompile Include="TextDisplayer\Potential.cpp" />
     <ClCompile Include="TextDisplayer\RepulsiveCenter.cpp" />
+    <ClCompile Include="TextDisplayer\TextDisplayer.cpp" />
     <ClCompile Include="TextDisplayer\TextDisplayerParameters.cpp" />
     <ClCompile Include="TextDisplayer\TextInfo.cpp" />
     <ClCompile Include="TextDisplayer\TextInfoLine.cpp" />
+    <ClCompile Include="TextDisplayer\TextPotential.cpp" />
     <ClCompile Include="ThreadInfo.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

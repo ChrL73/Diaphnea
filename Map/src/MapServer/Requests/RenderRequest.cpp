@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+// SPDX-FileCopyrightText: 2016-2018, 2026-2027 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
 #include "RenderRequest.h"
@@ -11,21 +11,21 @@
 #include "../Data/PointItem.h"
 #include "../Data/FilledPolygonItem.h"
 #include "../Data/LineItem.h"
-//#include "TextDisplayer.h"
+#include "../TextDisplayer/TextDisplayer.h"
 #include "../TextDisplayer/RepulsiveCenter.h"
-//#include "PointList.h"
-//#include "NameTranslation.h"
-//#include "TextInfo.h"
-//#include "TextInfoLine.h"
-//#include "TextDisplayerParameters.h"
-//#include "ElementName.h"
+#include "../Data/PointList.h"
+#include "../Data/NameTranslation.h"
+#include "../TextDisplayer/TextInfo.h"
+#include "../TextDisplayer/TextInfoLine.h"
+#include "../TextDisplayer/TextDisplayerParameters.h"
+#include "../Data/ElementName.h"
 //#include "SvgCreator.h"
 //#include "SvgItemInfo.h"
 #include "../ErrorEnum.h"
 #include "SvgCustomColor.h"
 
-//#include "ft2build.h"
-//#include FT_FREETYPE_H
+#include "ft2build.h"
+#include FT_FREETYPE_H
 
 #include <cstring>
 #include <sstream>
@@ -464,7 +464,7 @@ namespace map_server
 
     void RenderRequest::displayText(int resolutionIndex)
     {
-        /*const std::string fontFile = "arial.ttf";
+        const std::string fontFile = "arial.ttf";
 
         FT_Library library;
         int error = FT_Init_FreeType(&library);
@@ -494,7 +494,7 @@ namespace map_server
 
         double sizeFactor = sizeParameter1 / (sizeParameter2 + _scale);
 
-        int i, n = _itemVector3.size();
+        std::size_t i, n = _itemVector3.size();
         for (i = 0; i < n; ++i)
         {
             MapItem* item = _itemVector3[i];
@@ -548,7 +548,7 @@ namespace map_server
                         }
                     }
 
-                    int associatedLineCount = lineItem->getAssociatedLineCount();
+                    std::size_t associatedLineCount = lineItem->getAssociatedLineCount();
                     if (associatedLineCount != 0)
                     {
                         lineItem->setFontSize(floor(lineItem->getTextSize() * sizeFactor * _scale));
@@ -601,37 +601,49 @@ namespace map_server
         textDisplayer.start();
         if (_svgCreator != 0)
         {
-            _svgCreator->execute();
-        }*/
+            //_svgCreator->execute();
+        }
     }
 
     void RenderRequest::setTextInfo(MapItem* item, FT_Face face)
     {
-        /*const NameTranslation *name = item->getName();
-        if (name == 0) return;
+        const NameTranslation* name = item->getName();
+        if (name == 0)
+        {
+            return;
+        }
 
         int i, n = name->getNameCount();
         for (i = 0; i < n; ++i)
         {
-            const ElementName *text = name->getElementName(i);
+            const ElementName* text = name->getElementName(i);
 
             if (text != 0)
             {
-                std::vector<TextInfoLine *> lineVector;
+                std::vector<TextInfoLine*> lineVector;
                 int j, m = text->getLineCount();
                 for (j = 0; j < m; ++j)
                 {
                     std::string line = text->getLine(j);
-                    if (!line.empty()) lineVector.push_back(new TextInfoLine(line));
+                    if (!line.empty())
+                    {
+                        lineVector.push_back(new TextInfoLine(line));
+                    }
                 }
 
                 if (!lineVector.empty())
                 {
-                    TextInfo *textInfo = new TextInfo(lineVector, face, item->getFontSize());
-                    if (textInfo->ok()) item->addTextInfo(textInfo);
-                    else delete textInfo;
+                    TextInfo* textInfo = new TextInfo(lineVector, face, item->getFontSize());
+                    if (textInfo->ok())
+                    {
+                        item->addTextInfo(textInfo);
+                    }
+                    else
+                    {
+                        delete textInfo;
+                    }
                 }
             }
-        }*/
+        }
     }
 }

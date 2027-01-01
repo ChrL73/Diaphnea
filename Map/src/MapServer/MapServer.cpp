@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+// SPDX-FileCopyrightText: 2016-2018, 2026-2027 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
 #include "MapServer.h"
@@ -7,8 +7,8 @@
 #include "MessageTypeEnum.h"
 #include "ErrorEnum.h"
 #include "Data/CommonData.h"
-/*#include "TextDisplayer.h"
-#include "SvgCreator.h"*/
+#include "TextDisplayer/TextDisplayer.h"
+//#include "SvgCreator.h"
 
 #include <iostream>
 #include <vector>
@@ -39,8 +39,8 @@ namespace map_server
     int MapServer::run(void)
     {
         Request::setCoutMutex(&_coutMutex);
-        /*TextDisplayer::setCoutMutex(&_coutMutex);
-        SvgCreator::setCoutMutex(&_coutMutex);*/
+        TextDisplayer::setCoutMutex(&_coutMutex);
+        //SvgCreator::setCoutMutex(&_coutMutex);
 
         _timeoutReference = time(0);
 
@@ -64,7 +64,7 @@ namespace map_server
 
         deleteThread.join();
 
-        //TextDisplayer::clearClientMap();
+        TextDisplayer::clearClientMap();
 
         return 0;
     }

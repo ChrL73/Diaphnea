@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+// SPDX-FileCopyrightText: 2016-2018, 2026-2027 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
 #include "FilledPolygonItem.h"
@@ -62,7 +62,7 @@ namespace map_server
 
     std::set<double>* FilledPolygonItem::getIntersections(int y)
     {
-        if (y < 0 || y >= _height)
+        if (y < 0 || static_cast<std::size_t>(y) >= _height)
         {
             return 0;
         }
@@ -81,7 +81,7 @@ namespace map_server
 
         _height = static_cast<int>(floor(height));
         _intersections = new std::set<double>*[_height];
-        int i;
+        std::size_t i;
         for (i = 0; i < _height; ++i)
         {
             _intersections[i] = 0;
@@ -189,7 +189,7 @@ namespace map_server
                     }
                 }
 
-                int j;
+                std::size_t j;
                 n = toErase.size();
                 for (j = 0; j < n; ++j)
                 {

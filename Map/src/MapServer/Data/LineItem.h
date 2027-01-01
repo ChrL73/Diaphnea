@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+// SPDX-FileCopyrightText: 2016-2018, 2026-2027 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
 #pragma once
@@ -35,12 +35,12 @@ namespace map_server
         std::vector<std::vector<const Point*>> _pointVector;
 
         std::map<double, double>** _hIntersections;
-        int _height;
+        std::size_t _height;
         double _yMinP;
         double _yMaxP;
 
         std::map<double, double>** _vIntersections;
-        int _width;
+        std::size_t _width;
         double _xMinP;
         double _xMaxP;
 
@@ -63,7 +63,7 @@ namespace map_server
 
         void setAssociatedLineVector(const std::vector<LineItem*>& associatedLineVector) { _associatedLineVector = associatedLineVector; }
         std::size_t getAssociatedLineCount(void) const { return _associatedLineVector.size(); }
-        LineItem* getAssociatedLine(int i) const { return _associatedLineVector[i]; }
+        LineItem* getAssociatedLine(std::size_t i) const { return _associatedLineVector[i]; }
 
         void addPoint(double x, double y, bool newLine);
         void setIntersections(double height, double width);

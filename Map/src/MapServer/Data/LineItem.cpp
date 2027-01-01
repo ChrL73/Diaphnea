@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+// SPDX-FileCopyrightText: 2016-2018, 2026-2027 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
 #include "LineItem.h"
@@ -24,10 +24,10 @@ namespace map_server
         _multipointItem(multipointItem),
         _hIntersections(0),
         _height(0),
-        _vIntersections(0),
-        _width(0),
         _yMinP(0.0),
         _yMaxP(0.0),
+        _vIntersections(0),
+        _width(0),
         _xMinP(0.0),
         _xMaxP(0.0)
     {
@@ -44,10 +44,10 @@ namespace map_server
         _multipointItem(multipointItem),
         _hIntersections(0),
         _height(0),
-        _vIntersections(0),
-        _width(0),
         _yMinP(0.0),
         _yMaxP(0.0),
+        _vIntersections(0),
+        _width(0),
         _xMinP(0.0),
         _xMaxP(0.0)
     {
@@ -127,7 +127,7 @@ namespace map_server
 
     std::map<double, double>* LineItem::getHIntersections(int y)
     {
-        if (y < 0 || y >= _height)
+        if (y < 0 || static_cast<std::size_t>(y) >= _height)
         {
             return 0;
         }
@@ -136,7 +136,7 @@ namespace map_server
 
     std::map<double, double>* LineItem::getVIntersections(int x)
     {
-        if (x < 0 || x >= _width)
+        if (x < 0 || static_cast<std::size_t>(x) >= _width)
         {
             return 0;
         }
@@ -155,7 +155,7 @@ namespace map_server
 
         _height = static_cast<int>(floor(height));
         _hIntersections = new std::map<double, double>*[_height];
-        int i;
+        std::size_t i;
         for (i = 0; i < _height; ++i)
         {
             _hIntersections[i] = 0;

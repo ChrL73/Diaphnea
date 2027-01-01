@@ -554,7 +554,7 @@ namespace map_server
                         lineItem->setFontSize(floor(lineItem->getTextSize() * sizeFactor * _scale));
                         setTextInfo(lineItem, face);
 
-                        int k;
+                        std::size_t k;
                         for (k = 0; k < associatedLineCount; ++k)
                         {
                             LineItem* associatedLine = lineItem->getAssociatedLine(k);

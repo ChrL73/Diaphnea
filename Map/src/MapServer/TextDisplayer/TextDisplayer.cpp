@@ -206,7 +206,7 @@ namespace map_server
             }
             double x = item->getX() + cos(alpha) * (0.5 * textInfo->getWidth() + 1.2 * item->getDiameter());
             double y = item->getY() - s * (0.5 * textInfo->getHeight() + 1.2 * item->getDiameter());
-            TextPotential textPotential = std::move(getTextPotential(item, textInfo, x, y, false));
+            TextPotential textPotential = getTextPotential(item, textInfo, x, y, false);
 
             if (textPotential.compareTo(pMin) < 0.0 && textPotential.getMax() < _parameters->getPotentialThreshold())
             {
@@ -276,7 +276,7 @@ namespace map_server
 
                 std::vector<Interval> intervals;
                 std::size_t i1 = 0;
-                intervals.push_back(std::move(Interval(std::numeric_limits<double>::lowest(), std::numeric_limits<double>::max())));
+                intervals.emplace_back(std::numeric_limits<double>::lowest(), std::numeric_limits<double>::max());
                 int y0 = yI - hI / 2;
                 int y1 = y0 + hI;
                 int y;
@@ -354,7 +354,7 @@ namespace map_server
                             x = intervals[i].getB() - 0.5 * textInfo->getWidth();
                         }
 
-                        TextPotential textPotential = std::move(getTextPotential(item, textInfo, x, yD, false));
+                        TextPotential textPotential = getTextPotential(item, textInfo, x, yD, false);
                         double yc = 2.0 * (yD - yDmin) / (yDmax - yDmin) - 1.0;
                         if (yc < 0)
                         {
@@ -411,7 +411,7 @@ namespace map_server
 
                 std::vector<Interval> intervals;
                 std::size_t i1 = 0;
-                intervals.push_back(std::move(Interval(std::numeric_limits<double>::lowest(), std::numeric_limits<double>::max())));
+                intervals.emplace_back(std::numeric_limits<double>::lowest(), std::numeric_limits<double>::max());
                 int x0 = xI - wI / 2;
                 int x1 = x0 + wI;
                 int x;
@@ -490,7 +490,7 @@ namespace map_server
                             y = intervals[i].getB() - 0.5 * textInfo->getHeight();
                         }
 
-                        TextPotential textPotential = std::move(getTextPotential(item, textInfo, xD, y, false));
+                        TextPotential textPotential = getTextPotential(item, textInfo, xD, y, false);
                         double xc = 2.0 * (xD - xDmin) / (xDmax - xDmin) - 1.0;
                         if (xc < 0)
                         {
@@ -573,7 +573,7 @@ namespace map_server
 
             std::vector<Interval> intervals;
             std::size_t i1 = 0;
-            intervals.push_back(std::move(Interval(std::numeric_limits<double>::lowest(), std::numeric_limits<double>::max())));
+            intervals.emplace_back(std::numeric_limits<double>::lowest(), std::numeric_limits<double>::max());
             int y0 = yI - hI / 2;
             int y1 = y0 + hI;
             int y;
@@ -646,7 +646,7 @@ namespace map_server
                 int k;
                 for (k = 0; k < xCount; ++k)
                 {
-                    TextPotential textPotential = std::move(getTextPotential(item, textInfo, x, yD, true));
+                    TextPotential textPotential = getTextPotential(item, textInfo, x, yD, true);
 
                     double xc = 2.0 * (x - x0) / (x1 - x0) - 1.0;
                     if (xc < 0)
@@ -722,17 +722,17 @@ namespace map_server
             {
                 if ((i + j) % 2 == 0)
                 {
-                    Potential p = std::move(getPotential(x + static_cast<double>(i) * dx, y + static_cast<double>(j) * dy, selfRepulsion ? 0 : item));
+                    Potential p = getPotential(x + static_cast<double>(i) * dx, y + static_cast<double>(j) * dy, selfRepulsion ? 0 : item);
                     textPotential.add(p.getValue());
                     if (textPotential.getMax() > _parameters->getPotentialThreshold())
                     {
-                        return std::move(textPotential);
+                        return textPotential;
                     }
                 }
             }
         }
 
-        return std::move(textPotential);
+        return textPotential;
     }
 
     void TextDisplayer::sendResponse(MapItem* item, TextInfo* textInfo)
@@ -842,16 +842,16 @@ namespace map_server
             MapItem* item = _itemVector[i];
             if (selfItem == 0 || item != selfItem)
             {
-                Potential elementaryPotential = std::move(getElementaryPotential(item, x, y));
+                Potential elementaryPotential = getElementaryPotential(item, x, y);
                 potential += elementaryPotential;
                 if (potential.getValue() > _parameters->getPotentialThreshold())
                 {
-                    return std::move(potential);
+                    return potential;
                 }
             }
         }
 
-        return std::move(potential);
+        return potential;
     }
 
     Potential TextDisplayer::getElementaryPotential(MapItem* item, double x, double y)
@@ -921,7 +921,7 @@ namespace map_server
             }
         }
 
-        return std::move(potential);
+        return potential;
     }
 
     void TextDisplayer::hsvToRgb(double h, double s, double v, double& r, double& g, double& b)

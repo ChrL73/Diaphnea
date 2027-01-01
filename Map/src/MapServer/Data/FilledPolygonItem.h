@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+// SPDX-FileCopyrightText: 2016-2018, 2026-2027 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
 #pragma once
@@ -26,7 +26,7 @@ namespace map_server
         const MultipointItem* const _multipointItem;
         std::vector<const Point*> _pointVector;
         std::set<double>** _intersections;
-        int _height;
+        std::size_t _height;
         double _yMinP;
         double _yMaxP;
 

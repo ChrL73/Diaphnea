@@ -778,7 +778,7 @@ namespace map_server
             }
             else
             {
-                svgTextInfo->addLine(new SvgLineInfo(line->getText(), x, y));
+                svgTextInfo->addLine(line->getText(), x, y);
             }
         }
 

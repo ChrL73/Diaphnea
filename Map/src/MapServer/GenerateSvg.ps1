@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2027 Christophe LEFEBVRE <https://github.com/ChrL73>
+# SPDX-License-Identifier: AGPL-3.0-only
+
 param(
     [Parameter(Mandatory = $true)]
     [string]$Request,

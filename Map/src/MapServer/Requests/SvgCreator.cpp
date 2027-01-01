@@ -59,7 +59,7 @@ namespace map_server
                 const FilledPolygonItem* filledPolygonItem = dynamic_cast<const FilledPolygonItem*>(item);
                 if (filledPolygonItem != 0)
                 {
-                    std::vector<SvgCurveInfo*> curveInfoVector;
+                    std::vector<SvgCurveInfo> curveInfoVector;
                     bool lastIn = false;
                     const double d = 2.0;
 
@@ -100,7 +100,7 @@ namespace map_server
 
                         if (i == 0)
                         {
-                            curveInfoVector.push_back(new SvgCurveInfo(0.0, 0.0, 0.0, 0.0, x, y));
+                            curveInfoVector.emplace_back(0.0, 0.0, 0.0, 0.0, x, y);
                         }
                         else
                         {
@@ -113,9 +113,9 @@ namespace map_server
                                 y2 = (point[3] - _yFocus) * _scale + 0.5 * _heightInPixels;
                             }
 
-                            if (curveInfoVector.back()->getX() != x || curveInfoVector.back()->getY() != y)
+                            if (curveInfoVector.back().getX() != x || curveInfoVector.back().getY() != y)
                             {
-                                curveInfoVector.push_back(new SvgCurveInfo(x1, y1, x2, y2, x, y));
+                                curveInfoVector.emplace_back(x1, y1, x2, y2, x, y);
                             }
                         }
 
@@ -129,28 +129,28 @@ namespace map_server
                     n = curveInfoVector.size();
                     for (i = 0; i < n; ++i)
                     {
-                        SvgCurveInfo* curveInfo = curveInfoVector[i];
+                        const SvgCurveInfo& curveInfo = curveInfoVector[i];
 
                         if (i == 0)
                         {
-                            content << "M " << curveInfo->getX() << "," << curveInfo->getY() << " ";
+                            content << "M " << curveInfo.getX() << "," << curveInfo.getY() << " ";
                         }
                         else
                         {
                             bool ok = true;
-                            double x = curveInfo->getX();
-                            double y = curveInfo->getY();
+                            double x = curveInfo.getX();
+                            double y = curveInfo.getY();
 
                             if (i != n - 1)
                             {
-                                SvgCurveInfo* pCurveInfo = curveInfoVector[i - 1];
-                                SvgCurveInfo* nCurveInfo = curveInfoVector[i + 1];
+                                const SvgCurveInfo& pCurveInfo = curveInfoVector[i - 1];
+                                const SvgCurveInfo& nCurveInfo = curveInfoVector[i + 1];
 
-                                if ((y < -(d - 1.0) || y > _widthInPixels + (d - 1.0)) && pCurveInfo->getY() == y && nCurveInfo->getY() == y)
+                                if ((y < -(d - 1.0) || y > _heightInPixels + (d - 1.0)) && pCurveInfo.getY() == y && nCurveInfo.getY() == y)
                                 {
                                     ok = false;
                                 }
-                                if ((x < -(d - 1.0) || x > _heightInPixels + (d - 1.0)) && pCurveInfo->getX() == x && nCurveInfo->getX() == x)
+                                if ((x < -(d - 1.0) || x > _widthInPixels + (d - 1.0)) && pCurveInfo.getX() == x && nCurveInfo.getX() == x)
                                 {
                                     ok = false;
                                 }
@@ -158,12 +158,10 @@ namespace map_server
 
                             if (ok)
                             {
-                                content << "C " << curveInfo->getX1() << " " << curveInfo->getY1() << ","
-                                        << curveInfo->getX2() << " " << curveInfo->getY2() << "," << x << " " << y << " ";
+                                content << "C " << curveInfo.getX1() << " " << curveInfo.getY1() << ","
+                                        << curveInfo.getX2() << " " << curveInfo.getY2() << "," << x << " " << y << " ";
                             }
                         }
-
-                        delete curveInfo;
                     }
 
                     content << "\\\"></path>" << "\\n";
@@ -295,15 +293,15 @@ namespace map_server
                     std::size_t i, n = svgTextInfo->getLineVector().size();
                     for (i = 0; i < n; ++i)
                     {
-                        const SvgLineInfo* lineInfo = svgTextInfo->getLineVector()[i];
+                        const SvgLineInfo& lineInfo = svgTextInfo->getLineVector()[i];
 
-                        double x = (lineInfo->getX() - _xFocus) * _scale + 0.5 * _widthInPixels;
-                        double y = (lineInfo->getY() - _yFocus) * _scale + 0.5 * _heightInPixels;
+                        double x = (lineInfo.getX() - _xFocus) * _scale + 0.5 * _widthInPixels;
+                        double y = (lineInfo.getY() - _yFocus) * _scale + 0.5 * _heightInPixels;
 
                         content << "<text x=\\\"" << x << "\\\" y=\\\"" << y << "\\\" font-size=\\\"" << svgTextInfo->getFontSize()
                                 << "\\\" font-family=\\\"arial\\\" fill=\\\"" << color
                                 << "\\\" fill-opacity=\\\"" << opacity
-                                << "\\\">" << lineInfo->getText() << "</text>" << "\\n";
+                                << "\\\">" << lineInfo.getText() << "</text>" << "\\n";
                     }
                 }
             }

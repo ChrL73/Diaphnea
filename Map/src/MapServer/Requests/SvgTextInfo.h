@@ -4,18 +4,18 @@
 #pragma once
 
 #include "SvgInfo.h"
+#include "SvgLineInfo.h"
 
 #include <vector>
 
 namespace map_server
 {
-    class SvgLineInfo;
     class TextInfo;
 
     class SvgTextInfo : public SvgInfo
     {
     private:
-        std::vector<const SvgLineInfo*> _lineVector;
+        std::vector<SvgLineInfo> _lineVector;
         const TextInfo* const _textInfo;
         const int _lookId;
         const char* const _color;
@@ -32,9 +32,9 @@ namespace map_server
         {
         }
 
-        void addLine(const SvgLineInfo* line) { _lineVector.push_back(line); }
+        void addLine(const std::string& text, double x, double y) { _lineVector.emplace_back(text, x, y); }
 
-        const std::vector<const SvgLineInfo*>& getLineVector(void) const { return _lineVector; }
+        const std::vector<SvgLineInfo>& getLineVector(void) const { return _lineVector; }
         const TextInfo* getTextInfo(void) const { return _textInfo; }
         int getLookId(void) const { return _lookId; }
         const char* getColor(void) const { return _color; }

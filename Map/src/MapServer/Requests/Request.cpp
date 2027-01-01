@@ -103,7 +103,7 @@ namespace map_server
                 }
 
                 std::vector<const char*> elementIds;
-                int i;
+                std::size_t i;
                 for (i = 4; i < tokenCount; ++i)
                 {
                     elementIds.push_back(tokenVector[i]);
@@ -154,7 +154,7 @@ namespace map_server
             }
             else if (requestType == map_server::RENDER)
             {
-                int i;
+                std::size_t i;
                 if (tokenCount < 12)
                 {
                     _coutMutexPtr->lock();
@@ -253,7 +253,7 @@ namespace map_server
                 }
 
                 std::map<int, SvgCustomColor*> customColorMap;
-                int i0 = i + 1;
+                std::size_t i0 = i + 1;
                 for (i = i0; i + 2 < tokenCount; i += 3)
                 {
                     int colorId;

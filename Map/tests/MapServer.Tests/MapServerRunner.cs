@@ -22,7 +22,11 @@ namespace MapServer.Tests
             }
             else if (OperatingSystem.IsLinux())
             {
-                executablePath = Path.Combine(mapDir, "bin", "MapServer_France");
+                bool useAsan = Environment.GetEnvironmentVariable("MAPSERVER_ASAN") == "1";
+
+                executablePath = useAsan
+                    ? Path.Combine(mapDir, "bin", "asan", "MapServer_France")
+                    : Path.Combine(mapDir, "bin", "MapServer_France");
             }
             else
             {
@@ -37,6 +41,7 @@ namespace MapServer.Tests
                 CreateNoWindow = true,
                 StandardOutputEncoding = Encoding.UTF8,
                 WorkingDirectory = Path.Combine(mapDir, "src", "MapServer"),
+                RedirectStandardError = true,
             };
 
             startInfo.ArgumentList.Add("softExit");
@@ -46,13 +51,15 @@ namespace MapServer.Tests
             try
             {
                 Task<string> outputTask = process.StandardOutput.ReadToEndAsync();
+                Task<string> errorTask = process.StandardError.ReadToEndAsync();
 
                 process.StandardInput.WriteLine(request);
                 process.StandardInput.Close();
 
                 await process.WaitForExitAsync().WaitAsync(timeout);
 
-                Assert.AreEqual(0, process.ExitCode);
+                string errorOutput = await errorTask;
+                Assert.AreEqual(0, process.ExitCode, errorOutput);
 
                 string output = await outputTask;
 

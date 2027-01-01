@@ -1,8 +1,18 @@
-# SPDX-FileCopyrightText: 2026 Christophe LEFEBVRE
+# SPDX-FileCopyrightText: 2026-2027 Christophe LEFEBVRE
 # SPDX-License-Identifier: AGPL-3.0-only
 
 CXX := g++
-CXXFLAGS := -std=c++20 -O2 -Wall -pthread
+ASAN ?= 0
+
+ifeq ($(ASAN),1)
+    CXXFLAGS := -std=c++20 -O1 -g -Wall -pthread -fsanitize=address -fno-omit-frame-pointer
+    OBJ_DIR := obj/MapServerAsan
+    BIN_DIR := bin/asan
+else
+    CXXFLAGS := -std=c++20 -O2 -Wall -pthread
+    OBJ_DIR := obj/MapServer
+    BIN_DIR := bin
+endif
 
 CPPFLAGS := $(shell pkg-config --cflags freetype2)
 LDLIBS := $(shell pkg-config --libs freetype2)
@@ -12,9 +22,6 @@ PROCESSING_BUILD_DIR := $(PROCESSING_DIR)/bin/Release/net10.0
 
 SERVER_DIR := src/MapServer
 GENERATED_DIR := generated/cpp
-
-OBJ_DIR := obj/MapServer
-BIN_DIR := bin
 
 SERVER_SOURCES := $(wildcard $(SERVER_DIR)/*.cpp \
                              $(SERVER_DIR)/Data/*.cpp \
@@ -28,7 +35,7 @@ SERVER_OBJECTS := $(addprefix $(OBJ_DIR)/,$(SERVER_SOURCES:.cpp=.o))
 FRANCE_OBJECTS := $(addprefix $(OBJ_DIR)/,$(FRANCE_SOURCES:.cpp=.o))
 GABON_OBJECTS := $(addprefix $(OBJ_DIR)/,$(GABON_SOURCES:.cpp=.o))
 
-.PHONY: all generate servers
+.PHONY: all generate servers servers-asan test
 
 all: generate
 	$(MAKE) servers
@@ -41,6 +48,13 @@ generate:
 
 servers: $(BIN_DIR)/MapServer_France $(BIN_DIR)/MapServer_Gabon
 
+servers-asan:
+	$(MAKE) ASAN=1 servers
+	
+test:
+	$(MAKE) ASAN=1 bin/asan/MapServer_France
+	MAPSERVER_ASAN=1 ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 dotnet test tests/MapServer.Tests
+	
 $(BIN_DIR)/MapServer_France: $(SERVER_OBJECTS) $(FRANCE_OBJECTS)
 	mkdir -p $(BIN_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDLIBS)

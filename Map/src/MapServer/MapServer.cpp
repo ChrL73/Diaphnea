@@ -8,7 +8,7 @@
 #include "ErrorEnum.h"
 #include "Data/CommonData.h"
 #include "TextDisplayer/TextDisplayer.h"
-//#include "SvgCreator.h"
+#include "Requests/SvgCreator.h"
 
 #include <iostream>
 #include <vector>
@@ -40,7 +40,7 @@ namespace map_server
     {
         Request::setCoutMutex(&_coutMutex);
         TextDisplayer::setCoutMutex(&_coutMutex);
-        //SvgCreator::setCoutMutex(&_coutMutex);
+        SvgCreator::setCoutMutex(&_coutMutex);
 
         _timeoutReference = time(0);
 

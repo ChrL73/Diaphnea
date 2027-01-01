@@ -14,9 +14,9 @@
 #include "TextInfoLine.h"
 #include "../MessageTypeEnum.h"
 #include "Interval.h"
-//#include "SvgCreator.h"
-//#include "SvgTextInfo.h"
-//#include "SvgLineInfo.h"
+#include "../Requests/SvgCreator.h"
+#include "../Requests/SvgTextInfo.h"
+#include "../Requests/SvgLineInfo.h"
 
 #include <cmath>
 #include <iostream>
@@ -747,7 +747,7 @@ namespace map_server
         yMin = _yFocus + (yMin - 0.5 * _height) / _scale;
         yMax = _yFocus + (yMax - 0.5 * _height) / _scale;
 
-        //SvgTextInfo* svgTextInfo = 0;
+        SvgTextInfo* svgTextInfo = 0;
 
         if (_svgCreator == 0)
         {
@@ -756,7 +756,7 @@ namespace map_server
         }
         else
         {
-            //svgTextInfo = new SvgTextInfo(textInfo, item->getTextLookId(), item->getTextColor(), item->getTextOpacity(), item->getFontSize());
+            svgTextInfo = new SvgTextInfo(textInfo, item->getTextLookId(), item->getTextColor(), item->getTextOpacity(), item->getFontSize());
         }
 
         std::size_t i, n = textInfo->getLineVector().size();
@@ -778,7 +778,7 @@ namespace map_server
             }
             else
             {
-                //svgTextInfo->addLine(new SvgLineInfo(line->getText(), x, y));
+                svgTextInfo->addLine(new SvgLineInfo(line->getText(), x, y));
             }
         }
 
@@ -796,7 +796,7 @@ namespace map_server
         }
         else
         {
-            //_svgCreator->addInfo(item->getZIndex(), svgTextInfo);
+            _svgCreator->addInfo(item->getZIndex(), svgTextInfo);
         }
 
         RepulsiveCenter* center = new RepulsiveCenter(_parameters, textInfo->getX(), textInfo->getY(), 1.0, 0.0,

@@ -156,6 +156,24 @@
     <ClInclude Include="Data\ElementName.h">
       <Filter>Fichiers d%27en-tête\Data</Filter>
     </ClInclude>
+    <ClInclude Include="Requests\SvgCreator.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="Requests\SvgItemInfo.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="Requests\SvgInfo.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="Requests\SvgTextInfo.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="Requests\SvgLineInfo.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="Requests\SvgCurveInfo.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="map_server.cpp">
@@ -1849,6 +1867,24 @@
     </ClCompile>
     <ClCompile Include="Data\ElementName.cpp">
       <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\SvgCreator.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\SvgItemInfo.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\SvgInfo.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\SvgTextInfo.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\SvgLineInfo.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\SvgCurveInfo.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

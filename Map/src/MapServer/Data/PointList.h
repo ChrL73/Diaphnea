@@ -5,6 +5,8 @@
 
 #include "MapData.h"
 
+#include <cstddef>
+
 namespace map_server
 {
     class PointList
@@ -16,7 +18,7 @@ namespace map_server
         const double* _points;
 
     public:
-        int getPointCount(void) const { return _pointCount; }
-        const double* getPoint(int i) const { return _points + 6 * i; }
+        std::size_t getPointCount(void) const { return _pointCount; }
+        const double* getPoint(std::size_t i) const { return _points + 6 * i; }
     };
 }

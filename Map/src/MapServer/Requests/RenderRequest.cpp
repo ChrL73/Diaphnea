@@ -19,8 +19,8 @@
 #include "../TextDisplayer/TextInfoLine.h"
 #include "../TextDisplayer/TextDisplayerParameters.h"
 #include "../Data/ElementName.h"
-//#include "SvgCreator.h"
-//#include "SvgItemInfo.h"
+#include "SvgCreator.h"
+#include "SvgItemInfo.h"
 #include "../ErrorEnum.h"
 #include "SvgCustomColor.h"
 
@@ -332,7 +332,7 @@ namespace map_server
 
             if (createSvg)
             {
-                //_svgCreator = new SvgCreator(_widthInPixels, _heightInPixels, _scale, sizeFactor, _xFocus, _yFocus, _socketId, _requestId, &_customColorMap);
+                _svgCreator = new SvgCreator(_widthInPixels, _heightInPixels, _scale, sizeFactor, _xFocus, _yFocus, _socketId, _requestId, &_customColorMap);
             }
             else
             {
@@ -362,8 +362,8 @@ namespace map_server
                 }
                 else
                 {
-                    //SvgItemInfo* svgItemInfo = new SvgItemInfo(item, resolutionIndex);
-                    //_svgCreator->addInfo(item->getZIndex(), svgItemInfo);
+                    SvgItemInfo* svgItemInfo = new SvgItemInfo(item, resolutionIndex);
+                    _svgCreator->addInfo(item->getZIndex(), svgItemInfo);
                 }
 
                 if (languageIndex != -1 && coveredElementSet.find(item->getElementId()) == coveredElementSet.end() &&
@@ -453,7 +453,7 @@ namespace map_server
             _coutMutexPtr->unlock();
         }
 
-        //delete _svgCreator;
+        delete _svgCreator;
 
         n = itemVector.size();
         for (i = 0; i < n; ++i)
@@ -525,7 +525,7 @@ namespace map_server
                 if (lineItem != 0)
                 {
                     const PointList* pointList = lineItem->getPointList(resolutionIndex);
-                    int j, m = pointList->getPointCount();
+                    std::size_t j, m = pointList->getPointCount();
                     for (j = 0; j < m - 1; ++j)
                     {
                         const double* point1 = pointList->getPoint(j);
@@ -560,7 +560,7 @@ namespace map_server
                             LineItem* associatedLine = lineItem->getAssociatedLine(k);
                             const PointList* pointList2 = associatedLine->getPointList(resolutionIndex);
 
-                            int j, m = pointList2->getPointCount();
+                            std::size_t j, m = pointList2->getPointCount();
                             for (j = 0; j < m; ++j)
                             {
                                 const double* point = pointList2->getPoint(j);
@@ -579,7 +579,7 @@ namespace map_server
                     if (filledPolygonItem != 0)
                     {
                         const PointList* pointList = filledPolygonItem->getPointList(resolutionIndex);
-                        int j, m = pointList->getPointCount();
+                        std::size_t j, m = pointList->getPointCount();
                         for (j = 0; j < m; ++j)
                         {
                             const double* point = pointList->getPoint(j);
@@ -601,7 +601,7 @@ namespace map_server
         textDisplayer.start();
         if (_svgCreator != 0)
         {
-            //_svgCreator->execute();
+            _svgCreator->execute();
         }
     }
 

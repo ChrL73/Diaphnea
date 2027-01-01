@@ -33,7 +33,10 @@ namespace map_server
 #ifdef _MSC_VER
         _Acquires_lock_(_mutex)
 #endif
-        void lock(void) { _mutex.lock(); }
+        void lock(void)
+        {
+            _mutex.lock();
+        }
 
 #ifdef _MSC_VER
         _Releases_lock_(_mutex)

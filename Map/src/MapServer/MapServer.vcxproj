@@ -175,7 +175,13 @@
     <ClInclude Include="Requests\MapInfoRequest.h" />
     <ClInclude Include="Requests\RenderRequest.h" />
     <ClInclude Include="Requests\Request.h" />
+    <ClInclude Include="Requests\SvgCreator.h" />
+    <ClInclude Include="Requests\SvgCurveInfo.h" />
     <ClInclude Include="Requests\SvgCustomColor.h" />
+    <ClInclude Include="Requests\SvgInfo.h" />
+    <ClInclude Include="Requests\SvgItemInfo.h" />
+    <ClInclude Include="Requests\SvgLineInfo.h" />
+    <ClInclude Include="Requests\SvgTextInfo.h" />
     <ClInclude Include="TextDisplayer\Interval.h" />
     <ClInclude Include="TextDisplayer\Potential.h" />
     <ClInclude Include="TextDisplayer\RepulsiveCenter.h" />
@@ -741,7 +747,13 @@
     <ClCompile Include="Requests\MapInfoRequest.cpp" />
     <ClCompile Include="Requests\RenderRequest.cpp" />
     <ClCompile Include="Requests\Request.cpp" />
+    <ClCompile Include="Requests\SvgCreator.cpp" />
+    <ClCompile Include="Requests\SvgCurveInfo.cpp" />
     <ClCompile Include="Requests\SvgCustomColor.cpp" />
+    <ClCompile Include="Requests\SvgInfo.cpp" />
+    <ClCompile Include="Requests\SvgItemInfo.cpp" />
+    <ClCompile Include="Requests\SvgLineInfo.cpp" />
+    <ClCompile Include="Requests\SvgTextInfo.cpp" />
     <ClCompile Include="TextDisplayer\Interval.cpp" />
     <ClCompile Include="TextDisplayer\Potential.cpp" />
     <ClCompile Include="TextDisplayer\RepulsiveCenter.cpp" />

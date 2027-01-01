@@ -1,4 +1,4 @@
-﻿// SPDX-FileCopyrightText: 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+﻿// SPDX-FileCopyrightText: 2026-2027 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
 using System.Diagnostics;
@@ -35,7 +35,8 @@ namespace MapServer.Tests
                 RedirectStandardInput = true,
                 RedirectStandardOutput = true,
                 CreateNoWindow = true,
-                StandardOutputEncoding = Encoding.UTF8
+                StandardOutputEncoding = Encoding.UTF8,
+                WorkingDirectory = Path.Combine(mapDir, "src", "MapServer"),
             };
 
             startInfo.ArgumentList.Add("softExit");
@@ -104,6 +105,28 @@ namespace MapServer.Tests
             }
 
             return responses;
+        }
+
+        internal static async Task<List<(string MessageType, string Json)>> GetRenderResponses(string requestBody, int seed)
+        {
+            List<(string MessageType, string Json)> responses = await GetResponses(requestBody, seed);
+
+            foreach ((string messageType, string json) in responses)
+            {
+                Assert.IsTrue(messageType is "6" or "7" or "8", $"Unexpected response: {messageType} {json}");
+            }
+
+            return responses.Where(response => response.MessageType != "7").ToList();
+        }
+
+        internal static async Task<string> GetRenderResponseJson(string requestBody, int seed)
+        {
+            List<(string MessageType, string Json)> responses = await GetRenderResponses(requestBody, seed);
+
+            Assert.HasCount(1, responses);
+            Assert.AreEqual("6", responses[0].MessageType);
+
+            return responses[0].Json;
         }
 
         internal static string ReadElementInfoReference(string elementId)

@@ -1,4 +1,4 @@
-﻿// SPDX-FileCopyrightText: 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+﻿// SPDX-FileCopyrightText: 2026-2027 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
 using System.Text.Json;
@@ -14,7 +14,7 @@ namespace MapServer.Tests
         [DataRow(2, 88, 703)]
         public async Task SinglePointWithAutomaticFraming(int lookIndex, int expectedLookId, int seed)
         {
-            string json = await MapServerRunner.GetResponseJson($"6 _France fr 800 600 {lookIndex} 0 - - Antibes", "6", seed);
+            string json = await MapServerRunner.GetRenderResponseJson($"6 _France fr 800 600 {lookIndex} 0 - - Antibes", seed);
 
             using JsonDocument document = JsonDocument.Parse(json);
             JsonElement root = document.RootElement;
@@ -37,7 +37,7 @@ namespace MapServer.Tests
         [DataRow(20, 350, 350, 713)]
         public async Task SinglePointWithExplicitFraming(int scale, int xFocus, int yFocus, int seed)
         {
-            string json = await MapServerRunner.GetResponseJson($"6 _France fr 800 600 0 {scale} {xFocus} {yFocus} Antibes", "6", seed);
+            string json = await MapServerRunner.GetRenderResponseJson($"6 _France fr 800 600 0 {scale} {xFocus} {yFocus} Antibes", seed);
 
             using JsonDocument document = JsonDocument.Parse(json);
             JsonElement root = document.RootElement;
@@ -137,7 +137,7 @@ namespace MapServer.Tests
         [DataRow("PACA 06", 752)]
         public async Task CoveredElementReturnsRemoveText(string elementIds, int seed)
         {
-            List<(string MessageType, string Json)> responses = await MapServerRunner.GetResponses($"6 _France fr 800 600 0 1 350 360 {elementIds}", seed);
+            List<(string MessageType, string Json)> responses = await MapServerRunner.GetRenderResponses($"6 _France fr 800 600 0 1 350 360 {elementIds}", seed);
 
             Assert.HasCount(2, responses);
 
@@ -158,8 +158,8 @@ namespace MapServer.Tests
         [DataRow("06", 765)] // Polygon
         public async Task DuplicateElementsAreRenderedOnce(string elementId, int seed)
         {
-            string expectedJson = await MapServerRunner.GetResponseJson($"6 _France fr 800 600 0 0 - - {elementId}", "6", seed);
-            string actualJson = await MapServerRunner.GetResponseJson($"6 _France fr 800 600 0 0 - - {elementId} {elementId} {elementId}", "6", seed + 1);
+            string expectedJson = await MapServerRunner.GetRenderResponseJson($"6 _France fr 800 600 0 0 - - {elementId}", seed);
+            string actualJson = await MapServerRunner.GetRenderResponseJson($"6 _France fr 800 600 0 0 - - {elementId} {elementId} {elementId}", seed + 1);
 
             using JsonDocument expected = JsonDocument.Parse(expectedJson);
             using JsonDocument actual = JsonDocument.Parse(actualJson);
@@ -175,7 +175,7 @@ namespace MapServer.Tests
         [DataRow("PACA 06", 10, 774)]
         public async Task SharedPolygonBoundaryIsRenderedOnceWithExpectedLook(string elementIds, int expectedLookId, int seed)
         {
-            List<(string MessageType, string Json)> responses = await MapServerRunner.GetResponses($"6 _France fr 800 600 0 1 350 360 {elementIds}", seed);
+            List<(string MessageType, string Json)> responses = await MapServerRunner.GetRenderResponses($"6 _France fr 800 600 0 1 350 360 {elementIds}", seed);
 
             string json = responses.Single(response => response.MessageType == "6").Json;
             using JsonDocument document = JsonDocument.Parse(json);
@@ -200,7 +200,7 @@ namespace MapServer.Tests
         [DataRow("20", 0, 789)]
         public async Task ResolutionDependsOnScale(string scale, int expectedResolutionIndex, int seed)
         {
-            string json = await MapServerRunner.GetResponseJson($"6 _France fr 800 600 0 {scale} 356 360 06 Antibes", "6", seed);
+            string json = await MapServerRunner.GetRenderResponseJson($"6 _France fr 800 600 0 {scale} 356 360 06 Antibes", seed);
 
             using JsonDocument document = JsonDocument.Parse(json);
             JsonElement items = document.RootElement.GetProperty("items");
@@ -255,8 +255,8 @@ namespace MapServer.Tests
 
             if (containsKnownElement)
             {
-                string expected = await MapServerRunner.GetResponseJson($"{requestPrefix} Antibes", "6", seed);
-                string actual = await MapServerRunner.GetResponseJson($"{requestPrefix} {elementIds}", "6", seed + 1);
+                string expected = await MapServerRunner.GetRenderResponseJson($"{requestPrefix} Antibes", seed);
+                string actual = await MapServerRunner.GetRenderResponseJson($"{requestPrefix} {elementIds}", seed + 1);
 
                 Assert.AreEqual(expected, actual);
             }
@@ -282,8 +282,8 @@ namespace MapServer.Tests
         [DataRow(0, "-Paris Antibes", "Paris Antibes", 819)]
         public async Task FramingLevelIsRespected(int framingLevel, string elementIds, string referenceElementIds, int seed)
         {
-            string expectedJson = await MapServerRunner.GetResponseJson($"6 _France fr 800 600 0 0 - - {referenceElementIds}", "6", seed);
-            string actualJson = await MapServerRunner.GetResponseJson($"6 _France fr 800 600 0 {framingLevel} - - {elementIds}", "6", seed + 1);
+            string expectedJson = await MapServerRunner.GetRenderResponseJson($"6 _France fr 800 600 0 0 - - {referenceElementIds}", seed);
+            string actualJson = await MapServerRunner.GetRenderResponseJson($"6 _France fr 800 600 0 {framingLevel} - - {elementIds}", seed + 1);
 
             using JsonDocument expected = JsonDocument.Parse(expectedJson);
             using JsonDocument actual = JsonDocument.Parse(actualJson);

@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+// SPDX-FileCopyrightText: 2026 BillKindCode <https://github.com/BillKindCode>
 // SPDX-License-Identifier: AGPL-3.0-only
 
 namespace MapDataProcessing

@@ -45,6 +45,11 @@ namespace MapDataProcessing
                 result = LoadData();
             }
 
+            if (!MessageLogger.IsInitialized)
+            {
+                MessageLogger.Initialize(MessageLogger.LogFileName, MessageLogger.FileLogLevel, MessageLogger.ConsoleLogLevel);
+            }
+
             if (_mapData == null)
             {
                 MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "_mapData is null after LoadData()");
@@ -227,9 +232,7 @@ namespace MapDataProcessing
 
             _mapData = new MapData(mapData);
 
-            MessageLogger.LogFileName = mapData.parameters.logFileName;
-            MessageLogger.FileLogLevel = mapData.parameters.fileLogLevel;
-            MessageLogger.ConsoleLogLevel = mapData.parameters.consoleLogLevel;
+            MessageLogger.Initialize(mapData.parameters.logFileName, mapData.parameters.fileLogLevel, mapData.parameters.consoleLogLevel);
 
             return 0;
         }

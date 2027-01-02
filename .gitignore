@@ -20,6 +20,3 @@ Win32/
 
 # vcpkg installed dependencies
 vcpkg_installed/
-
-# Arial font
-arial.ttf

@@ -464,7 +464,7 @@ namespace map_server
 
     void RenderRequest::displayText(int resolutionIndex)
     {
-        const std::string fontFile = "arial.ttf";
+        const std::string fontFile = "fonts/LiberationSans-Regular.ttf";
 
         FT_Library library;
         int error = FT_Init_FreeType(&library);
@@ -484,7 +484,7 @@ namespace map_server
             FT_Done_FreeType(library);
             _coutMutexPtr->lock();
             std::cout << _socketId << " " << _requestId << " " << map_server::ERROR_ << " {\"error\":" << map_server::FONT_NOT_FOUND
-                      << ",\"message\":\"Failed to load arial.ttf font\"}" << std::endl;
+                      << ",\"message\":\"Failed to load " << fontFile << " font\"}" << std::endl;
             _coutMutexPtr->unlock();
             return;
         }

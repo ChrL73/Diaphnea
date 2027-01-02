@@ -299,7 +299,7 @@ namespace map_server
                         double y = (lineInfo.getY() - _yFocus) * _scale + 0.5 * _heightInPixels;
 
                         content << "<text x=\\\"" << x << "\\\" y=\\\"" << y << "\\\" font-size=\\\"" << svgTextInfo->getFontSize()
-                                << "\\\" font-family=\\\"arial\\\" fill=\\\"" << color
+                                << "\\\" font-family=\\\"Liberation Sans, Arial, sans-serif\\\" fill=\\\"" << color
                                 << "\\\" fill-opacity=\\\"" << opacity
                                 << "\\\">" << lineInfo.getText() << "</text>" << "\\n";
                     }

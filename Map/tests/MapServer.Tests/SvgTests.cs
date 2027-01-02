@@ -203,6 +203,9 @@ namespace MapServer.Tests
             Assert.AreEqual("Bretagne", texts[0].Value);
             Assert.AreEqual("#ff0000", texts[0].Attribute("fill")!.Value);
             Assert.AreEqual("0.6", texts[0].Attribute("fill-opacity")!.Value);
+
+            Assert.AreEqual("Liberation Sans, Arial, sans-serif",
+            texts[0].Attribute("font-family")!.Value);
         }
     }
 }

@@ -127,7 +127,7 @@ namespace map_server
             {
                 for (j = 0; j < _height; ++j)
                 {
-                    Potential p = std::move(getPotential(k, j, 0));
+                    Potential p = getPotential(k, j, 0);
 
                     double value1 = p.getValue() / _parameters->getPotentialThreshold();
                     if (value1 >= 1.0)

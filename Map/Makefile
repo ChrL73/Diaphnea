@@ -14,8 +14,9 @@ else
     BIN_DIR := bin
 endif
 
-CPPFLAGS := $(shell pkg-config --cflags freetype2)
-LDLIBS := $(shell pkg-config --libs freetype2)
+CPPFLAGS := $(shell pkg-config --cflags freetype2 libpng) \
+            -isystem src/MapServer/ThirdParty/png++-0.2.10
+LDLIBS := $(shell pkg-config --libs freetype2 libpng)
 
 PROCESSING_DIR := src/MapDataProcessing
 PROCESSING_BUILD_DIR := $(PROCESSING_DIR)/bin/Release/net10.0

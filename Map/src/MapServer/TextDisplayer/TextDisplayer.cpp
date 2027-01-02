@@ -6,7 +6,7 @@
 #include "TextDisplayer.h"
 #include "RepulsiveCenter.h"
 #include "TextDisplayerParameters.h"
-//#include "PngImage.h"
+#include "PngImage.h"
 #include "../Data/PointItem.h"
 #include "../Data/LineItem.h"
 #include "../Data/FilledPolygonItem.h"
@@ -119,20 +119,20 @@ namespace map_server
             ++it;
         }
 
-        /*if (_createPotentialImage && isDisplayerActive())
+        if (_createPotentialImage && isDisplayerActive())
         {
             PngImage image(static_cast<int>(_width), static_cast<int>(_height));
-            int j;
-            for (i = 0; i < _width && isDisplayerActive(); ++i)
+            int k, j;
+            for (k = 0; k < _width && isDisplayerActive(); ++k)
             {
                 for (j = 0; j < _height; ++j)
                 {
-                    Potential p = std::move(getPotential(i, j, 0));
+                    Potential p = std::move(getPotential(k, j, 0));
 
                     double value1 = p.getValue() / _parameters->getPotentialThreshold();
                     if (value1 >= 1.0)
                     {
-                        image.setPixel(i, j, 0, 0, 0);
+                        image.setPixel(k, j, 0, 0, 0);
                     }
                     else
                     {
@@ -140,9 +140,10 @@ namespace map_server
                         {
                             value1 = 0.0;
                         }
+
                         double r, g, b;
                         hsvToRgb(240.0 * (1.0 - value1), value1, 1.0, r, g, b);
-                        image.setPixel(i, j, static_cast<unsigned char>(255.0 * r), static_cast<unsigned char>(255.0 * g), static_cast<unsigned char>(255.0 * b));
+                        image.setPixel(k, j, static_cast<unsigned char>(255.0 * r), static_cast<unsigned char>(255.0 * g), static_cast<unsigned char>(255.0 * b));
                     }
                 }
             }
@@ -152,7 +153,7 @@ namespace map_server
             {
                 image.save(fileName);
             }
-        }*/
+        }
 
         return isDisplayerActive();
     }

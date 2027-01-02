@@ -1,6 +1,7 @@
 {
   "dependencies": [
     "freetype",
-    "utfcpp"
+    "utfcpp",
+    "libpng"
   ]
 }

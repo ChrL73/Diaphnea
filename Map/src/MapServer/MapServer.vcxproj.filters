@@ -174,6 +174,9 @@
     <ClInclude Include="Requests\SvgCurveInfo.h">
       <Filter>Fichiers d%27en-tête\Requests</Filter>
     </ClInclude>
+    <ClInclude Include="TextDisplayer\PngImage.h">
+      <Filter>Fichiers d%27en-tête\TextDisplayer</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="map_server.cpp">
@@ -1885,6 +1888,12 @@
     </ClCompile>
     <ClCompile Include="Requests\SvgCurveInfo.cpp">
       <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\ElementInfo.cpp">
+      <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="TextDisplayer\PngImage.cpp">
+      <Filter>Fichiers sources\TextDisplayer</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

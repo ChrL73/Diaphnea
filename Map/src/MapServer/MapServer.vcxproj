@@ -119,7 +119,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <TreatWarningAsError>true</TreatWarningAsError>
-      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)ThirdParty/png++-0.2.10;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
     </ClCompile>
     <Link>
@@ -143,7 +143,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <TreatWarningAsError>true</TreatWarningAsError>
-      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)ThirdParty/png++-0.2.10;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -191,6 +191,7 @@
     <ClInclude Include="Requests\SvgLineInfo.h" />
     <ClInclude Include="Requests\SvgTextInfo.h" />
     <ClInclude Include="TextDisplayer\Interval.h" />
+    <ClInclude Include="TextDisplayer\PngImage.h" />
     <ClInclude Include="TextDisplayer\Potential.h" />
     <ClInclude Include="TextDisplayer\RepulsiveCenter.h" />
     <ClInclude Include="TextDisplayer\TextDisplayer.h" />
@@ -732,6 +733,7 @@
     <ClCompile Include="..\..\generated\cpp\_France\_VireRiver.cpp" />
     <ClCompile Include="..\..\generated\cpp\_France\_Yonne.cpp" />
     <ClCompile Include="Data\CommonData.cpp" />
+    <ClCompile Include="Data\ElementInfo.cpp" />
     <ClCompile Include="Data\ElementName.cpp" />
     <ClCompile Include="Data\FilledPolygonItem.cpp" />
     <ClCompile Include="Data\LineElement.cpp" />
@@ -763,6 +765,7 @@
     <ClCompile Include="Requests\SvgLineInfo.cpp" />
     <ClCompile Include="Requests\SvgTextInfo.cpp" />
     <ClCompile Include="TextDisplayer\Interval.cpp" />
+    <ClCompile Include="TextDisplayer\PngImage.cpp" />
     <ClCompile Include="TextDisplayer\Potential.cpp" />
     <ClCompile Include="TextDisplayer\RepulsiveCenter.cpp" />
     <ClCompile Include="TextDisplayer\TextDisplayer.cpp" />

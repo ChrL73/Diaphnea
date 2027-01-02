@@ -11,13 +11,19 @@ namespace MapDataProcessing
             ConsoleLogLevel = XmlLogLevelEnum.MESSAGE;
             FileLogLevel = XmlLogLevelEnum.MESSAGE;
 
-            // TODO (#1): Initialize the log file after loading the XML configuration.
-            File.Delete(LogFileName);
         }
 
         internal static string LogFileName { get; set; }
         internal static XmlLogLevelEnum ConsoleLogLevel { get; set; }
         internal static XmlLogLevelEnum FileLogLevel { get; set; }
+
+        internal static void Initialize(string logFileName, XmlLogLevelEnum fileLogLevel, XmlLogLevelEnum consoleLogLevel)
+        {
+            LogFileName = logFileName;
+            FileLogLevel = fileLogLevel;
+            ConsoleLogLevel = consoleLogLevel;
+            File.Delete(LogFileName);
+        }
 
         internal static void AddMessage(XmlLogLevelEnum logLevel, string message)
         {
